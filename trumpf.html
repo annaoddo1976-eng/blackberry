@@ -21,7 +21,7 @@
   }
   .header {
     background-color: #f8f9fa;
-    padding: 12px 14px;
+    padding: 10px 12px;
     border-bottom: 2px solid #2b8a3e;
     display: table;
     width: 100%;
@@ -36,13 +36,13 @@
     vertical-align: middle;
   }
   .app-title {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: bold;
     color: #000000;
     margin: 0;
   }
   .date-badge {
-    font-size: 14px;
+    font-size: 13px;
     color: #1e6b2d;
     font-weight: bold;
     margin-top: 2px;
@@ -51,10 +51,33 @@
     display: inline-block;
     background-color: #2b8a3e;
     color: #ffffff;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
-    padding: 4px 8px;
+    padding: 3px 7px;
     border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  .lang-switch {
+    display: inline-block;
+    font-size: 0;
+    border: 1.5px solid #2b8a3e;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .lang-btn {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 12px;
+    font-weight: bold;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .lang-btn.active {
+    background-color: #2b8a3e;
+    color: #ffffff;
   }
   .nav-bar {
     display: table;
@@ -66,8 +89,8 @@
   .nav-btn {
     display: table-cell;
     text-align: center;
-    padding: 13px 2px;
-    font-size: 14px;
+    padding: 11px 2px;
+    font-size: 12px;
     font-weight: bold;
     color: #212529;
     border-bottom: 3px solid transparent;
@@ -82,13 +105,13 @@
   }
   .gr-circle {
     display: inline-block;
-    width: 26px;
-    height: 26px;
-    line-height: 22px;
+    width: 24px;
+    height: 24px;
+    line-height: 20px;
     border: 2px solid #1e6b2d;
     border-radius: 50%;
     text-align: center;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
     color: #000000;
     background-color: #ffffff;
@@ -119,7 +142,7 @@
     vertical-align: middle;
   }
   .container {
-    padding: 14px;
+    padding: 12px;
     max-width: 100%;
     background-color: #ffffff;
   }
@@ -273,6 +296,46 @@
     margin-left: 6px;
     vertical-align: middle;
   }
+  .tag-approved {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #ebfbee;
+    color: #1e6b2d;
+    border: 1px solid #2b8a3e;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tag-pending {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #fff3bf;
+    color: #9c6b12;
+    border: 1px solid #d97706;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tag-type-sick {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #ffe3e3;
+    color: #b91c1c;
+    border: 1px solid #b91c1c;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .tag-type-vac {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #e7f5ff;
+    color: #1864ab;
+    border: 1px solid #1864ab;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
   .task-del-cell {
     display: table-cell;
     width: 34px;
@@ -396,11 +459,16 @@
     border-radius: 6px;
     cursor: pointer;
     font-family: inherit;
+    margin-bottom: 8px;
+  }
+  .btn:last-child {
+    margin-bottom: 0;
   }
   .btn-daily {
     background-color: #e9ecef;
     color: #000000;
     border: 1px solid #6c757d;
+    margin-bottom: 0;
   }
   .btn-daily.checked {
     background-color: #2b8a3e;
@@ -411,6 +479,7 @@
     background-color: #fff3bf;
     color: #000000;
     border: 1px solid #d97706;
+    margin-bottom: 0;
   }
   .btn-primary {
     background-color: #2b8a3e;
@@ -424,11 +493,13 @@
   .btn-danger {
     background-color: #b91c1c;
     color: #ffffff;
+    margin-bottom: 0;
   }
   .btn-small {
     padding: 6px 10px;
     font-size: 13px;
     width: auto;
+    margin-bottom: 0;
   }
   input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
     width: 100%;
@@ -453,13 +524,19 @@
     color: #212529;
     margin-bottom: 4px;
   }
-  .note-item, .issue-item {
+  .note-item, .issue-item, .absence-item {
     background-color: #ffffff;
     border: 1px solid #ced4da;
     border-left: 4px solid #2b8a3e;
     padding: 10px;
     margin-bottom: 8px;
     border-radius: 4px;
+  }
+  .absence-item.sick {
+    border-left-color: #b91c1c;
+  }
+  .absence-item.vac {
+    border-left-color: #1864ab;
   }
   .issue-item {
     border-left-color: #d97706;
@@ -528,9 +605,10 @@
     background-color: #f8f9fa;
     border: 1px dashed #495057;
     padding: 10px;
-    font-size: 14px;
+    font-size: 13px;
     color: #000000;
     white-space: pre-wrap;
+    word-break: break-all;
     border-radius: 6px;
     margin-top: 10px;
     display: none;
@@ -558,25 +636,30 @@
 <div class="header">
   <div class="header-left">
     <div class="app-title">Trumpf</div>
-    <div class="date-badge" id="todayLabel">Caricamento data...</div>
+    <div class="date-badge" id="todayLabel">...</div>
   </div>
   <div class="header-right">
-    <span class="shift-badge">Turno 06:15</span>
+    <span class="shift-badge" id="shiftBadgeText">Turno 06:15</span><br>
+    <div class="lang-switch">
+      <button type="button" id="langBtnIt" class="lang-btn active" onclick="setLanguage('it')">IT</button>
+      <button type="button" id="langBtnDe" class="lang-btn" onclick="setLanguage('de')">DE</button>
+    </div>
   </div>
 </div>
 
 <div class="nav-bar">
-  <div class="nav-btn active" onclick="switchTab('oggi', this)">Oggi</div>
-  <div class="nav-btn" onclick="switchTab('gr', this)"><span class="gr-circle">GR</span></div>
-  <div class="nav-btn" onclick="switchTab('segnalazioni', this)">Materiali/Guasti <span class="badge-count" id="openIssuesBadge" style="display:none;">0</span></div>
-  <div class="nav-btn" onclick="switchTab('edifici', this)">Edifici</div>
+  <div class="nav-btn active" id="navOggi" onclick="switchTab('oggi', this)">Oggi</div>
+  <div class="nav-btn" id="navGr" onclick="switchTab('gr', this)"><span class="gr-circle">GR</span></div>
+  <div class="nav-btn" id="navSegn" onclick="switchTab('segnalazioni', this)">Mat./Guasti <span class="badge-count" id="openIssuesBadge" style="display:none;">0</span></div>
+  <div class="nav-btn" id="navAssenze" onclick="switchTab('assenze', this)">Mal./Ferie</div>
+  <div class="nav-btn" id="navEdifici" onclick="switchTab('edifici', this)">Edifici</div>
 </div>
 
 <div class="container">
 
   <div id="tab-oggi" class="tab-panel active">
     <div class="card">
-      <div class="card-title">Aufgaben (tocca per completare e passare al giorno dopo)</div>
+      <div class="card-title" id="lblAufgabenCard">Aufgaben</div>
       <div id="advanceToast" class="toast-msg"></div>
       <div id="aufgabenList"></div>
       <div id="completedAufgabenSection"></div>
@@ -584,75 +667,68 @@
     </div>
 
     <div class="card">
-      <div class="card-title">Nuova Aufgabe</div>
+      <div class="card-title" id="lblNewAufgabeCard">Nuova Aufgabe</div>
 
-      <label for="aufgabeTitle">Attività / Aufgabe</label>
-      <input type="text" id="aufgabeTitle" placeholder="Scrivi la Aufgabe...">
+      <label for="aufgabeTitle" id="lblAufgabeTitle">Attività / Aufgabe</label>
+      <input type="text" id="aufgabeTitle" placeholder="...">
 
-      <label>Giorni della settimana in cui la fai</label>
+      <label id="lblWeekDays">Giorni della settimana</label>
       <div class="days-grid" id="newAufgabeDaysGrid">
-        <div class="day-pill selected" data-day="1" onclick="toggleDayPill(this)">Lun</div>
-        <div class="day-pill selected" data-day="2" onclick="toggleDayPill(this)">Mar</div>
-        <div class="day-pill selected" data-day="3" onclick="toggleDayPill(this)">Mer</div>
-        <div class="day-pill selected" data-day="4" onclick="toggleDayPill(this)">Gio</div>
-        <div class="day-pill selected" data-day="5" onclick="toggleDayPill(this)">Ven</div>
-        <div class="day-pill" data-day="6" onclick="toggleDayPill(this)">Sab</div>
-        <div class="day-pill" data-day="0" onclick="toggleDayPill(this)">Dom</div>
+        <div class="day-pill selected" data-day="1" onclick="toggleDayPill(this)" id="dayPill1">Lun</div>
+        <div class="day-pill selected" data-day="2" onclick="toggleDayPill(this)" id="dayPill2">Mar</div>
+        <div class="day-pill selected" data-day="3" onclick="toggleDayPill(this)" id="dayPill3">Mer</div>
+        <div class="day-pill selected" data-day="4" onclick="toggleDayPill(this)" id="dayPill4">Gio</div>
+        <div class="day-pill selected" data-day="5" onclick="toggleDayPill(this)" id="dayPill5">Ven</div>
+        <div class="day-pill" data-day="6" onclick="toggleDayPill(this)" id="dayPill6">Sab</div>
+        <div class="day-pill" data-day="0" onclick="toggleDayPill(this)" id="dayPill0">Dom</div>
       </div>
 
       <div class="row-2col">
         <div class="col-half">
-          <label for="aufgabeDate">Data inizio / prossima</label>
+          <label for="aufgabeDate" id="lblAufgabeDate">Data</label>
           <input type="date" id="aufgabeDate">
         </div>
         <div class="col-half">
-          <label for="aufgabeTime">Orario</label>
+          <label for="aufgabeTime" id="lblAufgabeTime">Orario</label>
           <input type="time" id="aufgabeTime" value="06:15">
         </div>
       </div>
 
-      <label for="aufgabeBuilding">Edificio (opzionale)</label>
+      <label for="aufgabeBuilding" id="lblAufgabeBuilding">Edificio</label>
       <select id="aufgabeBuilding"></select>
 
       <div class="gr-toggle-box" onclick="toggleNewAufgabeGr()">
         <div class="gr-toggle-left">
           <input type="checkbox" id="aufgabeIsGr" onclick="event.stopPropagation(); updateGrToggleVisual();" style="width:auto; margin:0 8px 0 0; vertical-align:middle;">
-          Includi in <span class="gr-circle-sm" style="margin-left:4px;">GR</span>
+          <span id="lblIncludeGr">Includi in</span> <span class="gr-circle-sm" style="margin-left:4px;">GR</span>
         </div>
         <div class="gr-toggle-right" id="grToggleStatus" style="font-size:13px; color:#343a40;">NO</div>
       </div>
 
-      <button type="button" class="btn btn-primary" onclick="addAufgabe()">+ Aggiungi Aufgabe</button>
+      <button type="button" class="btn btn-primary" id="btnAddAufgabe" onclick="addAufgabe()">+ Aggiungi Aufgabe</button>
     </div>
 
     <div class="card">
-      <div class="card-title">Note (Aufgabe, Data, Edificio, Ripetizione)</div>
+      <div class="card-title" id="lblNotesCard">Note</div>
 
-      <label for="oggiNoteAufgabe">Aufgabe / Nota</label>
-      <input type="text" id="oggiNoteAufgabe" placeholder="Scrivi Aufgabe o dettaglio nota...">
+      <label for="oggiNoteAufgabe" id="lblNoteAufgabe">Aufgabe / Nota</label>
+      <input type="text" id="oggiNoteAufgabe" placeholder="...">
 
       <div class="row-2col">
         <div class="col-half">
-          <label for="oggiNoteDate">Data</label>
+          <label for="oggiNoteDate" id="lblNoteDate">Data</label>
           <input type="date" id="oggiNoteDate">
         </div>
         <div class="col-half">
-          <label for="oggiNoteBuilding">Edificio (collegato a Edifici)</label>
+          <label for="oggiNoteBuilding" id="lblNoteBuilding">Edificio</label>
           <select id="oggiNoteBuilding"></select>
         </div>
       </div>
 
-      <label for="oggiNoteRepeat">Ripetizione</label>
-      <select id="oggiNoteRepeat">
-        <option value="Nessuna">Nessuna</option>
-        <option value="Giornaliera">Giornaliera</option>
-        <option value="Settimanale">Settimanale</option>
-        <option value="Mensile">Mensile</option>
-        <option value="Ogni 2 settimane">Ogni 2 settimane</option>
-        <option value="Ogni 3 mesi">Ogni 3 mesi</option>
-      </select>
+      <label for="oggiNoteRepeat" id="lblNoteRepeat">Ripetizione</label>
+      <select id="oggiNoteRepeat"></select>
 
-      <button type="button" class="btn btn-primary" onclick="addOggiNote()">+ Aggiungi nota</button>
+      <button type="button" class="btn btn-primary" id="btnAddOggiNote" onclick="addOggiNote()">+ Aggiungi nota</button>
 
       <div id="oggiNotesList" style="margin-top:12px;"></div>
     </div>
@@ -665,72 +741,347 @@
 
   <div id="tab-segnalazioni" class="tab-panel">
     <div class="card">
-      <div class="card-title">Nuova segnalazione</div>
+      <div class="card-title" id="lblNewIssueCard">Nuova segnalazione</div>
 
-      <label for="issueType">Tipo</label>
-      <select id="issueType">
-        <option value="Materiale">Materiale mancante (Carta, Sapone, Disinfettante...)</option>
-        <option value="Guasto">Guasto / Riparazione</option>
-      </select>
+      <label for="issueType" id="lblIssueType">Tipo</label>
+      <select id="issueType"></select>
 
-      <label for="issueLocation">Edificio / Zona</label>
+      <label for="issueLocation" id="lblIssueLocation">Edificio / Zona</label>
       <select id="issueLocation"></select>
 
-      <label for="issueDesc">Descrizione</label>
-      <input type="text" id="issueDesc" placeholder="Es. Manca sapone / Rubinetto perde">
+      <label for="issueDesc" id="lblIssueDesc">Descrizione</label>
+      <input type="text" id="issueDesc" placeholder="...">
 
-      <button type="button" class="btn btn-primary" onclick="addIssue()">+ Aggiungi alla lista</button>
+      <button type="button" class="btn btn-primary" id="btnAddIssue" onclick="addIssue()">+ Aggiungi</button>
     </div>
 
     <div class="card">
-      <div class="card-title">Elenco aperto &amp; storico</div>
+      <div class="card-title" id="lblIssuesListCard">Elenco segnalazioni</div>
       <div id="issuesList"></div>
 
       <div style="margin-top:12px;">
-        <button type="button" class="btn btn-secondary" onclick="generateSmsReport()">Prepara testo riepilogo</button>
+        <button type="button" class="btn btn-secondary" id="btnSmsReport" onclick="generateSmsReport()">Riepilogo</button>
         <div id="smsReportBox" class="sms-box"></div>
       </div>
     </div>
   </div>
 
-  <div id="tab-edifici" class="tab-panel">
+  <div id="tab-assenze" class="tab-panel">
     <div class="card">
-      <div class="card-title">Aggiungi edificio</div>
-      <label for="newBuildingName">Nome edificio</label>
-      <input type="text" id="newBuildingName" placeholder="Scrivi il nome dell'edificio...">
-      <button type="button" class="btn btn-primary" onclick="addBuilding()">+ Aggiungi edificio</button>
+      <div class="card-title" id="lblAbsenceCard">Nuova registrazione Malattia / Ferie</div>
+
+      <label for="absKind" id="lblAbsKind">Categoria</label>
+      <select id="absKind" onchange="updateAbsenceFormFields()">
+        <option value="sick" id="optSick">Malattia</option>
+        <option value="vac" id="optVac">Ferie</option>
+      </select>
+
+      <div class="row-2col">
+        <div class="col-half">
+          <label for="absStartDate" id="lblAbsStart">Data inizio</label>
+          <input type="date" id="absStartDate">
+        </div>
+        <div class="col-half">
+          <label for="absEndDate" id="lblAbsEnd">Data fine</label>
+          <input type="date" id="absEndDate">
+        </div>
+      </div>
+
+      <div id="sickReasonBox">
+        <label for="absReason" id="lblAbsReason">Perché / Motivo malattia</label>
+        <input type="text" id="absReason" placeholder="...">
+      </div>
+
+      <div id="vacOptionsBox" style="display:none;">
+        <div class="row-2col">
+          <div class="col-half">
+            <label for="absVacType" id="lblVacType">Tipo ferie</label>
+            <select id="absVacType">
+              <option value="UU">UU</option>
+              <option value="BU">BU</option>
+            </select>
+          </div>
+          <div class="col-half">
+            <label for="absApproved" id="lblAbsApproved">Approvate</label>
+            <select id="absApproved"></select>
+          </div>
+        </div>
+      </div>
+
+      <label for="absExtraNote" id="lblAbsNote">Note</label>
+      <input type="text" id="absExtraNote" placeholder="...">
+
+      <button type="button" class="btn btn-primary" id="btnAddAbsence" onclick="addAbsenceRecord()">+ Salva</button>
     </div>
 
     <div class="card">
-      <div class="card-title">I tuoi edifici</div>
+      <div class="card-title" id="lblAbsenceListCard">Storico Malattia &amp; Ferie</div>
+      <div id="absencesList"></div>
+    </div>
+  </div>
+
+  <div id="tab-edifici" class="tab-panel">
+    <div class="card">
+      <div class="card-title" id="lblAddBuildingCard">Aggiungi edificio</div>
+      <label for="newBuildingName" id="lblNewBuildingName">Nome edificio</label>
+      <input type="text" id="newBuildingName" placeholder="...">
+      <button type="button" class="btn btn-primary" id="btnAddBuilding" onclick="addBuilding()">+ Aggiungi edificio</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title" id="lblMyBuildingsCard">I tuoi edifici</div>
       <div id="buildingsManagerList"></div>
       <div class="helper-hint" id="saveBuildingsFeedback"></div>
     </div>
 
     <div class="card">
-      <div class="card-title">Backup Dati</div>
-      <button type="button" class="btn btn-secondary" onclick="exportBackupText()">Mostra codice backup</button>
+      <div class="card-title" id="lblBackupCard">Backup &amp; Ripristino Dati</div>
+
+      <button type="button" class="btn btn-primary" id="btnDownloadBackup" onclick="downloadBackupFile()">Scarica file backup (.json)</button>
+      <button type="button" class="btn btn-secondary" id="btnBackup" onclick="exportBackupText()">Mostra / Copia testo backup</button>
       <div id="backupBox" class="sms-box"></div>
+
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid #dee2e6;">
+        <label for="restoreFileInput" id="lblRestoreFile">Ripristina da file backup (.json)</label>
+        <input type="file" id="restoreFileInput" accept=".json,application/json" style="width:100%; color:#000000; margin-bottom:8px;" onchange="restoreFromFile(this)">
+
+        <label for="restoreTextBox" id="lblRestoreText">Oppure incolla qui il codice backup salvato</label>
+        <textarea id="restoreTextBox" rows="3" placeholder="..."></textarea>
+        <button type="button" class="btn btn-warning" id="btnRestoreText" onclick="restoreFromText()">Ripristina da codice</button>
+      </div>
+
+      <div class="helper-hint" id="backupRestoreFeedback"></div>
     </div>
   </div>
 
 </div>
 
 <script type="text/javascript">
-var STORAGE_KEY = "trumpf_bb10_v8";
+var STORAGE_KEY = "trumpf_bb10_main";
+var LEGACY_KEYS = ["trumpf_bb10_v9", "trumpf_bb10_v8", "trumpf_bb10_v7", "trumpf_bb10_v6", "trumpf_bb10_v5"];
+
+var I18N = {
+  it: {
+    shift: "Turno 06:15",
+    navOggi: "Oggi",
+    navSegn: "Mat./Guasti",
+    navAssenze: "Mal./Ferie",
+    navEdifici: "Edifici",
+    aufgabenCard: "Aufgaben (tocca per completare e passare al giorno dopo)",
+    newAufgabeCard: "Nuova Aufgabe",
+    aufgabeTitle: "Attività / Aufgabe",
+    aufgabeTitlePh: "Scrivi la Aufgabe...",
+    weekDays: "Giorni della settimana",
+    aufgabeDate: "Data inizio / prossima",
+    aufgabeTime: "Orario",
+    aufgabeBuilding: "Edificio (opzionale)",
+    includeGr: "Includi in",
+    addAufgabe: "+ Aggiungi Aufgabe",
+    notesCard: "Note (Aufgabe, Data, Edificio, Ripetizione)",
+    noteAufgabePh: "Scrivi Aufgabe o nota...",
+    noteDate: "Data",
+    noteBuilding: "Edificio",
+    noteRepeat: "Ripetizione",
+    addNota: "+ Aggiungi nota",
+    repeatOpts: ["Nessuna", "Giornaliera", "Settimanale", "Mensile", "Ogni 2 settimane", "Ogni 3 mesi"],
+    newIssueCard: "Nuova segnalazione",
+    issueType: "Tipo",
+    issueOpts: [
+      { v: "Materiale", t: "Materiale mancante" },
+      { v: "Guasto", t: "Guasto / Riparazione" }
+    ],
+    issueLocation: "Edificio / Zona",
+    issueDesc: "Descrizione",
+    issueDescPh: "Es. Manca sapone / Rubinetto perde",
+    addIssue: "+ Aggiungi alla lista",
+    issuesListCard: "Elenco aperto & storico",
+    smsReport: "Prepara testo riepilogo",
+    absenceCard: "Nuova registrazione Malattia / Ferie",
+    absKind: "Categoria",
+    optSick: "Malattia",
+    optVac: "Ferie",
+    absStart: "Data inizio",
+    absEnd: "Data fine",
+    absReason: "Perché / Motivo malattia",
+    absReasonPh: "Scrivi il motivo...",
+    vacType: "Tipo ferie",
+    absApproved: "Approvate",
+    approvedOpts: [
+      { v: "yes", t: "Sì - Approvate" },
+      { v: "no", t: "No - In attesa" }
+    ],
+    absNote: "Note",
+    absNotePh: "Note aggiuntive...",
+    addAbsence: "+ Salva assenza",
+    absenceListCard: "Storico Malattia & Ferie",
+    addBuildingCard: "Aggiungi edificio",
+    newBuildingName: "Nome edificio",
+    newBuildingPh: "Scrivi il nome dell'edificio...",
+    addBuilding: "+ Aggiungi edificio",
+    myBuildingsCard: "I tuoi edifici",
+    backupCard: "Backup & Ripristino Dati",
+    downloadBackup: "Scarica file backup (.json)",
+    showBackup: "Mostra / Copia testo backup",
+    restoreFileLbl: "Ripristina da file backup (.json)",
+    restoreTextLbl: "Oppure incolla qui il codice backup salvato",
+    restoreTextPh: "Incolla qui il testo JSON del backup...",
+    restoreTextBtn: "Ripristina da codice",
+    restoreConfirm: "Ripristinare i dati del backup sostituendo quelli attuali sullo schermo?",
+    restoreSuccess: "✓ Dati ripristinati correttamente!",
+    restoreInvalid: "Codice o file di backup non valido.",
+    noBuildings: "Nessun edificio aggiunto.",
+    noAufgaben: "Nessuna Aufgabe inserita.",
+    noNotes: "Nessuna nota salvata.",
+    noIssues: "Nessuna segnalazione registrata.",
+    noAbsences: "Nessuna registrazione di malattia o ferie.",
+    dueTodayLbl: "Da fare oggi / in scadenza",
+    completedLbl: "Completate",
+    showCompleted: "Mostra completate",
+    hideCompleted: "Nascondi completate",
+    daysPrefix: "Giorni",
+    nextLbl: "Prossima",
+    doneLbl: "Completata",
+    todayTag: "OGGI",
+    nextDayTag: "PROSSIMA",
+    completedTag: "COMPLETATA",
+    reasonPrefix: "Motivo",
+    vacTypePrefix: "Tipo",
+    approvedTag: "APPROVATE",
+    pendingTag: "IN ATTESA",
+    sickTag: "MALATTIA",
+    vacTag: "FERIE",
+    delBtn: "Elimina",
+    saveNameBtn: "Salva nome",
+    deepBtn: "Segna approfondita",
+    deepPrefix: "Approfondita",
+    completeGrBtn: "✓ Completa & prossimo giorno",
+    noneBuildingOpt: "-- Nessun edificio --",
+    generalOpt: "Generale",
+    savedNameMsg: "✓ Nome edificio aggiornato!",
+    daysShort: ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"],
+    daysFull: ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"],
+    months: ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"]
+  },
+  de: {
+    shift: "Schicht 06:15",
+    navOggi: "Heute",
+    navSegn: "Mat./Defekt",
+    navAssenze: "Krank/Urlaub",
+    navEdifici: "Gebäude",
+    aufgabenCard: "Aufgaben (antippen für erledigt & nächster Tag)",
+    newAufgabeCard: "Neue Aufgabe",
+    aufgabeTitle: "Tätigkeit / Aufgabe",
+    aufgabeTitlePh: "Aufgabe eingeben...",
+    weekDays: "Wochentage",
+    aufgabeDate: "Startdatum / nächstes Datum",
+    aufgabeTime: "Uhrzeit",
+    aufgabeBuilding: "Gebäude (optional)",
+    includeGr: "Aufnehmen in",
+    addAufgabe: "+ Aufgabe hinzufügen",
+    notesCard: "Notizen (Aufgabe, Datum, Gebäude, Wiederholung)",
+    noteAufgabePh: "Aufgabe oder Notiz eingeben...",
+    noteDate: "Datum",
+    noteBuilding: "Gebäude",
+    noteRepeat: "Wiederholung",
+    addNota: "+ Notiz hinzufügen",
+    repeatOpts: ["Keine", "Täglich", "Wöchentlich", "Monatlich", "Alle 2 Wochen", "Alle 3 Monate"],
+    newIssueCard: "Neue Meldung",
+    issueType: "Art",
+    issueOpts: [
+      { v: "Materiale", t: "Material fehlt" },
+      { v: "Guasto", t: "Defekt / Reparatur" }
+    ],
+    issueLocation: "Gebäude / Bereich",
+    issueDesc: "Beschreibung",
+    issueDescPh: "Z. B. Seife fehlt / Wasserhahn tropft",
+    addIssue: "+ Zur Liste hinzufügen",
+    issuesListCard: "Offene Meldungen & Verlauf",
+    smsReport: "Zusammenfassung erstellen",
+    absenceCard: "Neuer Eintrag Krankheit / Urlaub",
+    absKind: "Kategorie",
+    optSick: "Krankheit",
+    optVac: "Urlaub",
+    absStart: "Startdatum",
+    absEnd: "Enddatum",
+    absReason: "Grund der Krankheit",
+    absReasonPh: "Grund eingeben...",
+    vacType: "Urlaubsart",
+    absApproved: "Genehmigt",
+    approvedOpts: [
+      { v: "yes", t: "Ja - Genehmigt" },
+      { v: "no", t: "Nein - Offen" }
+    ],
+    absNote: "Notizen",
+    absNotePh: "Zusätzliche Notizen...",
+    addAbsence: "+ Speichern",
+    absenceListCard: "Übersicht Krankheit & Urlaub",
+    addBuildingCard: "Gebäude hinzufügen",
+    newBuildingName: "Gebäudename",
+    newBuildingPh: "Gebäudename eingeben...",
+    addBuilding: "+ Gebäude hinzufügen",
+    myBuildingsCard: "Meine Gebäude",
+    backupCard: "Backup & Wiederherstellung",
+    downloadBackup: "Backup-Datei laden (.json)",
+    showBackup: "Backup-Text anzeigen",
+    restoreFileLbl: "Aus Backup-Datei wiederherstellen (.json)",
+    restoreTextLbl: "Oder Backup-Code hier einfügen",
+    restoreTextPh: "JSON-Backup hier einfügen...",
+    restoreTextBtn: "Aus Code wiederherstellen",
+    restoreConfirm: "Backup-Daten laden und aktuelle Daten überschreiben?",
+    restoreSuccess: "✓ Daten erfolgreich wiederhergestellt!",
+    restoreInvalid: "Ungültiger Backup-Code oder ungültige Datei.",
+    noBuildings: "Noch keine Gebäude hinzugefügt.",
+    noAufgaben: "Noch keine Aufgaben vorhanden.",
+    noNotes: "Noch keine Notizen gespeichert.",
+    noIssues: "Keine Meldungen vorhanden.",
+    noAbsences: "Keine Einträge für Krankheit oder Urlaub.",
+    dueTodayLbl: "Heute / fällig",
+    completedLbl: "Erledigt",
+    showCompleted: "Erledigte anzeigen",
+    hideCompleted: "Erledigte ausblenden",
+    daysPrefix: "Tage",
+    nextLbl: "Nächster",
+    doneLbl: "Erledigt",
+    todayTag: "HEUTE",
+    nextDayTag: "NÄCHSTER",
+    completedTag: "ERLEDIGT",
+    reasonPrefix: "Grund",
+    vacTypePrefix: "Art",
+    approvedTag: "GENEHMIGT",
+    pendingTag: "OFFEN",
+    sickTag: "KRANKHEIT",
+    vacTag: "URLAUB",
+    delBtn: "Löschen",
+    saveNameBtn: "Name speichern",
+    deepBtn: "Grundreinigung",
+    deepPrefix: "Grundreinigung",
+    completeGrBtn: "✓ Erledigt & nächster Tag",
+    noneBuildingOpt: "-- Kein Gebäude --",
+    generalOpt: "Allgemein",
+    savedNameMsg: "✓ Gebäudename gespeichert!",
+    daysShort: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+    daysFull: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
+    months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"]
+  }
+};
 
 var defaultState = {
+  lang: "it",
   hideCompletedAufgaben: false,
   buildings: [],
   aufgaben: [],
   oggiNotes: [],
   grItems: [],
-  issues: []
+  issues: [],
+  absences: []
 };
 
 var appState = null;
-var DAY_NAMES_SHORT = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
-var DAY_NAMES_FULL = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+
+function tStr(key) {
+  var lang = (appState && appState.lang === "de") ? "de" : "it";
+  return I18N[lang][key] || I18N.it[key] || "";
+}
 
 function toIsoDate(d) {
   var yyyy = d.getFullYear();
@@ -748,13 +1099,14 @@ function parseIsoDate(isoStr) {
 
 function getTodayInfo() {
   var now = new Date();
-  var months = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
+  var lang = (appState && appState.lang === "de") ? "de" : "it";
+  var pack = I18N[lang];
   var dayIndex = now.getDay();
   var dd = now.getDate();
   var mm = now.getMonth() + 1;
   var iso = toIsoDate(now);
   var shortDate = (dd < 10 ? "0" + dd : dd) + "/" + (mm < 10 ? "0" + mm : mm);
-  var readable = DAY_NAMES_FULL[dayIndex] + " " + dd + " " + months[now.getMonth()] + " " + now.getFullYear();
+  var readable = pack.daysFull[dayIndex] + " " + dd + " " + pack.months[now.getMonth()] + " " + now.getFullYear();
   return {
     dayIndex: dayIndex,
     iso: iso,
@@ -763,23 +1115,27 @@ function getTodayInfo() {
   };
 }
 
-function formatDateWithDayIt(isoStr) {
+function formatDateWithDay(isoStr) {
   if (!isoStr) return "";
+  var lang = (appState && appState.lang === "de") ? "de" : "it";
+  var dShort = I18N[lang].daysShort;
   var d = parseIsoDate(isoStr);
   var parts = isoStr.split("-");
   var ddmmyyyy = (parts.length === 3) ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : isoStr;
-  return DAY_NAMES_SHORT[d.getDay()] + " " + ddmmyyyy;
+  return dShort[d.getDay()] + " " + ddmmyyyy;
 }
 
 function formatDaysList(daysArr) {
-  if (!daysArr || daysArr.length === 0) return "Nessun giorno fissato";
+  if (!daysArr || daysArr.length === 0) return "-";
+  var lang = (appState && appState.lang === "de") ? "de" : "it";
+  var dShort = I18N[lang].daysShort;
   var order = [1, 2, 3, 4, 5, 6, 0];
   var labels = [];
   for (var i = 0; i < order.length; i++) {
     var d = order[i];
     for (var j = 0; j < daysArr.length; j++) {
       if (parseInt(daysArr[j], 10) === d) {
-        labels.push(DAY_NAMES_SHORT[d]);
+        labels.push(dShort[d]);
         break;
       }
     }
@@ -793,7 +1149,6 @@ function computeNextScheduledIso(currentIso, daysArr) {
     baseDate.setDate(baseDate.getDate() + 1);
     return toIsoDate(baseDate);
   }
-
   for (var offset = 1; offset <= 7; offset++) {
     var candidate = new Date(baseDate.getTime());
     candidate.setDate(candidate.getDate() + offset);
@@ -804,52 +1159,183 @@ function computeNextScheduledIso(currentIso, daysArr) {
       }
     }
   }
-
   baseDate.setDate(baseDate.getDate() + 1);
   return toIsoDate(baseDate);
+}
+
+function normalizeState(parsed) {
+  var base = JSON.parse(JSON.stringify(defaultState));
+  if (!parsed || typeof parsed !== "object") return base;
+  if (parsed.lang === "de" || parsed.lang === "it") base.lang = parsed.lang;
+  if (typeof parsed.hideCompletedAufgaben === "boolean") base.hideCompletedAufgaben = parsed.hideCompletedAufgaben;
+  if (parsed.buildings && parsed.buildings.length) base.buildings = parsed.buildings;
+  if (parsed.aufgaben && parsed.aufgaben.length) base.aufgaben = parsed.aufgaben;
+  if (parsed.oggiNotes && parsed.oggiNotes.length) base.oggiNotes = parsed.oggiNotes;
+  if (parsed.grItems && parsed.grItems.length) base.grItems = parsed.grItems;
+  if (parsed.issues && parsed.issues.length) base.issues = parsed.issues;
+  if (parsed.absences && parsed.absences.length) base.absences = parsed.absences;
+  return base;
 }
 
 function loadState() {
   try {
     var raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      appState = JSON.parse(raw);
-    } else {
-      appState = JSON.parse(JSON.stringify(defaultState));
+    if (!raw) {
+      for (var i = 0; i < LEGACY_KEYS.length; i++) {
+        var oldRaw = localStorage.getItem(LEGACY_KEYS[i]);
+        if (oldRaw) {
+          raw = oldRaw;
+          break;
+        }
+      }
     }
+    appState = raw ? normalizeState(JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState));
+    saveState();
   } catch (e) {
     appState = JSON.parse(JSON.stringify(defaultState));
   }
-
-  if (typeof appState.hideCompletedAufgaben !== "boolean") appState.hideCompletedAufgaben = false;
-  if (!appState.buildings) appState.buildings = [];
-  if (!appState.aufgaben) appState.aufgaben = [];
-  if (!appState.oggiNotes) appState.oggiNotes = [];
-  if (!appState.grItems) appState.grItems = [];
-  if (!appState.issues) appState.issues = [];
 }
 
 function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
   } catch (e) {
-    alert("Errore salvataggio locale: " + e.message);
+    alert("Save error: " + e.message);
   }
+}
+
+function applyStaticTranslations() {
+  var lang = appState.lang;
+  var pack = I18N[lang];
+  document.documentElement.lang = lang;
+
+  document.getElementById("langBtnIt").className = "lang-btn" + (lang === "it" ? " active" : "");
+  document.getElementById("langBtnDe").className = "lang-btn" + (lang === "de" ? " active" : "");
+
+  document.getElementById("shiftBadgeText").innerHTML = pack.shift;
+  document.getElementById("navOggi").innerHTML = pack.navOggi;
+
+  var badge = document.getElementById("openIssuesBadge");
+  var badgeHtml = badge.outerHTML;
+  document.getElementById("navSegn").innerHTML = pack.navSegn + " " + badgeHtml;
+
+  document.getElementById("navAssenze").innerHTML = pack.navAssenze;
+  document.getElementById("navEdifici").innerHTML = pack.navEdifici;
+
+  var dayIds = [1, 2, 3, 4, 5, 6, 0];
+  for (var i = 0; i < dayIds.length; i++) {
+    var dNum = dayIds[i];
+    document.getElementById("dayPill" + dNum).innerHTML = pack.daysShort[dNum];
+  }
+
+  document.getElementById("lblAufgabenCard").innerHTML = pack.aufgabenCard;
+  document.getElementById("lblNewAufgabeCard").innerHTML = pack.newAufgabeCard;
+  document.getElementById("lblAufgabeTitle").innerHTML = pack.aufgabeTitle;
+  document.getElementById("aufgabeTitle").placeholder = pack.aufgabeTitlePh;
+  document.getElementById("lblWeekDays").innerHTML = pack.weekDays;
+  document.getElementById("lblAufgabeDate").innerHTML = pack.aufgabeDate;
+  document.getElementById("lblAufgabeTime").innerHTML = pack.aufgabeTime;
+  document.getElementById("lblAufgabeBuilding").innerHTML = pack.aufgabeBuilding;
+  document.getElementById("lblIncludeGr").innerHTML = pack.includeGr;
+  document.getElementById("btnAddAufgabe").innerHTML = pack.addAufgabe;
+
+  document.getElementById("lblNotesCard").innerHTML = pack.notesCard;
+  document.getElementById("oggiNoteAufgabe").placeholder = pack.noteAufgabePh;
+  document.getElementById("lblNoteDate").innerHTML = pack.noteDate;
+  document.getElementById("lblNoteBuilding").innerHTML = pack.noteBuilding;
+  document.getElementById("lblNoteRepeat").innerHTML = pack.noteRepeat;
+  document.getElementById("btnAddOggiNote").innerHTML = pack.addNota;
+
+  var repSel = document.getElementById("oggiNoteRepeat");
+  var prevRepIdx = repSel.selectedIndex >= 0 ? repSel.selectedIndex : 0;
+  var repHtml = "";
+  for (var r = 0; r < pack.repeatOpts.length; r++) {
+    repHtml += '<option value="' + escapeHtml(pack.repeatOpts[r]) + '">' + escapeHtml(pack.repeatOpts[r]) + '</option>';
+  }
+  repSel.innerHTML = repHtml;
+  repSel.selectedIndex = prevRepIdx < repSel.options.length ? prevRepIdx : 0;
+
+  document.getElementById("lblNewIssueCard").innerHTML = pack.newIssueCard;
+  document.getElementById("lblIssueType").innerHTML = pack.issueType;
+  var issTypeSel = document.getElementById("issueType");
+  var prevIssIdx = issTypeSel.selectedIndex >= 0 ? issTypeSel.selectedIndex : 0;
+  var issHtml = "";
+  for (var k = 0; k < pack.issueOpts.length; k++) {
+    issHtml += '<option value="' + escapeHtml(pack.issueOpts[k].v) + '">' + escapeHtml(pack.issueOpts[k].t) + '</option>';
+  }
+  issTypeSel.innerHTML = issHtml;
+  issTypeSel.selectedIndex = prevIssIdx < issTypeSel.options.length ? prevIssIdx : 0;
+
+  document.getElementById("lblIssueLocation").innerHTML = pack.issueLocation;
+  document.getElementById("lblIssueDesc").innerHTML = pack.issueDesc;
+  document.getElementById("issueDesc").placeholder = pack.issueDescPh;
+  document.getElementById("btnAddIssue").innerHTML = pack.addIssue;
+  document.getElementById("lblIssuesListCard").innerHTML = pack.issuesListCard;
+  document.getElementById("btnSmsReport").innerHTML = pack.smsReport;
+
+  document.getElementById("lblAbsenceCard").innerHTML = pack.absenceCard;
+  document.getElementById("lblAbsKind").innerHTML = pack.absKind;
+  document.getElementById("optSick").innerHTML = pack.optSick;
+  document.getElementById("optVac").innerHTML = pack.optVac;
+  document.getElementById("lblAbsStart").innerHTML = pack.absStart;
+  document.getElementById("lblAbsEnd").innerHTML = pack.absEnd;
+  document.getElementById("lblAbsReason").innerHTML = pack.absReason;
+  document.getElementById("absReason").placeholder = pack.absReasonPh;
+  document.getElementById("lblVacType").innerHTML = pack.vacType;
+  document.getElementById("lblAbsApproved").innerHTML = pack.absApproved;
+
+  var appSel = document.getElementById("absApproved");
+  var prevAppVal = appSel.value || "yes";
+  appSel.innerHTML =
+    '<option value="yes">' + escapeHtml(pack.approvedOpts[0].t) + '</option>' +
+    '<option value="no">' + escapeHtml(pack.approvedOpts[1].t) + '</option>';
+  appSel.value = prevAppVal;
+
+  document.getElementById("lblAbsNote").innerHTML = pack.absNote;
+  document.getElementById("absExtraNote").placeholder = pack.absNotePh;
+  document.getElementById("btnAddAbsence").innerHTML = pack.addAbsence;
+  document.getElementById("lblAbsenceListCard").innerHTML = pack.absenceListCard;
+
+  document.getElementById("lblAddBuildingCard").innerHTML = pack.addBuildingCard;
+  document.getElementById("lblNewBuildingName").innerHTML = pack.newBuildingName;
+  document.getElementById("newBuildingName").placeholder = pack.newBuildingPh;
+  document.getElementById("btnAddBuilding").innerHTML = pack.addBuilding;
+  document.getElementById("lblMyBuildingsCard").innerHTML = pack.myBuildingsCard;
+
+  document.getElementById("lblBackupCard").innerHTML = pack.backupCard;
+  document.getElementById("btnDownloadBackup").innerHTML = pack.downloadBackup;
+  document.getElementById("btnBackup").innerHTML = pack.showBackup;
+  document.getElementById("lblRestoreFile").innerHTML = pack.restoreFileLbl;
+  document.getElementById("lblRestoreText").innerHTML = pack.restoreTextLbl;
+  document.getElementById("restoreTextBox").placeholder = pack.restoreTextPh;
+  document.getElementById("btnRestoreText").innerHTML = pack.restoreTextBtn;
+
+  updateGrToggleVisual();
+  updateAbsenceFormFields();
+}
+
+function setLanguage(langCode) {
+  if (langCode !== "de" && langCode !== "it") langCode = "it";
+  appState.lang = langCode;
+  saveState();
+  applyStaticTranslations();
+  populateBuildingSelects();
+  renderAufgaben();
+  renderOggiNotes();
+  renderGrAufgaben();
+  renderGrBuildings();
+  renderIssues();
+  renderAbsences();
+  renderBuildingsManager();
 }
 
 function switchTab(tabName, btnEl) {
   var panels = document.getElementsByClassName("tab-panel");
-  for (var i = 0; i < panels.length; i++) {
-    panels[i].className = "tab-panel";
-  }
+  for (var i = 0; i < panels.length; i++) panels[i].className = "tab-panel";
   var btns = document.getElementsByClassName("nav-btn");
-  for (var j = 0; j < btns.length; j++) {
-    btns[j].className = "nav-btn";
-  }
+  for (var j = 0; j < btns.length; j++) btns[j].className = "nav-btn";
   document.getElementById("tab-" + tabName).className = "tab-panel active";
-  if (btnEl) {
-    btnEl.className = "nav-btn active";
-  }
+  if (btnEl) btnEl.className = "nav-btn active";
   populateBuildingSelects();
   if (tabName === "gr") {
     renderGrAufgaben();
@@ -894,10 +1380,10 @@ function updateGrToggleVisual() {
   var cb = document.getElementById("aufgabeIsGr");
   var st = document.getElementById("grToggleStatus");
   if (cb.checked) {
-    st.innerHTML = "SI (in GR)";
+    st.innerHTML = appState.lang === "de" ? "JA (GR)" : "SI (GR)";
     st.style.color = "#1e6b2d";
   } else {
-    st.innerHTML = "NO";
+    st.innerHTML = appState.lang === "de" ? "NEIN" : "NO";
     st.style.color = "#343a40";
   }
 }
@@ -925,30 +1411,28 @@ function addAufgabe() {
 
   var title = trimStr(titleEl.value);
   if (!title) {
-    alert("Inserisci la Aufgabe.");
+    alert(appState.lang === "de" ? "Bitte Aufgabe eingeben." : "Inserisci la Aufgabe.");
     titleEl.focus();
     return;
   }
 
   var days = getSelectedDaysFromGrid();
   if (days.length === 0) {
-    alert("Seleziona almeno un giorno della settimana (Lun - Dom).");
+    alert(appState.lang === "de" ? "Bitte mindestens einen Wochentag wählen." : "Seleziona almeno un giorno della settimana.");
     return;
   }
 
   var info = getTodayInfo();
-  var startDate = dateEl.value || info.iso;
-
   appState.aufgaben.push({
     id: new Date().getTime() + Math.floor(Math.random() * 100),
     title: title,
     days: days,
-    date: startDate,
+    date: dateEl.value || info.iso,
     time: timeEl.value || "06:15",
     buildingId: bldgEl.value || "",
     isGr: !!grCb.checked,
     completedAtDate: "",
-    lastDeep: "Mai"
+    lastDeep: "-"
   });
 
   sortAufgaben();
@@ -972,7 +1456,7 @@ function completeAufgabeAndMoveNext(id) {
 
   var info = getTodayInfo();
   var doneOnIso = target.date || info.iso;
-  var prevDateLabel = formatDateWithDayIt(doneOnIso);
+  var prevDateLabel = formatDateWithDay(doneOnIso);
   var nextIso = computeNextScheduledIso(doneOnIso, target.days);
 
   target.completedAtDate = doneOnIso;
@@ -984,7 +1468,7 @@ function completeAufgabeAndMoveNext(id) {
 
   var toast = document.getElementById("advanceToast");
   toast.style.display = "block";
-  toast.innerHTML = "✓ \"" + escapeHtml(target.title) + "\" completata (" + escapeHtml(prevDateLabel) + ") → prossima: " + escapeHtml(formatDateWithDayIt(nextIso));
+  toast.innerHTML = "✓ \"" + escapeHtml(target.title) + "\" (" + escapeHtml(prevDateLabel) + ") → " + escapeHtml(tStr("nextLbl")) + ": " + escapeHtml(formatDateWithDay(nextIso));
   setTimeout(function() {
     toast.style.display = "none";
   }, 4500);
@@ -998,7 +1482,7 @@ function toggleHideCompletedAufgaben() {
 
 function deleteAufgabe(id, ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
-  if (!confirm("Eliminare questa Aufgabe?")) return;
+  if (!confirm(appState.lang === "de" ? "Aufgabe löschen?" : "Eliminare questa Aufgabe?")) return;
   var next = [];
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id !== id) next.push(appState.aufgaben[i]);
@@ -1022,9 +1506,7 @@ function renderAufgaben() {
 
   for (var i = 0; i < appState.aufgaben.length; i++) {
     var a = appState.aufgaben[i];
-    if (a.completedAtDate) {
-      completedItems.push(a);
-    }
+    if (a.completedAtDate) completedItems.push(a);
 
     var isDueNow = (a.date <= info.iso);
     if (isDueNow) dueTodayCount++;
@@ -1038,36 +1520,33 @@ function renderAufgaben() {
     activeHtml += '    <div class="task-title-text">' + escapeHtml(a.title);
     if (a.isGr) activeHtml += '<span class="gr-circle-sm">GR</span>';
     if (isDueNow) {
-      activeHtml += '<span class="tag-today">OGGI</span>';
+      activeHtml += '<span class="tag-today">' + escapeHtml(tStr("todayTag")) + '</span>';
     } else {
-      activeHtml += '<span class="tag-nextday">PROSSIMA</span>';
+      activeHtml += '<span class="tag-nextday">' + escapeHtml(tStr("nextDayTag")) + '</span>';
     }
     activeHtml += '    </div>';
-    activeHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDayIt(a.date)) + ' · ⏰ ' + escapeHtml(a.time || "--:--");
+    activeHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(a.date)) + ' · ⏰ ' + escapeHtml(a.time || "--:--");
     if (bName) activeHtml += ' · 🏢 ' + escapeHtml(bName);
     activeHtml += '    </div>';
-    activeHtml += '    <div class="task-days-badge">Giorni: ' + escapeHtml(formatDaysList(a.days)) + '</div>';
+    activeHtml += '    <div class="task-days-badge">' + escapeHtml(tStr("daysPrefix")) + ': ' + escapeHtml(formatDaysList(a.days)) + '</div>';
     activeHtml += '  </div>';
     activeHtml += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + a.id + ', event)">✕</button></div>';
     activeHtml += '</div>';
   }
 
   if (appState.aufgaben.length === 0) {
-    activeHtml = '<div style="color:#343a40; font-size:15px;">Nessuna Aufgabe inserita. Creane una qui sotto scegliendo i giorni della settimana.</div>';
+    activeHtml = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noAufgaben")) + '</div>';
   }
-
   listEl.innerHTML = activeHtml;
 
   if (completedItems.length > 0) {
     var btnLabel = appState.hideCompletedAufgaben
-      ? ("Mostra completate (" + completedItems.length + ")")
-      : ("Nascondi completate (" + completedItems.length + ")");
+      ? (tStr("showCompleted") + " (" + completedItems.length + ")")
+      : (tStr("hideCompleted") + " (" + completedItems.length + ")");
 
     var secHtml = '<div class="completed-section-header">';
-    secHtml += '  <div class="completed-section-title">Completate (' + completedItems.length + ')</div>';
-    secHtml += '  <div class="completed-section-toggle">';
-    secHtml += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleHideCompletedAufgaben()">' + escapeHtml(btnLabel) + '</button>';
-    secHtml += '  </div>';
+    secHtml += '  <div class="completed-section-title">' + escapeHtml(tStr("completedLbl")) + ' (' + completedItems.length + ')</div>';
+    secHtml += '  <div class="completed-section-toggle"><button type="button" class="btn btn-secondary btn-small" onclick="toggleHideCompletedAufgaben()">' + escapeHtml(btnLabel) + '</button></div>';
     secHtml += '</div>';
 
     if (!appState.hideCompletedAufgaben) {
@@ -1080,10 +1559,10 @@ function renderAufgaben() {
         secHtml += '  <div class="task-text">';
         secHtml += '    <div class="task-title-text">' + escapeHtml(ci.title);
         if (ci.isGr) secHtml += '<span class="gr-circle-sm">GR</span>';
-        secHtml += '    <span class="tag-done">COMPLETATA</span>';
+        secHtml += '    <span class="tag-done">' + escapeHtml(tStr("completedTag")) + '</span>';
         secHtml += '    </div>';
-        secHtml += '    <div class="task-done-info">✓ Completata: ' + escapeHtml(formatDateWithDayIt(ci.completedAtDate)) + ' · Prossima: ' + escapeHtml(formatDateWithDayIt(ci.date)) + '</div>';
-        secHtml += '    <div class="task-meta">⏰ ' + escapeHtml(ci.time || "--:--") + ' · Giorni: ' + escapeHtml(formatDaysList(ci.days));
+        secHtml += '    <div class="task-done-info">✓ ' + escapeHtml(tStr("doneLbl")) + ': ' + escapeHtml(formatDateWithDay(ci.completedAtDate)) + ' · ' + escapeHtml(tStr("nextLbl")) + ': ' + escapeHtml(formatDateWithDay(ci.date)) + '</div>';
+        secHtml += '    <div class="task-meta">⏰ ' + escapeHtml(ci.time || "--:--") + ' · ' + escapeHtml(tStr("daysPrefix")) + ': ' + escapeHtml(formatDaysList(ci.days));
         if (cbName) secHtml += ' · 🏢 ' + escapeHtml(cbName);
         secHtml += '    </div>';
         secHtml += '  </div>';
@@ -1092,21 +1571,20 @@ function renderAufgaben() {
       }
       secHtml += '</div>';
     }
-
     completedSecEl.innerHTML = secHtml;
   } else {
     completedSecEl.innerHTML = "";
   }
 
   document.getElementById("summaryText").innerHTML =
-    "Da fare oggi / in scadenza: <b>" + dueTodayCount + "</b> · Completate: <b>" + completedItems.length + "</b>";
+    escapeHtml(tStr("dueTodayLbl")) + ": <b>" + dueTodayCount + "</b> · " + escapeHtml(tStr("completedLbl")) + ": <b>" + completedItems.length + "</b>";
 }
 
 function markGrAufgabeDeep(id) {
   var info = getTodayInfo();
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id === id) {
-      if (confirm("Registrare la pulizia approfondita per \"" + appState.aufgaben[i].title + "\" in data " + info.shortDate + "?")) {
+      if (confirm(tStr("deepBtn") + " \"" + appState.aufgaben[i].title + "\" (" + info.shortDate + ")?")) {
         appState.aufgaben[i].lastDeep = info.shortDate;
       }
       break;
@@ -1137,16 +1615,13 @@ function renderGrAufgaben() {
     html += '<div class="kitchen-row">';
     html += '  <div class="kitchen-header">';
     html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#1864ab;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
-    html += '    <div class="kitchen-deep-date">Approfondita: ' + escapeHtml(t.lastDeep || "Mai") + '</div>';
+    html += '    <div class="kitchen-deep-date">' + escapeHtml(tStr("deepPrefix")) + ': ' + escapeHtml(t.lastDeep || "-") + '</div>';
     html += '  </div>';
-    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 Prossima: <b>' + escapeHtml(formatDateWithDayIt(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
-    if (t.completedAtDate) {
-      html += '  <div style="font-size:12px; color:#1e6b2d; font-weight:bold; margin-bottom:4px;">✓ Ultimo completamento: ' + escapeHtml(formatDateWithDayIt(t.completedAtDate)) + '</div>';
-    }
-    html += '  <div style="font-size:12px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">Giorni: ' + escapeHtml(formatDaysList(t.days)) + '</div>';
+    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 ' + escapeHtml(tStr("nextLbl")) + ': <b>' + escapeHtml(formatDateWithDay(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
+    html += '  <div style="font-size:12px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">' + escapeHtml(tStr("daysPrefix")) + ': ' + escapeHtml(formatDaysList(t.days)) + '</div>';
     html += '  <div class="kitchen-actions">';
-    html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">✓ Completa &amp; passa al prossimo giorno</button></div>';
-    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrAufgabeDeep(' + t.id + ')">Segna approfondita</button></div>';
+    html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">' + escapeHtml(tStr("completeGrBtn")) + '</button></div>';
+    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrAufgabeDeep(' + t.id + ')">' + escapeHtml(tStr("deepBtn")) + '</button></div>';
     html += '  </div>';
     html += '</div>';
   }
@@ -1162,20 +1637,18 @@ function addOggiNote() {
 
   var aufgabeText = trimStr(aufgabeInp.value);
   if (!aufgabeText) {
-    alert("Scrivi la Aufgabe per la nota.");
+    alert(appState.lang === "de" ? "Bitte Notiz eingeben." : "Scrivi la nota.");
     aufgabeInp.focus();
     return;
   }
 
   var info = getTodayInfo();
-  var selectedBuildingId = bldgSel.value || "";
-
   appState.oggiNotes.unshift({
     id: new Date().getTime() + Math.floor(Math.random() * 100),
     aufgabe: aufgabeText,
     date: dateInp.value || info.iso,
-    buildingId: selectedBuildingId,
-    repeat: repeatSel.value || "Nessuna"
+    buildingId: bldgSel.value || "",
+    repeat: repeatSel.value || ""
   });
 
   aufgabeInp.value = "";
@@ -1184,7 +1657,7 @@ function addOggiNote() {
 }
 
 function deleteOggiNote(id) {
-  if (!confirm("Eliminare questa nota?")) return;
+  if (!confirm(appState.lang === "de" ? "Notiz löschen?" : "Eliminare questa nota?")) return;
   var next = [];
   for (var i = 0; i < appState.oggiNotes.length; i++) {
     if (appState.oggiNotes[i].id !== id) next.push(appState.oggiNotes[i]);
@@ -1197,7 +1670,7 @@ function deleteOggiNote(id) {
 function renderOggiNotes() {
   var listEl = document.getElementById("oggiNotesList");
   if (appState.oggiNotes.length === 0) {
-    listEl.innerHTML = '<div style="color:#343a40; font-size:14px;">Nessuna nota salvata.</div>';
+    listEl.innerHTML = '<div style="color:#343a40; font-size:14px;">' + escapeHtml(tStr("noNotes")) + '</div>';
     return;
   }
 
@@ -1207,14 +1680,12 @@ function renderOggiNotes() {
     var bName = getBuildingNameById(n.buildingId);
     html += '<div class="note-item">';
     html += '  <div class="issue-top">';
-    html += '    <div class="note-tag">Ripetizione: ' + escapeHtml(n.repeat) + '</div>';
-    html += '    <div class="issue-date">📅 ' + escapeHtml(formatDateWithDayIt(n.date)) + '</div>';
+    html += '    <div class="note-tag">' + escapeHtml(tStr("noteRepeat")) + ': ' + escapeHtml(n.repeat || "-") + '</div>';
+    html += '    <div class="issue-date">📅 ' + escapeHtml(formatDateWithDay(n.date)) + '</div>';
     html += '  </div>';
     html += '  <div class="issue-desc">' + escapeHtml(n.aufgabe) + '</div>';
-    if (bName) {
-      html += '  <div class="issue-loc">🏢 Edificio: ' + escapeHtml(bName) + '</div>';
-    }
-    html += '  <div class="issue-btns"><button type="button" class="btn btn-danger btn-small" onclick="deleteOggiNote(' + n.id + ')">Elimina</button></div>';
+    if (bName) html += '  <div class="issue-loc">🏢 ' + escapeHtml(bName) + '</div>';
+    html += '  <div class="issue-btns"><button type="button" class="btn btn-danger btn-small" onclick="deleteOggiNote(' + n.id + ')">' + escapeHtml(tStr("delBtn")) + '</button></div>';
     html += '</div>';
   }
   listEl.innerHTML = html;
@@ -1224,7 +1695,7 @@ function addGrItemToBuilding(buildingId) {
   var inp = document.getElementById("gr_new_" + buildingId);
   var label = inp ? trimStr(inp.value) : "";
   if (!label) {
-    alert("Scrivi il nome della voce/cucina GR.");
+    alert(appState.lang === "de" ? "Bitte Namen eingeben." : "Scrivi un nome.");
     if (inp) inp.focus();
     return;
   }
@@ -1233,7 +1704,7 @@ function addGrItemToBuilding(buildingId) {
     buildingId: buildingId,
     name: label,
     dailyDone: false,
-    lastDeep: "Mai"
+    lastDeep: "-"
   });
   saveState();
   renderGrBuildings();
@@ -1241,7 +1712,7 @@ function addGrItemToBuilding(buildingId) {
 }
 
 function deleteGrItem(itemId) {
-  if (!confirm("Eliminare questa voce GR?")) return;
+  if (!confirm(appState.lang === "de" ? "Eintrag löschen?" : "Eliminare questa voce?")) return;
   var next = [];
   for (var i = 0; i < appState.grItems.length; i++) {
     if (appState.grItems[i].id !== itemId) next.push(appState.grItems[i]);
@@ -1267,7 +1738,7 @@ function markGrDeep(itemId) {
   var info = getTodayInfo();
   for (var i = 0; i < appState.grItems.length; i++) {
     if (appState.grItems[i].id === itemId) {
-      if (confirm("Registrare la pulizia approfondita per \"" + appState.grItems[i].name + "\" in data " + info.shortDate + "?")) {
+      if (confirm(tStr("deepBtn") + " \"" + appState.grItems[i].name + "\" (" + info.shortDate + ")?")) {
         appState.grItems[i].lastDeep = info.shortDate;
         appState.grItems[i].dailyDone = true;
       }
@@ -1281,7 +1752,7 @@ function markGrDeep(itemId) {
 function renderGrBuildings() {
   var container = document.getElementById("grBuildingsContainer");
   if (appState.buildings.length === 0) {
-    container.innerHTML = '<div class="card"><div class="card-title">Edifici GR</div><div style="color:#343a40; font-size:15px;">Nessun edificio aggiunto. Vai nella scheda <b>Edifici</b> per aggiungerne uno.</div></div>';
+    container.innerHTML = '<div class="card"><div class="card-title"><span class="gr-circle-sm" style="margin-left:0; margin-right:6px;">GR</span>' + escapeHtml(tStr("navEdifici")) + '</div><div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noBuildings")) + '</div></div>';
     return;
   }
 
@@ -1293,15 +1764,16 @@ function renderGrBuildings() {
     for (var k = 0; k < appState.grItems.length; k++) {
       var it = appState.grItems[k];
       if (it.buildingId === bldg.id) {
+        var dailyBtnTxt = it.dailyDone ? (appState.lang === "de" ? "✓ Heute" : "✓ Oggi") : (appState.lang === "de" ? "Heute" : "Oggi");
         itemsHtml += '<div class="kitchen-row">';
         itemsHtml += '  <div class="kitchen-header">';
         itemsHtml += '    <div class="kitchen-name">' + escapeHtml(it.name) + '</div>';
-        itemsHtml += '    <div class="kitchen-deep-date">Approfondita: ' + escapeHtml(it.lastDeep) + '</div>';
+        itemsHtml += '    <div class="kitchen-deep-date">' + escapeHtml(tStr("deepPrefix")) + ': ' + escapeHtml(it.lastDeep) + '</div>';
         itemsHtml += '  </div>';
         itemsHtml += '  <div class="kitchen-actions">';
-        itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-daily' + (it.dailyDone ? ' checked' : '') + '" onclick="toggleGrDaily(' + it.id + ')">' + (it.dailyDone ? '✓ Pulita oggi' : 'Pulizia oggi') + '</button></div>';
-        itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrDeep(' + it.id + ')">Segna approfondita</button></div>';
-        itemsHtml += '    <div class="k-btn-cell" style="width:44px;"><button type="button" class="btn btn-danger" onclick="deleteGrItem(' + it.id + ')">✕</button></div>';
+        itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-daily' + (it.dailyDone ? ' checked' : '') + '" onclick="toggleGrDaily(' + it.id + ')">' + escapeHtml(dailyBtnTxt) + '</button></div>';
+        itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrDeep(' + it.id + ')">' + escapeHtml(tStr("deepBtn")) + '</button></div>';
+        itemsHtml += '    <div class="k-btn-cell" style="width:42px;"><button type="button" class="btn btn-danger" onclick="deleteGrItem(' + it.id + ')">✕</button></div>';
         itemsHtml += '  </div>';
         itemsHtml += '</div>';
       }
@@ -1309,13 +1781,11 @@ function renderGrBuildings() {
 
     html += '<div class="card">';
     html += '  <div class="card-title">' + escapeHtml(bldg.name) + '</div>';
-    html += itemsHtml || '<div style="color:#343a40; font-size:14px; margin-bottom:8px;">Nessuna voce GR in questo edificio.</div>';
-    html += '  <label for="gr_new_' + escapeHtml(bldg.id) + '" style="margin-top:8px;">Nuova voce GR in ' + escapeHtml(bldg.name) + '</label>';
-    html += '  <input type="text" id="gr_new_' + escapeHtml(bldg.id) + '" placeholder="Es. Cucina / Area GR...">';
-    html += '  <button type="button" class="btn btn-secondary" onclick="addGrItemToBuilding(\'' + escapeHtml(bldg.id) + '\')">+ Aggiungi in ' + escapeHtml(bldg.name) + '</button>';
+    html += itemsHtml;
+    html += '  <input type="text" id="gr_new_' + escapeHtml(bldg.id) + '" placeholder="' + escapeHtml(tStr("aufgabeTitlePh")) + '">';
+    html += '  <button type="button" class="btn btn-secondary" onclick="addGrItemToBuilding(\'' + escapeHtml(bldg.id) + '\')">+ ' + escapeHtml(bldg.name) + '</button>';
     html += '</div>';
   }
-
   container.innerHTML = html;
 }
 
@@ -1328,7 +1798,7 @@ function populateBuildingSelects() {
   var prevNoteBldg = noteBldgSel.value;
   var prevIssue = issueSel.value;
 
-  var bldgOpts = '<option value="">-- Nessun edificio --</option>';
+  var bldgOpts = '<option value="">' + escapeHtml(tStr("noneBuildingOpt")) + '</option>';
   var issueOpts = "";
 
   for (var i = 0; i < appState.buildings.length; i++) {
@@ -1345,7 +1815,7 @@ function populateBuildingSelects() {
   }
 
   if (!issueOpts) {
-    issueOpts = '<option value="Generale">Generale</option>';
+    issueOpts = '<option value="Generale">' + escapeHtml(tStr("generalOpt")) + '</option>';
   }
 
   aufgabeBldgSel.innerHTML = bldgOpts;
@@ -1365,7 +1835,7 @@ function addIssue() {
   var desc = trimStr(descInput.value);
 
   if (!desc) {
-    alert("Scrivi cosa manca o quale guasto hai trovato.");
+    alert(appState.lang === "de" ? "Bitte Beschreibung eingeben." : "Scrivi la descrizione.");
     descInput.focus();
     return;
   }
@@ -1397,7 +1867,7 @@ function toggleIssueResolved(id) {
 }
 
 function deleteIssue(id) {
-  if (!confirm("Eliminare questa voce?")) return;
+  if (!confirm(appState.lang === "de" ? "Eintrag löschen?" : "Eliminare questa voce?")) return;
   var next = [];
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id !== id) next.push(appState.issues[i]);
@@ -1420,22 +1890,25 @@ function renderIssues() {
     if (item.type === "Guasto") cls += " guasto";
     if (item.resolved) cls += " resolved";
 
+    var doneTxt = appState.lang === "de" ? "Erledigt" : "Fatto";
+    var reopenTxt = appState.lang === "de" ? "Wieder öffnen" : "Riapri";
+
     html += '<div class="' + cls + '">';
     html += '  <div class="issue-top">';
-    html += '    <div class="issue-type">' + escapeHtml(item.type) + (item.resolved ? ' (Risolto)' : '') + '</div>';
+    html += '    <div class="issue-type">' + escapeHtml(item.type) + '</div>';
     html += '    <div class="issue-date">' + escapeHtml(item.date) + '</div>';
     html += '  </div>';
     html += '  <div class="issue-loc">📍 ' + escapeHtml(item.location) + '</div>';
     html += '  <div class="issue-desc">' + escapeHtml(item.desc) + '</div>';
     html += '  <div class="issue-btns">';
-    html += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleIssueResolved(' + item.id + ')">' + (item.resolved ? 'Riapri' : '✓ Fatto') + '</button>';
-    html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteIssue(' + item.id + ')">Elimina</button>';
+    html += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleIssueResolved(' + item.id + ')">' + (item.resolved ? reopenTxt : ('✓ ' + doneTxt)) + '</button>';
+    html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteIssue(' + item.id + ')">' + escapeHtml(tStr("delBtn")) + '</button>';
     html += '  </div>';
     html += '</div>';
   }
 
   if (appState.issues.length === 0) {
-    html = '<div style="color:#343a40; font-size:15px;">Nessun materiale mancante o guasto registrato.</div>';
+    html = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noIssues")) + '</div>';
   }
   listEl.innerHTML = html;
 
@@ -1451,7 +1924,7 @@ function renderIssues() {
 function generateSmsReport() {
   var box = document.getElementById("smsReportBox");
   var info = getTodayInfo();
-  var lines = ["Trumpf - Segnalazioni (" + info.shortDate + "):"];
+  var lines = ["Trumpf (" + info.shortDate + "):"];
   var count = 0;
   for (var i = 0; i < appState.issues.length; i++) {
     var it = appState.issues[i];
@@ -1460,16 +1933,140 @@ function generateSmsReport() {
       lines.push("- [" + it.type + "] " + it.location + ": " + it.desc);
     }
   }
-  if (count === 0) lines.push("Nessuna segnalazione aperta.");
+  if (count === 0) lines.push("-");
   box.style.display = "block";
   box.innerHTML = escapeHtml(lines.join("\n"));
+}
+
+function updateAbsenceFormFields() {
+  var kind = document.getElementById("absKind").value;
+  var sickBox = document.getElementById("sickReasonBox");
+  var vacBox = document.getElementById("vacOptionsBox");
+  if (kind === "vac") {
+    sickBox.style.display = "none";
+    vacBox.style.display = "block";
+  } else {
+    sickBox.style.display = "block";
+    vacBox.style.display = "none";
+  }
+}
+
+function addAbsenceRecord() {
+  var kind = document.getElementById("absKind").value;
+  var startInp = document.getElementById("absStartDate");
+  var endInp = document.getElementById("absEndDate");
+  var reasonInp = document.getElementById("absReason");
+  var vacTypeSel = document.getElementById("absVacType");
+  var appSel = document.getElementById("absApproved");
+  var noteInp = document.getElementById("absExtraNote");
+
+  var info = getTodayInfo();
+  var startDate = startInp.value || info.iso;
+  var endDate = endInp.value || startDate;
+  var reason = trimStr(reasonInp.value);
+  var vacType = vacTypeSel.value || "UU";
+  var approved = (appSel.value === "yes");
+  var note = trimStr(noteInp.value);
+
+  if (kind === "sick" && !reason && !note) {
+    alert(appState.lang === "de" ? "Bitte Grund eingeben." : "Inserisci il motivo della malattia.");
+    reasonInp.focus();
+    return;
+  }
+
+  appState.absences.unshift({
+    id: new Date().getTime() + Math.floor(Math.random() * 100),
+    kind: kind,
+    startDate: startDate,
+    endDate: endDate,
+    reason: reason,
+    vacType: vacType,
+    approved: approved,
+    note: note
+  });
+
+  reasonInp.value = "";
+  noteInp.value = "";
+  saveState();
+  renderAbsences();
+}
+
+function toggleAbsenceApproved(id) {
+  for (var i = 0; i < appState.absences.length; i++) {
+    if (appState.absences[i].id === id) {
+      appState.absences[i].approved = !appState.absences[i].approved;
+      break;
+    }
+  }
+  saveState();
+  renderAbsences();
+}
+
+function deleteAbsenceRecord(id) {
+  if (!confirm(appState.lang === "de" ? "Eintrag löschen?" : "Eliminare questa registrazione?")) return;
+  var next = [];
+  for (var i = 0; i < appState.absences.length; i++) {
+    if (appState.absences[i].id !== id) next.push(appState.absences[i]);
+  }
+  appState.absences = next;
+  saveState();
+  renderAbsences();
+}
+
+function renderAbsences() {
+  var listEl = document.getElementById("absencesList");
+  if (appState.absences.length === 0) {
+    listEl.innerHTML = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noAbsences")) + '</div>';
+    return;
+  }
+
+  var html = "";
+  for (var i = 0; i < appState.absences.length; i++) {
+    var ab = appState.absences[i];
+    var isSick = (ab.kind === "sick");
+    var periodTxt = formatDateWithDay(ab.startDate) + (ab.endDate && ab.endDate !== ab.startDate ? (" → " + formatDateWithDay(ab.endDate)) : "");
+
+    html += '<div class="absence-item ' + (isSick ? 'sick' : 'vac') + '">';
+    html += '  <div class="issue-top">';
+    html += '    <div class="issue-title">';
+    if (isSick) {
+      html += '<span class="tag-type-sick">' + escapeHtml(tStr("sickTag")) + '</span>';
+    } else {
+      html += '<span class="tag-type-vac">' + escapeHtml(tStr("vacTag")) + ' · ' + escapeHtml(ab.vacType || "UU") + '</span> ';
+      if (ab.approved) {
+        html += '<span class="tag-approved">✓ ' + escapeHtml(tStr("approvedTag")) + '</span>';
+      } else {
+        html += '<span class="tag-pending">' + escapeHtml(tStr("pendingTag")) + '</span>';
+      }
+    }
+    html += '    </div>';
+    html += '    <div class="issue-date">📅 ' + escapeHtml(periodTxt) + '</div>';
+    html += '  </div>';
+
+    if (isSick && ab.reason) {
+      html += '  <div class="issue-desc"><b>' + escapeHtml(tStr("reasonPrefix")) + ':</b> ' + escapeHtml(ab.reason) + '</div>';
+    }
+    if (ab.note) {
+      html += '  <div class="issue-desc" style="font-size:14px; color:#212529;">' + escapeHtml(ab.note) + '</div>';
+    }
+
+    html += '  <div class="issue-btns">';
+    if (!isSick) {
+      var toggleLbl = ab.approved ? (appState.lang === "de" ? "Auf Offen setzen" : "Segna in attesa") : (appState.lang === "de" ? "✓ Genehmigen" : "✓ Approva");
+      html += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleAbsenceApproved(' + ab.id + ')">' + escapeHtml(toggleLbl) + '</button>';
+    }
+    html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteAbsenceRecord(' + ab.id + ')">' + escapeHtml(tStr("delBtn")) + '</button>';
+    html += '  </div>';
+    html += '</div>';
+  }
+  listEl.innerHTML = html;
 }
 
 function addBuilding() {
   var inp = document.getElementById("newBuildingName");
   var name = trimStr(inp.value);
   if (!name) {
-    alert("Scrivi il nome dell'edificio.");
+    alert(appState.lang === "de" ? "Bitte Gebäudenamen eingeben." : "Scrivi il nome dell'edificio.");
     inp.focus();
     return;
   }
@@ -1489,10 +2086,7 @@ function renameBuilding(buildingId, index) {
   var inp = document.getElementById("bldg_edit_" + index);
   if (!inp) return;
   var newName = trimStr(inp.value);
-  if (!newName) {
-    alert("Il nome dell'edificio non può essere vuoto.");
-    return;
-  }
+  if (!newName) return;
   for (var i = 0; i < appState.buildings.length; i++) {
     if (appState.buildings[i].id === buildingId) {
       appState.buildings[i].name = newName;
@@ -1507,12 +2101,12 @@ function renameBuilding(buildingId, index) {
   renderOggiNotes();
   populateBuildingSelects();
   var fb = document.getElementById("saveBuildingsFeedback");
-  fb.innerHTML = "✓ Nome edificio aggiornato!";
+  fb.innerHTML = tStr("savedNameMsg");
   setTimeout(function() { fb.innerHTML = ""; }, 2500);
 }
 
 function removeBuilding(buildingId) {
-  if (!confirm("Eliminare questo edificio?")) return;
+  if (!confirm(appState.lang === "de" ? "Gebäude löschen?" : "Eliminare questo edificio?")) return;
   var remaining = [];
   for (var i = 0; i < appState.buildings.length; i++) {
     if (appState.buildings[i].id !== buildingId) remaining.push(appState.buildings[i]);
@@ -1526,14 +2120,10 @@ function removeBuilding(buildingId) {
   appState.grItems = keptGr;
 
   for (var n = 0; n < appState.oggiNotes.length; n++) {
-    if (appState.oggiNotes[n].buildingId === buildingId) {
-      appState.oggiNotes[n].buildingId = "";
-    }
+    if (appState.oggiNotes[n].buildingId === buildingId) appState.oggiNotes[n].buildingId = "";
   }
   for (var a = 0; a < appState.aufgaben.length; a++) {
-    if (appState.aufgaben[a].buildingId === buildingId) {
-      appState.aufgaben[a].buildingId = "";
-    }
+    if (appState.aufgaben[a].buildingId === buildingId) appState.aufgaben[a].buildingId = "";
   }
 
   saveState();
@@ -1548,7 +2138,7 @@ function removeBuilding(buildingId) {
 function renderBuildingsManager() {
   var box = document.getElementById("buildingsManagerList");
   if (appState.buildings.length === 0) {
-    box.innerHTML = '<div style="color:#343a40; font-size:15px;">Nessun edificio aggiunto. Usa il riquadro qui sopra per aggiungerne uno.</div>';
+    box.innerHTML = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noBuildings")) + '</div>';
     return;
   }
 
@@ -1556,21 +2146,96 @@ function renderBuildingsManager() {
   for (var i = 0; i < appState.buildings.length; i++) {
     var b = appState.buildings[i];
     html += '<div class="building-edit-box">';
-    html += '  <label for="bldg_edit_' + i + '">Edificio #' + (i + 1) + '</label>';
+    html += '  <label for="bldg_edit_' + i + '">' + escapeHtml(tStr("newBuildingName")) + ' #' + (i + 1) + '</label>';
     html += '  <input type="text" id="bldg_edit_' + i + '" value="' + escapeHtml(b.name) + '">';
     html += '  <div class="kitchen-actions">';
-    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary" onclick="renameBuilding(\'' + escapeHtml(b.id) + '\', ' + i + ')">Salva nome</button></div>';
-    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-danger" onclick="removeBuilding(\'' + escapeHtml(b.id) + '\')">Elimina</button></div>';
+    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary" onclick="renameBuilding(\'' + escapeHtml(b.id) + '\', ' + i + ')">' + escapeHtml(tStr("saveNameBtn")) + '</button></div>';
+    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-danger" onclick="removeBuilding(\'' + escapeHtml(b.id) + '\')">' + escapeHtml(tStr("delBtn")) + '</button></div>';
     html += '  </div>';
     html += '</div>';
   }
   box.innerHTML = html;
 }
 
+/* --- BACKUP & RIPRISTINO --- */
 function exportBackupText() {
   var box = document.getElementById("backupBox");
   box.style.display = "block";
   box.innerHTML = escapeHtml(JSON.stringify(appState));
+}
+
+function downloadBackupFile() {
+  var info = getTodayInfo();
+  var jsonStr = JSON.stringify(appState, null, 2);
+  try {
+    var blob = new Blob([jsonStr], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "trumpf-backup-" + info.iso + ".json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+  } catch (e) {
+    exportBackupText();
+  }
+}
+
+function applyRestoredJsonString(rawJson) {
+  var cleaned = trimStr(rawJson);
+  if (!cleaned) {
+    alert(tStr("restoreInvalid"));
+    return;
+  }
+  var parsed = null;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (e) {
+    alert(tStr("restoreInvalid"));
+    return;
+  }
+  if (!parsed || typeof parsed !== "object") {
+    alert(tStr("restoreInvalid"));
+    return;
+  }
+  if (!confirm(tStr("restoreConfirm"))) return;
+
+  appState = normalizeState(parsed);
+  saveState();
+  applyStaticTranslations();
+  populateBuildingSelects();
+  renderAufgaben();
+  renderOggiNotes();
+  renderGrAufgaben();
+  renderGrBuildings();
+  renderIssues();
+  renderAbsences();
+  renderBuildingsManager();
+
+  var fb = document.getElementById("backupRestoreFeedback");
+  fb.innerHTML = tStr("restoreSuccess");
+  setTimeout(function() { fb.innerHTML = ""; }, 4000);
+}
+
+function restoreFromFile(fileInp) {
+  if (!fileInp || !fileInp.files || fileInp.files.length === 0) return;
+  var f = fileInp.files[0];
+  if (!window.FileReader) {
+    alert(tStr("restoreInvalid"));
+    return;
+  }
+  var reader = new FileReader();
+  reader.onload = function(ev) {
+    applyRestoredJsonString(ev.target.result);
+    fileInp.value = "";
+  };
+  reader.readAsText(f);
+}
+
+function restoreFromText() {
+  var txtBox = document.getElementById("restoreTextBox");
+  applyRestoredJsonString(txtBox.value);
 }
 
 function trimStr(s) {
@@ -1587,17 +2252,21 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+loadState();
 var todayInit = getTodayInfo();
 document.getElementById("aufgabeDate").value = todayInit.iso;
 document.getElementById("oggiNoteDate").value = todayInit.iso;
+document.getElementById("absStartDate").value = todayInit.iso;
+document.getElementById("absEndDate").value = todayInit.iso;
 
-loadState();
+applyStaticTranslations();
 populateBuildingSelects();
 renderAufgaben();
 renderOggiNotes();
 renderGrAufgaben();
 renderGrBuildings();
 renderIssues();
+renderAbsences();
 renderBuildingsManager();
 </script>
 
