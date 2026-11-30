@@ -13,14 +13,14 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: #111417;
-    color: #f1f3f5;
+    background-color: #ffffff;
+    color: #000000;
     font-family: "Slate Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 18px;
     line-height: 1.4;
   }
   .header {
-    background-color: #1b2228;
+    background-color: #f8f9fa;
     padding: 12px 14px;
     border-bottom: 2px solid #2b8a3e;
     display: table;
@@ -38,18 +38,19 @@
   .app-title {
     font-size: 21px;
     font-weight: bold;
-    color: #ffffff;
+    color: #000000;
     margin: 0;
   }
   .date-badge {
     font-size: 14px;
-    color: #69db7c;
+    color: #1e6b2d;
+    font-weight: bold;
     margin-top: 2px;
   }
   .shift-badge {
     display: inline-block;
     background-color: #2b8a3e;
-    color: #fff;
+    color: #ffffff;
     font-size: 13px;
     font-weight: bold;
     padding: 4px 8px;
@@ -59,8 +60,8 @@
     display: table;
     width: 100%;
     table-layout: fixed;
-    background-color: #181c20;
-    border-bottom: 1px solid #2c3238;
+    background-color: #f1f3f5;
+    border-bottom: 1px solid #adb5bd;
   }
   .nav-btn {
     display: table-cell;
@@ -68,47 +69,49 @@
     padding: 13px 2px;
     font-size: 14px;
     font-weight: bold;
-    color: #adb5bd;
+    color: #212529;
     border-bottom: 3px solid transparent;
     cursor: pointer;
     user-select: none;
     vertical-align: middle;
   }
   .nav-btn.active {
-    color: #ffffff;
-    background-color: #21272d;
-    border-bottom: 3px solid #40c057;
+    color: #000000;
+    background-color: #ffffff;
+    border-bottom: 3px solid #2b8a3e;
   }
   .gr-circle {
     display: inline-block;
     width: 26px;
     height: 26px;
     line-height: 22px;
-    border: 2px solid #69db7c;
+    border: 2px solid #1e6b2d;
     border-radius: 50%;
     text-align: center;
     font-size: 12px;
     font-weight: bold;
-    color: #ffffff;
+    color: #000000;
+    background-color: #ffffff;
   }
   .gr-circle-sm {
     display: inline-block;
     width: 22px;
     height: 22px;
     line-height: 18px;
-    border: 2px solid #69db7c;
+    border: 2px solid #1e6b2d;
     border-radius: 50%;
     text-align: center;
     font-size: 10px;
     font-weight: bold;
-    color: #69db7c;
+    color: #1e6b2d;
+    background-color: #ffffff;
     margin-left: 6px;
     vertical-align: middle;
   }
   .badge-count {
     display: inline-block;
-    background-color: #e03131;
-    color: #fff;
+    background-color: #b91c1c;
+    color: #ffffff;
     font-size: 11px;
     padding: 1px 5px;
     border-radius: 10px;
@@ -118,6 +121,7 @@
   .container {
     padding: 14px;
     max-width: 100%;
+    background-color: #ffffff;
   }
   .tab-panel {
     display: none;
@@ -126,8 +130,8 @@
     display: block;
   }
   .card {
-    background-color: #1c2126;
-    border: 1px solid #2e353d;
+    background-color: #ffffff;
+    border: 1px solid #adb5bd;
     border-radius: 8px;
     padding: 12px;
     margin-bottom: 14px;
@@ -135,24 +139,24 @@
   .card-title {
     font-size: 17px;
     font-weight: bold;
-    color: #69db7c;
+    color: #1e6b2d;
     margin: 0 0 10px 0;
     padding-bottom: 6px;
-    border-bottom: 1px solid #2e353d;
+    border-bottom: 1px solid #dee2e6;
   }
   .completed-section-header {
     display: table;
     width: 100%;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid #2e353d;
+    border-top: 1px solid #ced4da;
   }
   .completed-section-title {
     display: table-cell;
     vertical-align: middle;
     font-size: 14px;
     font-weight: bold;
-    color: #adb5bd;
+    color: #212529;
   }
   .completed-section-toggle {
     display: table-cell;
@@ -163,27 +167,27 @@
     display: table;
     width: 100%;
     padding: 11px 8px;
-    border-bottom: 1px solid #282e35;
+    border-bottom: 1px solid #dee2e6;
     cursor: pointer;
     border-radius: 5px;
     margin-bottom: 4px;
+    background-color: #ffffff;
   }
   .task-item:last-child {
     border-bottom: none;
   }
   .task-item.due-today {
-    background-color: #182b20;
-    border: 1px solid #2b8a3e;
+    background-color: #ebfbee;
+    border: 1.5px solid #2b8a3e;
   }
   .task-item.upcoming {
-    background-color: #15191d;
-    border: 1px solid #2a3139;
-    opacity: 0.9;
+    background-color: #f8f9fa;
+    border: 1px solid #ced4da;
   }
   .task-item.completed-item {
-    background-color: #14171a;
-    border: 1px solid #252a30;
-    opacity: 0.72;
+    background-color: #f1f3f5;
+    border: 1px solid #ced4da;
+    opacity: 0.85;
   }
   .task-check {
     display: table-cell;
@@ -193,14 +197,14 @@
   .checkbox-box {
     width: 24px;
     height: 24px;
-    border: 2px solid #40c057;
+    border: 2px solid #2b8a3e;
     border-radius: 5px;
     display: inline-block;
     text-align: center;
     line-height: 21px;
     font-weight: bold;
-    color: #111417;
-    background-color: transparent;
+    color: #000000;
+    background-color: #ffffff;
   }
   .task-item.completed-item .checkbox-box {
     background-color: #2b8a3e;
@@ -210,24 +214,28 @@
     display: table-cell;
     vertical-align: middle;
     font-size: 16px;
+    color: #000000;
   }
   .task-item.completed-item .task-title-text {
     text-decoration: line-through;
-    color: #adb5bd;
+    color: #343a40;
   }
   .task-meta {
     font-size: 12px;
-    color: #a5d8ff;
+    font-weight: bold;
+    color: #1864ab;
     margin-top: 3px;
   }
   .task-days-badge {
     font-size: 12px;
-    color: #ffd43b;
+    font-weight: bold;
+    color: #9c6b12;
     margin-top: 2px;
   }
   .task-done-info {
     font-size: 12px;
-    color: #69db7c;
+    font-weight: bold;
+    color: #1e6b2d;
     margin-top: 2px;
   }
   .tag-today {
@@ -245,8 +253,9 @@
     display: inline-block;
     font-size: 11px;
     font-weight: bold;
-    background-color: #2b4c7e;
-    color: #a5d8ff;
+    background-color: #e7f5ff;
+    color: #1864ab;
+    border: 1px solid #74c0fc;
     padding: 1px 6px;
     border-radius: 4px;
     margin-left: 6px;
@@ -256,8 +265,8 @@
     display: inline-block;
     font-size: 11px;
     font-weight: bold;
-    background-color: #343a40;
-    color: #69db7c;
+    background-color: #e9ecef;
+    color: #1e6b2d;
     border: 1px solid #2b8a3e;
     padding: 1px 6px;
     border-radius: 4px;
@@ -271,9 +280,9 @@
     vertical-align: middle;
   }
   .mini-del {
-    background-color: #343a40;
-    color: #ff8787;
-    border: 1px solid #5c2b2b;
+    background-color: #b91c1c;
+    color: #ffffff;
+    border: none;
     border-radius: 4px;
     font-size: 13px;
     font-weight: bold;
@@ -292,16 +301,16 @@
     padding: 9px 2px;
     font-size: 13px;
     font-weight: bold;
-    background-color: #111417;
-    color: #adb5bd;
-    border: 1px solid #495057;
+    background-color: #ffffff;
+    color: #000000;
+    border: 1.5px solid #6c757d;
     cursor: pointer;
     user-select: none;
   }
   .day-pill.selected {
     background-color: #2b8a3e;
     color: #ffffff;
-    border-color: #69db7c;
+    border-color: #1e6b2d;
   }
   .row-2col {
     display: table;
@@ -317,8 +326,8 @@
     padding-left: 6px;
   }
   .gr-toggle-box {
-    background-color: #14181c;
-    border: 1px solid #2e353d;
+    background-color: #f8f9fa;
+    border: 1.5px solid #adb5bd;
     border-radius: 6px;
     padding: 10px;
     margin-bottom: 10px;
@@ -331,16 +340,17 @@
     vertical-align: middle;
     font-size: 15px;
     font-weight: bold;
-    color: #ffffff;
+    color: #000000;
   }
   .gr-toggle-right {
     display: table-cell;
     text-align: right;
     vertical-align: middle;
+    font-weight: bold;
   }
   .kitchen-row {
     padding: 10px 0;
-    border-bottom: 1px solid #282e35;
+    border-bottom: 1px solid #dee2e6;
   }
   .kitchen-row:last-child {
     border-bottom: none;
@@ -354,13 +364,14 @@
     display: table-cell;
     font-weight: bold;
     font-size: 17px;
-    color: #ffffff;
+    color: #000000;
   }
   .kitchen-deep-date {
     display: table-cell;
     text-align: right;
     font-size: 13px;
-    color: #ffd43b;
+    font-weight: bold;
+    color: #9c6b12;
   }
   .kitchen-actions {
     display: table;
@@ -387,31 +398,31 @@
     font-family: inherit;
   }
   .btn-daily {
-    background-color: #2b323b;
-    color: #e9ecef;
-    border: 1px solid #495057;
+    background-color: #e9ecef;
+    color: #000000;
+    border: 1px solid #6c757d;
   }
   .btn-daily.checked {
     background-color: #2b8a3e;
     color: #ffffff;
-    border-color: #40c057;
+    border-color: #1e6b2d;
   }
   .btn-deep {
-    background-color: #2b323b;
-    color: #ffd43b;
-    border: 1px solid #665c28;
+    background-color: #fff3bf;
+    color: #000000;
+    border: 1px solid #d97706;
   }
   .btn-primary {
     background-color: #2b8a3e;
     color: #ffffff;
   }
   .btn-secondary {
-    background-color: #343a40;
-    color: #f8f9fa;
-    border: 1px solid #495057;
+    background-color: #e9ecef;
+    color: #000000;
+    border: 1px solid #6c757d;
   }
   .btn-danger {
-    background-color: #862e2e;
+    background-color: #b91c1c;
     color: #ffffff;
   }
   .btn-small {
@@ -419,55 +430,46 @@
     font-size: 13px;
     width: auto;
   }
-  input[type="text"], input[type="number"], textarea {
-    width: 100%;
-    padding: 10px;
-    font-size: 16px;
-    background-color: #111417;
-    color: #ffffff;
-    border: 1px solid #495057;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    font-family: inherit;
-  }
-  input[type="date"], input[type="time"], select {
+  input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
     width: 100%;
     padding: 10px;
     font-size: 16px;
     font-weight: bold;
     background-color: #ffffff;
     color: #000000;
-    border: 2px solid #40c057;
+    border: 1.5px solid #495057;
     border-radius: 6px;
     margin-bottom: 10px;
     font-family: inherit;
   }
   input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #40c057;
+    border-color: #2b8a3e;
   }
   label {
     display: block;
     font-size: 14px;
-    color: #adb5bd;
+    font-weight: bold;
+    color: #212529;
     margin-bottom: 4px;
   }
   .note-item, .issue-item {
-    background-color: #14181c;
-    border-left: 4px solid #69db7c;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    border-left: 4px solid #2b8a3e;
     padding: 10px;
     margin-bottom: 8px;
     border-radius: 4px;
   }
   .issue-item {
-    border-left-color: #fcc419;
+    border-left-color: #d97706;
   }
   .issue-item.guasto {
-    border-left-color: #ff6b6b;
+    border-left-color: #b91c1c;
   }
   .issue-item.resolved {
-    opacity: 0.55;
-    border-left-color: #40c057;
+    opacity: 0.65;
+    border-left-color: #2b8a3e;
   }
   .issue-top {
     display: table;
@@ -479,32 +481,34 @@
     font-size: 12px;
     font-weight: bold;
     text-transform: uppercase;
-    color: #fcc419;
+    color: #9c6b12;
   }
   .note-tag {
     display: table-cell;
     font-size: 13px;
     font-weight: bold;
-    color: #69db7c;
+    color: #1e6b2d;
   }
   .issue-item.guasto .issue-type {
-    color: #ff8787;
+    color: #b91c1c;
   }
   .issue-date {
     display: table-cell;
     text-align: right;
     font-size: 12px;
-    color: #adb5bd;
+    font-weight: bold;
+    color: #343a40;
   }
   .issue-desc {
     font-size: 16px;
-    color: #ffffff;
+    color: #000000;
     margin-bottom: 6px;
     white-space: pre-wrap;
   }
   .issue-loc {
     font-size: 13px;
-    color: #74c0fc;
+    font-weight: bold;
+    color: #1864ab;
     margin-bottom: 6px;
   }
   .issue-btns {
@@ -514,18 +518,18 @@
     margin-left: 6px;
   }
   .building-edit-box {
-    background-color: #14181c;
-    border: 1px solid #2c3238;
+    background-color: #f8f9fa;
+    border: 1px solid #adb5bd;
     border-radius: 6px;
     padding: 10px;
     margin-bottom: 10px;
   }
   .sms-box {
-    background-color: #111417;
+    background-color: #f8f9fa;
     border: 1px dashed #495057;
     padding: 10px;
     font-size: 14px;
-    color: #ced4da;
+    color: #000000;
     white-space: pre-wrap;
     border-radius: 6px;
     margin-top: 10px;
@@ -533,7 +537,8 @@
   }
   .helper-hint {
     font-size: 13px;
-    color: #69db7c;
+    font-weight: bold;
+    color: #1e6b2d;
     margin-top: 6px;
   }
   .toast-msg {
@@ -569,14 +574,13 @@
 
 <div class="container">
 
-  <!-- SCHEDA 1: OGGI -->
   <div id="tab-oggi" class="tab-panel active">
     <div class="card">
       <div class="card-title">Aufgaben (tocca per completare e passare al giorno dopo)</div>
       <div id="advanceToast" class="toast-msg"></div>
       <div id="aufgabenList"></div>
       <div id="completedAufgabenSection"></div>
-      <div class="helper-hint" id="summaryText" style="color:#ced4da;"></div>
+      <div class="helper-hint" id="summaryText" style="color:#000000;"></div>
     </div>
 
     <div class="card">
@@ -615,7 +619,7 @@
           <input type="checkbox" id="aufgabeIsGr" onclick="event.stopPropagation(); updateGrToggleVisual();" style="width:auto; margin:0 8px 0 0; vertical-align:middle;">
           Includi in <span class="gr-circle-sm" style="margin-left:4px;">GR</span>
         </div>
-        <div class="gr-toggle-right" id="grToggleStatus" style="font-size:13px; color:#adb5bd;">NO</div>
+        <div class="gr-toggle-right" id="grToggleStatus" style="font-size:13px; color:#343a40;">NO</div>
       </div>
 
       <button type="button" class="btn btn-primary" onclick="addAufgabe()">+ Aggiungi Aufgabe</button>
@@ -654,13 +658,11 @@
     </div>
   </div>
 
-  <!-- SCHEDA 2: GR -->
   <div id="tab-gr" class="tab-panel">
     <div id="grAufgabenContainer"></div>
     <div id="grBuildingsContainer"></div>
   </div>
 
-  <!-- SCHEDA 3: MATERIALI E GUASTI -->
   <div id="tab-segnalazioni" class="tab-panel">
     <div class="card">
       <div class="card-title">Nuova segnalazione</div>
@@ -691,7 +693,6 @@
     </div>
   </div>
 
-  <!-- SCHEDA 4: EDIFICI -->
   <div id="tab-edifici" class="tab-panel">
     <div class="card">
       <div class="card-title">Aggiungi edificio</div>
@@ -716,7 +717,7 @@
 </div>
 
 <script type="text/javascript">
-var STORAGE_KEY = "trumpf_bb10_v7";
+var STORAGE_KEY = "trumpf_bb10_v8";
 
 var defaultState = {
   hideCompletedAufgaben: false,
@@ -894,14 +895,13 @@ function updateGrToggleVisual() {
   var st = document.getElementById("grToggleStatus");
   if (cb.checked) {
     st.innerHTML = "SI (in GR)";
-    st.style.color = "#69db7c";
+    st.style.color = "#1e6b2d";
   } else {
     st.innerHTML = "NO";
-    st.style.color = "#adb5bd";
+    st.style.color = "#343a40";
   }
 }
 
-/* --- SCHEDA OGGI: AUFGABEN --- */
 function sortAufgaben() {
   appState.aufgaben.sort(function(a, b) {
     var da = a.date || "";
@@ -1053,7 +1053,7 @@ function renderAufgaben() {
   }
 
   if (appState.aufgaben.length === 0) {
-    activeHtml = '<div style="color:#868e96; font-size:15px;">Nessuna Aufgabe inserita. Creane una qui sotto scegliendo i giorni della settimana.</div>';
+    activeHtml = '<div style="color:#343a40; font-size:15px;">Nessuna Aufgabe inserita. Creane una qui sotto scegliendo i giorni della settimana.</div>';
   }
 
   listEl.innerHTML = activeHtml;
@@ -1102,7 +1102,6 @@ function renderAufgaben() {
     "Da fare oggi / in scadenza: <b>" + dueTodayCount + "</b> · Completate: <b>" + completedItems.length + "</b>";
 }
 
-/* --- SCHEDA GR: AUFGABEN MARCATE GR --- */
 function markGrAufgabeDeep(id) {
   var info = getTodayInfo();
   for (var i = 0; i < appState.aufgaben.length; i++) {
@@ -1137,14 +1136,14 @@ function renderGrAufgaben() {
     var isDueNow = (t.date <= info.iso);
     html += '<div class="kitchen-row">';
     html += '  <div class="kitchen-header">';
-    html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#74c0fc;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
+    html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#1864ab;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
     html += '    <div class="kitchen-deep-date">Approfondita: ' + escapeHtml(t.lastDeep || "Mai") + '</div>';
     html += '  </div>';
-    html += '  <div style="font-size:12px; color:#adb5bd; margin-bottom:4px;">📅 Prossima: <b>' + escapeHtml(formatDateWithDayIt(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
+    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 Prossima: <b>' + escapeHtml(formatDateWithDayIt(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
     if (t.completedAtDate) {
-      html += '  <div style="font-size:12px; color:#69db7c; margin-bottom:4px;">✓ Ultimo completamento: ' + escapeHtml(formatDateWithDayIt(t.completedAtDate)) + '</div>';
+      html += '  <div style="font-size:12px; color:#1e6b2d; font-weight:bold; margin-bottom:4px;">✓ Ultimo completamento: ' + escapeHtml(formatDateWithDayIt(t.completedAtDate)) + '</div>';
     }
-    html += '  <div style="font-size:12px; color:#ffd43b; margin-bottom:6px;">Giorni: ' + escapeHtml(formatDaysList(t.days)) + '</div>';
+    html += '  <div style="font-size:12px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">Giorni: ' + escapeHtml(formatDaysList(t.days)) + '</div>';
     html += '  <div class="kitchen-actions">';
     html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">✓ Completa &amp; passa al prossimo giorno</button></div>';
     html += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrAufgabeDeep(' + t.id + ')">Segna approfondita</button></div>';
@@ -1155,7 +1154,6 @@ function renderGrAufgaben() {
   container.innerHTML = html;
 }
 
-/* --- SCHEDA OGGI: NOTE --- */
 function addOggiNote() {
   var aufgabeInp = document.getElementById("oggiNoteAufgabe");
   var dateInp = document.getElementById("oggiNoteDate");
@@ -1199,7 +1197,7 @@ function deleteOggiNote(id) {
 function renderOggiNotes() {
   var listEl = document.getElementById("oggiNotesList");
   if (appState.oggiNotes.length === 0) {
-    listEl.innerHTML = '<div style="color:#868e96; font-size:14px;">Nessuna nota salvata.</div>';
+    listEl.innerHTML = '<div style="color:#343a40; font-size:14px;">Nessuna nota salvata.</div>';
     return;
   }
 
@@ -1222,7 +1220,6 @@ function renderOggiNotes() {
   listEl.innerHTML = html;
 }
 
-/* --- SCHEDA GR: VOCI PER EDIFICIO --- */
 function addGrItemToBuilding(buildingId) {
   var inp = document.getElementById("gr_new_" + buildingId);
   var label = inp ? trimStr(inp.value) : "";
@@ -1284,7 +1281,7 @@ function markGrDeep(itemId) {
 function renderGrBuildings() {
   var container = document.getElementById("grBuildingsContainer");
   if (appState.buildings.length === 0) {
-    container.innerHTML = '<div class="card"><div class="card-title">Edifici GR</div><div style="color:#868e96; font-size:15px;">Nessun edificio aggiunto. Vai nella scheda <b>Edifici</b> per aggiungerne uno.</div></div>';
+    container.innerHTML = '<div class="card"><div class="card-title">Edifici GR</div><div style="color:#343a40; font-size:15px;">Nessun edificio aggiunto. Vai nella scheda <b>Edifici</b> per aggiungerne uno.</div></div>';
     return;
   }
 
@@ -1312,7 +1309,7 @@ function renderGrBuildings() {
 
     html += '<div class="card">';
     html += '  <div class="card-title">' + escapeHtml(bldg.name) + '</div>';
-    html += itemsHtml || '<div style="color:#868e96; font-size:14px; margin-bottom:8px;">Nessuna voce GR in questo edificio.</div>';
+    html += itemsHtml || '<div style="color:#343a40; font-size:14px; margin-bottom:8px;">Nessuna voce GR in questo edificio.</div>';
     html += '  <label for="gr_new_' + escapeHtml(bldg.id) + '" style="margin-top:8px;">Nuova voce GR in ' + escapeHtml(bldg.name) + '</label>';
     html += '  <input type="text" id="gr_new_' + escapeHtml(bldg.id) + '" placeholder="Es. Cucina / Area GR...">';
     html += '  <button type="button" class="btn btn-secondary" onclick="addGrItemToBuilding(\'' + escapeHtml(bldg.id) + '\')">+ Aggiungi in ' + escapeHtml(bldg.name) + '</button>';
@@ -1322,7 +1319,6 @@ function renderGrBuildings() {
   container.innerHTML = html;
 }
 
-/* --- SCHEDA 3: MATERIALI E GUASTI --- */
 function populateBuildingSelects() {
   var aufgabeBldgSel = document.getElementById("aufgabeBuilding");
   var noteBldgSel = document.getElementById("oggiNoteBuilding");
@@ -1439,7 +1435,7 @@ function renderIssues() {
   }
 
   if (appState.issues.length === 0) {
-    html = '<div style="color:#868e96; font-size:15px;">Nessun materiale mancante o guasto registrato.</div>';
+    html = '<div style="color:#343a40; font-size:15px;">Nessun materiale mancante o guasto registrato.</div>';
   }
   listEl.innerHTML = html;
 
@@ -1469,7 +1465,6 @@ function generateSmsReport() {
   box.innerHTML = escapeHtml(lines.join("\n"));
 }
 
-/* --- SCHEDA 4: AGGIUNGI / ELIMINA EDIFICI --- */
 function addBuilding() {
   var inp = document.getElementById("newBuildingName");
   var name = trimStr(inp.value);
@@ -1553,7 +1548,7 @@ function removeBuilding(buildingId) {
 function renderBuildingsManager() {
   var box = document.getElementById("buildingsManagerList");
   if (appState.buildings.length === 0) {
-    box.innerHTML = '<div style="color:#868e96; font-size:15px;">Nessun edificio aggiunto. Usa il riquadro qui sopra per aggiungerne uno.</div>';
+    box.innerHTML = '<div style="color:#343a40; font-size:15px;">Nessun edificio aggiunto. Usa il riquadro qui sopra per aggiungerne uno.</div>';
     return;
   }
 
@@ -1592,7 +1587,6 @@ function escapeHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
-// Avvio
 var todayInit = getTodayInfo();
 document.getElementById("aufgabeDate").value = todayInit.iso;
 document.getElementById("oggiNoteDate").value = todayInit.iso;
