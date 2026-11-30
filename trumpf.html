@@ -140,6 +140,25 @@
     padding-bottom: 6px;
     border-bottom: 1px solid #2e353d;
   }
+  .completed-section-header {
+    display: table;
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #2e353d;
+  }
+  .completed-section-title {
+    display: table-cell;
+    vertical-align: middle;
+    font-size: 14px;
+    font-weight: bold;
+    color: #adb5bd;
+  }
+  .completed-section-toggle {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
   .task-item {
     display: table;
     width: 100%;
@@ -147,13 +166,24 @@
     border-bottom: 1px solid #282e35;
     cursor: pointer;
     border-radius: 5px;
+    margin-bottom: 4px;
   }
   .task-item:last-child {
     border-bottom: none;
   }
-  .task-item.next-up {
+  .task-item.due-today {
     background-color: #182b20;
     border: 1px solid #2b8a3e;
+  }
+  .task-item.upcoming {
+    background-color: #15191d;
+    border: 1px solid #2a3139;
+    opacity: 0.9;
+  }
+  .task-item.completed-item {
+    background-color: #14171a;
+    border: 1px solid #252a30;
+    opacity: 0.72;
   }
   .task-check {
     display: table-cell;
@@ -172,30 +202,63 @@
     color: #111417;
     background-color: transparent;
   }
-  .task-item.done .checkbox-box {
-    background-color: #40c057;
-    color: #111417;
+  .task-item.completed-item .checkbox-box {
+    background-color: #2b8a3e;
+    color: #ffffff;
   }
   .task-text {
     display: table-cell;
     vertical-align: middle;
     font-size: 16px;
   }
-  .task-item.done .task-text {
+  .task-item.completed-item .task-title-text {
     text-decoration: line-through;
-    color: #868e96;
+    color: #adb5bd;
   }
   .task-meta {
     font-size: 12px;
     color: #a5d8ff;
     margin-top: 3px;
   }
-  .tag-next {
+  .task-days-badge {
+    font-size: 12px;
+    color: #ffd43b;
+    margin-top: 2px;
+  }
+  .task-done-info {
+    font-size: 12px;
+    color: #69db7c;
+    margin-top: 2px;
+  }
+  .tag-today {
     display: inline-block;
     font-size: 11px;
     font-weight: bold;
     background-color: #2b8a3e;
     color: #ffffff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-nextday {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #2b4c7e;
+    color: #a5d8ff;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .tag-done {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #343a40;
+    color: #69db7c;
+    border: 1px solid #2b8a3e;
     padding: 1px 6px;
     border-radius: 4px;
     margin-left: 6px;
@@ -216,6 +279,29 @@
     font-weight: bold;
     padding: 4px 8px;
     cursor: pointer;
+  }
+  .days-grid {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 10px;
+  }
+  .day-pill {
+    display: table-cell;
+    text-align: center;
+    padding: 9px 2px;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #111417;
+    color: #adb5bd;
+    border: 1px solid #495057;
+    cursor: pointer;
+    user-select: none;
+  }
+  .day-pill.selected {
+    background-color: #2b8a3e;
+    color: #ffffff;
+    border-color: #69db7c;
   }
   .row-2col {
     display: table;
@@ -438,6 +524,16 @@
     color: #69db7c;
     margin-top: 6px;
   }
+  .toast-msg {
+    background-color: #2b8a3e;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: none;
+  }
 </style>
 </head>
 <body>
@@ -464,9 +560,11 @@
   <!-- SCHEDA 1: OGGI -->
   <div id="tab-oggi" class="tab-panel active">
     <div class="card">
-      <div class="card-title">Aufgaben del giorno</div>
+      <div class="card-title">Aufgaben (tocca per completare e passare al giorno dopo)</div>
+      <div id="advanceToast" class="toast-msg"></div>
       <div id="aufgabenList"></div>
-      <div class="helper-hint" id="nextUpHint" style="color:#ffd43b;"></div>
+      <div id="completedAufgabenSection"></div>
+      <div class="helper-hint" id="summaryText" style="color:#ced4da;"></div>
     </div>
 
     <div class="card">
@@ -475,28 +573,25 @@
       <label for="aufgabeTitle">Attività / Aufgabe</label>
       <input type="text" id="aufgabeTitle" placeholder="Scrivi la Aufgabe...">
 
+      <label>Giorni della settimana in cui la fai</label>
+      <div class="days-grid" id="newAufgabeDaysGrid">
+        <div class="day-pill selected" data-day="1" onclick="toggleDayPill(this)">Lun</div>
+        <div class="day-pill selected" data-day="2" onclick="toggleDayPill(this)">Mar</div>
+        <div class="day-pill selected" data-day="3" onclick="toggleDayPill(this)">Mer</div>
+        <div class="day-pill selected" data-day="4" onclick="toggleDayPill(this)">Gio</div>
+        <div class="day-pill selected" data-day="5" onclick="toggleDayPill(this)">Ven</div>
+        <div class="day-pill" data-day="6" onclick="toggleDayPill(this)">Sab</div>
+        <div class="day-pill" data-day="0" onclick="toggleDayPill(this)">Dom</div>
+      </div>
+
       <div class="row-2col">
         <div class="col-half">
-          <label for="aufgabeDate">Data</label>
+          <label for="aufgabeDate">Data inizio / prossima</label>
           <input type="date" id="aufgabeDate">
         </div>
         <div class="col-half">
           <label for="aufgabeTime">Orario</label>
           <input type="time" id="aufgabeTime" value="06:15">
-        </div>
-      </div>
-
-      <div class="row-2col">
-        <div class="col-half">
-          <label for="aufgabeFreqCount">Quante volte</label>
-          <input type="number" id="aufgabeFreqCount" min="1" max="31" value="1">
-        </div>
-        <div class="col-half">
-          <label for="aufgabeFreqUnit">Periodo</label>
-          <select id="aufgabeFreqUnit">
-            <option value="a settimana">a settimana</option>
-            <option value="al mese">al mese</option>
-          </select>
         </div>
       </div>
 
@@ -544,12 +639,6 @@
       <button type="button" class="btn btn-primary" onclick="addOggiNote()">+ Aggiungi nota</button>
 
       <div id="oggiNotesList" style="margin-top:12px;"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">Riepilogo turno</div>
-      <div id="summaryText" style="font-size:15px; color:#ced4da; margin-bottom:10px;"></div>
-      <button type="button" class="btn btn-secondary" onclick="resetDailyTurn()">Azzera spunte per nuovo turno</button>
     </div>
   </div>
 
@@ -615,10 +704,10 @@
 </div>
 
 <script type="text/javascript">
-var STORAGE_KEY = "trumpf_bb10_v4";
+var STORAGE_KEY = "trumpf_bb10_v6";
 
 var defaultState = {
-  lastResetDate: "",
+  hideCompletedAufgaben: false,
   buildings: [],
   aufgaben: [],
   oggiNotes: [],
@@ -627,24 +716,84 @@ var defaultState = {
 };
 
 var appState = null;
+var DAY_NAMES_SHORT = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
+var DAY_NAMES_FULL = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+
+function toIsoDate(d) {
+  var yyyy = d.getFullYear();
+  var mm = d.getMonth() + 1;
+  var dd = d.getDate();
+  return yyyy + "-" + (mm < 10 ? "0" + mm : mm) + "-" + (dd < 10 ? "0" + dd : dd);
+}
+
+function parseIsoDate(isoStr) {
+  if (!isoStr || isoStr.indexOf("-") === -1) return new Date();
+  var parts = isoStr.split("-");
+  if (parts.length !== 3) return new Date();
+  return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
+}
 
 function getTodayInfo() {
   var now = new Date();
-  var days = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
   var months = ["Gen", "Feb", "Mar", "Apr", "Mag", "Giu", "Lug", "Ago", "Set", "Ott", "Nov", "Dic"];
   var dayIndex = now.getDay();
   var dd = now.getDate();
   var mm = now.getMonth() + 1;
-  var yyyy = now.getFullYear();
-  var iso = yyyy + "-" + (mm < 10 ? "0" + mm : mm) + "-" + (dd < 10 ? "0" + dd : dd);
+  var iso = toIsoDate(now);
   var shortDate = (dd < 10 ? "0" + dd : dd) + "/" + (mm < 10 ? "0" + mm : mm);
-  var readable = days[dayIndex] + " " + dd + " " + months[now.getMonth()] + " " + yyyy;
+  var readable = DAY_NAMES_FULL[dayIndex] + " " + dd + " " + months[now.getMonth()] + " " + now.getFullYear();
   return {
     dayIndex: dayIndex,
     iso: iso,
     shortDate: shortDate,
     readable: readable
   };
+}
+
+function formatDateWithDayIt(isoStr) {
+  if (!isoStr) return "";
+  var d = parseIsoDate(isoStr);
+  var parts = isoStr.split("-");
+  var ddmmyyyy = (parts.length === 3) ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : isoStr;
+  return DAY_NAMES_SHORT[d.getDay()] + " " + ddmmyyyy;
+}
+
+function formatDaysList(daysArr) {
+  if (!daysArr || daysArr.length === 0) return "Nessun giorno fissato";
+  var order = [1, 2, 3, 4, 5, 6, 0];
+  var labels = [];
+  for (var i = 0; i < order.length; i++) {
+    var d = order[i];
+    for (var j = 0; j < daysArr.length; j++) {
+      if (parseInt(daysArr[j], 10) === d) {
+        labels.push(DAY_NAMES_SHORT[d]);
+        break;
+      }
+    }
+  }
+  return labels.join(" · ");
+}
+
+function computeNextScheduledIso(currentIso, daysArr) {
+  var baseDate = parseIsoDate(currentIso);
+  if (!daysArr || daysArr.length === 0) {
+    baseDate.setDate(baseDate.getDate() + 1);
+    return toIsoDate(baseDate);
+  }
+
+  for (var offset = 1; offset <= 7; offset++) {
+    var candidate = new Date(baseDate.getTime());
+    candidate.setDate(candidate.getDate() + offset);
+    var candDay = candidate.getDay();
+    for (var j = 0; j < daysArr.length; j++) {
+      if (parseInt(daysArr[j], 10) === candDay) {
+        return toIsoDate(candidate);
+      }
+    }
+  }
+
+  baseDate.setDate(baseDate.getDate() + 1);
+  return toIsoDate(baseDate);
 }
 
 function loadState() {
@@ -659,6 +808,7 @@ function loadState() {
     appState = JSON.parse(JSON.stringify(defaultState));
   }
 
+  if (typeof appState.hideCompletedAufgaben !== "boolean") appState.hideCompletedAufgaben = false;
   if (!appState.buildings) appState.buildings = [];
   if (!appState.aufgaben) appState.aufgaben = [];
   if (!appState.oggiNotes) appState.oggiNotes = [];
@@ -694,18 +844,31 @@ function switchTab(tabName, btnEl) {
   }
 }
 
-function formatDateIt(isoStr) {
-  if (!isoStr || isoStr.indexOf("-") === -1) return isoStr || "";
-  var parts = isoStr.split("-");
-  if (parts.length !== 3) return isoStr;
-  return parts[2] + "/" + parts[1] + "/" + parts[0];
-}
-
 function getBuildingNameById(bid) {
   for (var i = 0; i < appState.buildings.length; i++) {
     if (appState.buildings[i].id === bid) return appState.buildings[i].name;
   }
   return "";
+}
+
+function toggleDayPill(el) {
+  if (el.className.indexOf("selected") !== -1) {
+    el.className = "day-pill";
+  } else {
+    el.className = "day-pill selected";
+  }
+}
+
+function getSelectedDaysFromGrid() {
+  var grid = document.getElementById("newAufgabeDaysGrid");
+  var pills = grid.getElementsByClassName("day-pill");
+  var selected = [];
+  for (var i = 0; i < pills.length; i++) {
+    if (pills[i].className.indexOf("selected") !== -1) {
+      selected.push(parseInt(pills[i].getAttribute("data-day"), 10));
+    }
+  }
+  return selected;
 }
 
 function toggleNewAufgabeGr() {
@@ -741,19 +904,10 @@ function sortAufgaben() {
   });
 }
 
-function getNextPendingAufgabeId() {
-  for (var i = 0; i < appState.aufgaben.length; i++) {
-    if (!appState.aufgaben[i].completed) return appState.aufgaben[i].id;
-  }
-  return null;
-}
-
 function addAufgabe() {
   var titleEl = document.getElementById("aufgabeTitle");
   var dateEl = document.getElementById("aufgabeDate");
   var timeEl = document.getElementById("aufgabeTime");
-  var countEl = document.getElementById("aufgabeFreqCount");
-  var unitEl = document.getElementById("aufgabeFreqUnit");
   var bldgEl = document.getElementById("aufgabeBuilding");
   var grCb = document.getElementById("aufgabeIsGr");
 
@@ -764,20 +918,24 @@ function addAufgabe() {
     return;
   }
 
+  var days = getSelectedDaysFromGrid();
+  if (days.length === 0) {
+    alert("Seleziona almeno un giorno della settimana (Lun - Dom).");
+    return;
+  }
+
   var info = getTodayInfo();
-  var freqCount = parseInt(countEl.value, 10);
-  if (isNaN(freqCount) || freqCount < 1) freqCount = 1;
+  var startDate = dateEl.value || info.iso;
 
   appState.aufgaben.push({
     id: new Date().getTime() + Math.floor(Math.random() * 100),
     title: title,
-    date: dateEl.value || info.iso,
+    days: days,
+    date: startDate,
     time: timeEl.value || "06:15",
-    freqCount: freqCount,
-    freqUnit: unitEl.value || "a settimana",
     buildingId: bldgEl.value || "",
     isGr: !!grCb.checked,
-    completed: false,
+    completedAtDate: "",
     lastDeep: "Mai"
   });
 
@@ -790,33 +948,40 @@ function addAufgabe() {
   renderGrAufgaben();
 }
 
-function completeAndAdvanceAufgabe(id) {
-  sortAufgaben();
-  var targetIndex = -1;
+function completeAufgabeAndMoveNext(id) {
+  var target = null;
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id === id) {
-      targetIndex = i;
+      target = appState.aufgaben[i];
       break;
     }
   }
-  if (targetIndex === -1) return;
+  if (!target) return;
 
-  var current = appState.aufgaben[targetIndex];
-  if (!current.completed) {
-    current.completed = true;
-    for (var j = targetIndex + 1; j < appState.aufgaben.length; j++) {
-      if (!appState.aufgaben[j].completed) {
-        appState.aufgaben[j].completed = true;
-        break;
-      }
-    }
-  } else {
-    current.completed = false;
-  }
+  var info = getTodayInfo();
+  var doneOnIso = target.date || info.iso;
+  var prevDateLabel = formatDateWithDayIt(doneOnIso);
+  var nextIso = computeNextScheduledIso(doneOnIso, target.days);
+
+  target.completedAtDate = doneOnIso;
+  target.date = nextIso;
 
   saveState();
   renderAufgaben();
   renderGrAufgaben();
+
+  var toast = document.getElementById("advanceToast");
+  toast.style.display = "block";
+  toast.innerHTML = "✓ \"" + escapeHtml(target.title) + "\" completata (" + escapeHtml(prevDateLabel) + ") → prossima: " + escapeHtml(formatDateWithDayIt(nextIso));
+  setTimeout(function() {
+    toast.style.display = "none";
+  }, 4500);
+}
+
+function toggleHideCompletedAufgaben() {
+  appState.hideCompletedAufgaben = !appState.hideCompletedAufgaben;
+  saveState();
+  renderAufgaben();
 }
 
 function deleteAufgabe(id, ev) {
@@ -836,108 +1001,114 @@ function renderAufgaben() {
   var info = getTodayInfo();
   document.getElementById("todayLabel").innerHTML = info.readable;
 
-  if (appState.lastResetDate !== info.iso) {
-    for (var i = 0; i < appState.aufgaben.length; i++) {
-      appState.aufgaben[i].completed = false;
-    }
-    for (var k = 0; k < appState.grItems.length; k++) {
-      appState.grItems[k].dailyDone = false;
-    }
-    appState.lastResetDate = info.iso;
-    saveState();
-  }
-
   sortAufgaben();
-  var nextUpId = getNextPendingAufgabeId();
   var listEl = document.getElementById("aufgabenList");
-  var hintEl = document.getElementById("nextUpHint");
-  var html = "";
-  var doneCount = 0;
-  var nextUpLabel = "";
+  var completedSecEl = document.getElementById("completedAufgabenSection");
+  var activeHtml = "";
+  var completedItems = [];
+  var dueTodayCount = 0;
 
   for (var i = 0; i < appState.aufgaben.length; i++) {
     var a = appState.aufgaben[i];
-    if (a.completed) doneCount++;
-    var isNext = (!a.completed && a.id === nextUpId);
-    if (isNext) {
-      nextUpLabel = (a.time ? a.time + " - " : "") + a.title;
+    if (a.completedAtDate) {
+      completedItems.push(a);
     }
 
-    var cls = "task-item";
-    if (a.completed) cls += " done";
-    if (isNext) cls += " next-up";
+    var isDueNow = (a.date <= info.iso);
+    if (isDueNow) dueTodayCount++;
 
+    var cls = "task-item " + (isDueNow ? "due-today" : "upcoming");
     var bName = getBuildingNameById(a.buildingId);
 
-    html += '<div class="' + cls + '" onclick="completeAndAdvanceAufgabe(' + a.id + ')">';
-    html += '  <div class="task-check"><span class="checkbox-box">' + (a.completed ? '✓' : '') + '</span></div>';
-    html += '  <div class="task-text">';
-    html += '    <div>' + escapeHtml(a.title);
-    if (a.isGr) html += '<span class="gr-circle-sm">GR</span>';
-    if (isNext) html += '<span class="tag-next">PROSSIMA</span>';
-    html += '    </div>';
-    html += '    <div class="task-meta">📅 ' + escapeHtml(formatDateIt(a.date)) + ' · ⏰ ' + escapeHtml(a.time || "--:--") + ' · ' + a.freqCount + 'x ' + escapeHtml(a.freqUnit);
-    if (bName) html += ' · 🏢 ' + escapeHtml(bName);
-    html += '    </div>';
-    html += '  </div>';
-    html += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + a.id + ', event)">✕</button></div>';
-    html += '</div>';
+    activeHtml += '<div class="' + cls + '" onclick="completeAufgabeAndMoveNext(' + a.id + ')">';
+    activeHtml += '  <div class="task-check"><span class="checkbox-box"></span></div>';
+    activeHtml += '  <div class="task-text">';
+    activeHtml += '    <div class="task-title-text">' + escapeHtml(a.title);
+    if (a.isGr) html += '';
+    if (a.isGr) activeHtml += '<span class="gr-circle-sm">GR</span>';
+    if (isDueNow) {
+      activeHtml += '<span class="tag-today">OGGI</span>';
+    } else {
+      activeHtml += '<span class="tag-nextday">PROSSIMA</span>';
+    }
+    activeHtml += '    </div>';
+    activeHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDayIt(a.date)) + ' · ⏰ ' + escapeHtml(a.time || "--:--");
+    if (bName) activeHtml += ' · 🏢 ' + escapeHtml(bName);
+    activeHtml += '    </div>';
+    activeHtml += '    <div class="task-days-badge">Giorni: ' + escapeHtml(formatDaysList(a.days)) + '</div>';
+    activeHtml += '  </div>';
+    activeHtml += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + a.id + ', event)">✕</button></div>';
+    activeHtml += '</div>';
   }
 
   if (appState.aufgaben.length === 0) {
-    html = '<div style="color:#868e96; font-size:15px;">Nessuna Aufgabe inserita.</div>';
+    activeHtml = '<div style="color:#868e96; font-size:15px;">Nessuna Aufgabe inserita. Creane una qui sotto scegliendo i giorni della settimana.</div>';
   }
 
-  listEl.innerHTML = html;
-  hintEl.innerHTML = nextUpLabel ? ("Prossima da fare: " + escapeHtml(nextUpLabel)) : (appState.aufgaben.length > 0 ? "Tutte le Aufgaben sono completate!" : "");
-  document.getElementById("summaryText").innerHTML = "Aufgaben completate: <b>" + doneCount + " / " + appState.aufgaben.length + "</b>";
-}
+  listEl.innerHTML = activeHtml;
 
-function resetDailyTurn() {
-  if (!confirm("Azzerare tutte le spunte per un nuovo turno?")) return;
-  for (var i = 0; i < appState.aufgaben.length; i++) {
-    appState.aufgaben[i].completed = false;
+  if (completedItems.length > 0) {
+    var btnLabel = appState.hideCompletedAufgaben
+      ? ("Mostra completate (" + completedItems.length + ")")
+      : ("Nascondi completate (" + completedItems.length + ")");
+
+    var secHtml = '<div class="completed-section-header">';
+    secHtml += '  <div class="completed-section-title">Completate (' + completedItems.length + ')</div>';
+    secHtml += '  <div class="completed-section-toggle">';
+    secHtml += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleHideCompletedAufgaben()">' + escapeHtml(btnLabel) + '</button>';
+    secHtml += '  </div>';
+    secHtml += '</div>';
+
+    if (!appState.hideCompletedAufgaben) {
+      secHtml += '<div style="margin-top:8px;">';
+      for (var c = 0; c < completedItems.length; c++) {
+        var ci = completedItems[c];
+        var cbName = getBuildingNameById(ci.buildingId);
+        secHtml += '<div class="task-item completed-item" onclick="completeAufgabeAndMoveNext(' + ci.id + ')">';
+        secHtml += '  <div class="task-check"><span class="checkbox-box">✓</span></div>';
+        secHtml += '  <div class="task-text">';
+        secHtml += '    <div class="task-title-text">' + escapeHtml(ci.title);
+        if (ci.isGr) secHtml += '<span class="gr-circle-sm">GR</span>';
+        secHtml += '    <span class="tag-done">COMPLETATA</span>';
+        secHtml += '    </div>';
+        secHtml += '    <div class="task-done-info">✓ Completata: ' + escapeHtml(formatDateWithDayIt(ci.completedAtDate)) + ' · Prossima: ' + escapeHtml(formatDateWithDayIt(ci.date)) + '</div>';
+        secHtml += '    <div class="task-meta">⏰ ' + escapeHtml(ci.time || "--:--") + ' · Giorni: ' + escapeHtml(formatDaysList(ci.days));
+        if (cbName) secHtml += ' · 🏢 ' + escapeHtml(cbName);
+        secHtml += '    </div>';
+        secHtml += '  </div>';
+        secHtml += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + ci.id + ', event)">✕</button></div>';
+        secHtml += '</div>';
+      }
+      secHtml += '</div>';
+    }
+
+    completedSecEl.innerHTML = secHtml;
+  } else {
+    completedSecEl.innerHTML = "";
   }
-  for (var k = 0; k < appState.grItems.length; k++) {
-    appState.grItems[k].dailyDone = false;
-  }
-  saveState();
-  renderAufgaben();
-  renderGrAufgaben();
-  renderGrBuildings();
+
+  document.getElementById("summaryText").innerHTML =
+    "Da fare oggi / in scadenza: <b>" + dueTodayCount + "</b> · Completate: <b>" + completedItems.length + "</b>";
 }
 
 /* --- SCHEDA GR: AUFGABEN MARCATE GR --- */
-function toggleGrAufgabeDone(id) {
-  for (var i = 0; i < appState.aufgaben.length; i++) {
-    if (appState.aufgaben[i].id === id) {
-      appState.aufgaben[i].completed = !appState.aufgaben[i].completed;
-      break;
-    }
-  }
-  saveState();
-  renderAufgaben();
-  renderGrAufgaben();
-}
-
 function markGrAufgabeDeep(id) {
   var info = getTodayInfo();
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id === id) {
       if (confirm("Registrare la pulizia approfondita per \"" + appState.aufgaben[i].title + "\" in data " + info.shortDate + "?")) {
         appState.aufgaben[i].lastDeep = info.shortDate;
-        appState.aufgaben[i].completed = true;
       }
       break;
     }
   }
   saveState();
-  renderAufgaben();
   renderGrAufgaben();
 }
 
 function renderGrAufgaben() {
   var container = document.getElementById("grAufgabenContainer");
+  var info = getTodayInfo();
   var grTasks = [];
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].isGr) grTasks.push(appState.aufgaben[i]);
@@ -952,14 +1123,19 @@ function renderGrAufgaben() {
   for (var j = 0; j < grTasks.length; j++) {
     var t = grTasks[j];
     var bName = getBuildingNameById(t.buildingId);
+    var isDueNow = (t.date <= info.iso);
     html += '<div class="kitchen-row">';
     html += '  <div class="kitchen-header">';
     html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#74c0fc;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
     html += '    <div class="kitchen-deep-date">Approfondita: ' + escapeHtml(t.lastDeep || "Mai") + '</div>';
     html += '  </div>';
-    html += '  <div style="font-size:12px; color:#adb5bd; margin-bottom:6px;">📅 ' + escapeHtml(formatDateIt(t.date)) + ' · ⏰ ' + escapeHtml(t.time || "--:--") + ' · ' + t.freqCount + 'x ' + escapeHtml(t.freqUnit) + '</div>';
+    html += '  <div style="font-size:12px; color:#adb5bd; margin-bottom:4px;">📅 Prossima: <b>' + escapeHtml(formatDateWithDayIt(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
+    if (t.completedAtDate) {
+      html += '  <div style="font-size:12px; color:#69db7c; margin-bottom:4px;">✓ Ultimo completamento: ' + escapeHtml(formatDateWithDayIt(t.completedAtDate)) + '</div>';
+    }
+    html += '  <div style="font-size:12px; color:#ffd43b; margin-bottom:6px;">Giorni: ' + escapeHtml(formatDaysList(t.days)) + '</div>';
     html += '  <div class="kitchen-actions">';
-    html += '    <div class="k-btn-cell"><button type="button" class="btn btn-daily' + (t.completed ? ' checked' : '') + '" onclick="toggleGrAufgabeDone(' + t.id + ')">' + (t.completed ? '✓ Fatta oggi' : 'Segna fatta') + '</button></div>';
+    html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">✓ Completa &amp; passa al prossimo giorno</button></div>';
     html += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrAufgabeDeep(' + t.id + ')">Segna approfondita</button></div>';
     html += '  </div>';
     html += '</div>';
@@ -1023,7 +1199,7 @@ function renderOggiNotes() {
     html += '<div class="note-item">';
     html += '  <div class="issue-top">';
     html += '    <div class="note-tag">Ripetizione: ' + escapeHtml(n.repeat) + '</div>';
-    html += '    <div class="issue-date">📅 ' + escapeHtml(formatDateIt(n.date)) + '</div>';
+    html += '    <div class="issue-date">📅 ' + escapeHtml(formatDateWithDayIt(n.date)) + '</div>';
     html += '  </div>';
     html += '  <div class="issue-desc">' + escapeHtml(n.aufgabe) + '</div>';
     if (bName) {
