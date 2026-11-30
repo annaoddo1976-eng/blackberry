@@ -419,13 +419,25 @@
     font-size: 13px;
     width: auto;
   }
-  input[type="text"], input[type="date"], input[type="time"], input[type="number"], select, textarea {
+  input[type="text"], input[type="number"], textarea {
     width: 100%;
     padding: 10px;
     font-size: 16px;
     background-color: #111417;
     color: #ffffff;
     border: 1px solid #495057;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-family: inherit;
+  }
+  input[type="date"], input[type="time"], select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #ffffff;
+    color: #000000;
+    border: 2px solid #40c057;
     border-radius: 6px;
     margin-bottom: 10px;
     font-family: inherit;
@@ -704,7 +716,7 @@
 </div>
 
 <script type="text/javascript">
-var STORAGE_KEY = "trumpf_bb10_v6";
+var STORAGE_KEY = "trumpf_bb10_v7";
 
 var defaultState = {
   hideCompletedAufgaben: false,
@@ -1024,7 +1036,6 @@ function renderAufgaben() {
     activeHtml += '  <div class="task-check"><span class="checkbox-box"></span></div>';
     activeHtml += '  <div class="task-text">';
     activeHtml += '    <div class="task-title-text">' + escapeHtml(a.title);
-    if (a.isGr) html += '';
     if (a.isGr) activeHtml += '<span class="gr-circle-sm">GR</span>';
     if (isDueNow) {
       activeHtml += '<span class="tag-today">OGGI</span>';
