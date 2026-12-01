@@ -184,6 +184,14 @@
     padding: 10px;
     margin-bottom: 10px;
   }
+  .edit-inline-box {
+    background-color: #f8f9fa;
+    border: 1.5px solid #1864ab;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
   .stats-grid {
     display: table;
     width: 100%;
@@ -236,7 +244,6 @@
     width: 100%;
     padding: 11px 8px;
     border-bottom: 1px solid #dee2e6;
-    cursor: pointer;
     border-radius: 5px;
     margin-bottom: 4px;
     background-color: #ffffff;
@@ -261,6 +268,7 @@
     display: table-cell;
     width: 34px;
     vertical-align: middle;
+    cursor: pointer;
   }
   .checkbox-box {
     width: 24px;
@@ -283,6 +291,7 @@
     vertical-align: middle;
     font-size: 16px;
     color: #000000;
+    cursor: pointer;
   }
   .task-item.completed-item .task-title-text {
     text-decoration: line-through;
@@ -381,20 +390,32 @@
     padding: 2px 6px;
     border-radius: 4px;
   }
-  .task-del-cell {
+  .task-actions-cell {
     display: table-cell;
-    width: 34px;
+    width: 68px;
     text-align: right;
     vertical-align: middle;
+    white-space: nowrap;
+  }
+  .mini-edit {
+    background-color: #e7f5ff;
+    color: #1864ab;
+    border: 1px solid #1864ab;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 6px;
+    cursor: pointer;
+    margin-right: 4px;
   }
   .mini-del {
     background-color: #b91c1c;
     color: #ffffff;
     border: none;
     border-radius: 4px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
-    padding: 4px 8px;
+    padding: 4px 7px;
     cursor: pointer;
   }
   .days-grid {
@@ -716,7 +737,7 @@
     </div>
 
     <div class="card">
-      <div class="card-title" id="lblNewAufgabeCard">Nuova Aufgabe / Pianificazione unica</div>
+      <div class="card-title" id="lblNewAufgabeCard">Casella unica: Data, Ora, Frequenza, GR</div>
 
       <div class="unified-box">
         <label for="aufgabeTitle" id="lblAufgabeTitle">Attività / Aufgabe</label>
@@ -1036,6 +1057,9 @@ var I18N = {
     pendingTag: "IN ATTESA",
     sickTag: "MALATTIA",
     vacTag: "FERIE",
+    editBtn: "Modifica",
+    saveEditBtn: "Salva modifica",
+    cancelEditBtn: "Annulla",
     delBtn: "Elimina",
     saveNameBtn: "Salva nome",
     deepBtn: "Segna approfondita",
@@ -1149,6 +1173,9 @@ var I18N = {
     pendingTag: "OFFEN",
     sickTag: "KRANKHEIT",
     vacTag: "URLAUB",
+    editBtn: "Bearbeiten",
+    saveEditBtn: "Speichern",
+    cancelEditBtn: "Abbrechen",
     delBtn: "Löschen",
     saveNameBtn: "Name speichern",
     deepBtn: "Grundreinigung",
@@ -1176,6 +1203,10 @@ var defaultState = {
 
 var appState = null;
 var lastGeneratedSmsText = "";
+
+var editingAufgabeId = null;
+var editingNoteId = null;
+var editingIssueId = null;
 
 function tStr(key) {
   var lang = (appState && appState.lang === "de") ? "de" : "it";
@@ -1595,7 +1626,92 @@ function addAufgabe() {
   renderGrAufgaben();
 }
 
+function startEditAufgabe(id, ev) {
+  if (ev && ev.stopPropagation) ev.stopPropagation();
+  editingAufgabeId = id;
+  renderAufgaben();
+}
+
+function cancelEditAufgabe() {
+  editingAufgabeId = null;
+  renderAufgaben();
+}
+
+function saveEditAufgabe(id) {
+  var titleInp = document.getElementById("edit_auf_title_" + id);
+  var dateInp = document.getElementById("edit_auf_date_" + id);
+  var timeInp = document.getElementById("edit_auf_time_" + id);
+  var freqSel = document.getElementById("edit_auf_freq_" + id);
+  var bldgSel = document.getElementById("edit_auf_bldg_" + id);
+  var grCb = document.getElementById("edit_auf_gr_" + id);
+
+  var newTitle = trimStr(titleInp ? titleInp.value : "");
+  if (!newTitle) {
+    alert(appState.lang === "de" ? "Bitte Aufgabe eingeben." : "Inserisci l'attività o Aufgabe.");
+    return;
+  }
+
+  for (var i = 0; i < appState.aufgaben.length; i++) {
+    if (appState.aufgaben[i].id === id) {
+      appState.aufgaben[i].title = newTitle;
+      if (dateInp && dateInp.value) appState.aufgaben[i].date = dateInp.value;
+      if (timeInp && timeInp.value) appState.aufgaben[i].time = timeInp.value;
+      if (freqSel) appState.aufgaben[i].freqType = freqSel.value;
+      if (bldgSel) appState.aufgaben[i].buildingId = bldgSel.value || "";
+      if (grCb) appState.aufgaben[i].isGr = !!grCb.checked;
+      break;
+    }
+  }
+
+  editingAufgabeId = null;
+  sortAufgaben();
+  saveState();
+  renderAufgaben();
+  renderGrAufgaben();
+}
+
+function renderAufgabeEditBox(a) {
+  var bldgOpts = '<option value="">' + escapeHtml(tStr("noneBuildingOpt")) + '</option>';
+  for (var i = 0; i < appState.buildings.length; i++) {
+    var b = appState.buildings[i];
+    var sel = (a.buildingId === b.id) ? ' selected="selected"' : '';
+    bldgOpts += '<option value="' + escapeHtml(b.id) + '"' + sel + '>' + escapeHtml(b.name) + '</option>';
+  }
+
+  var freqs = [
+    { v: "once", l: tStr("freqOnce") },
+    { v: "weekdays", l: tStr("freqWeekdays") },
+    { v: "weekly", l: tStr("freqWeekly") },
+    { v: "monthly", l: tStr("freqMonthly") }
+  ];
+  var freqOpts = "";
+  for (var f = 0; f < freqs.length; f++) {
+    var fsel = ((a.freqType || "once") === freqs[f].v) ? ' selected="selected"' : '';
+    freqOpts += '<option value="' + freqs[f].v + '"' + fsel + '>' + escapeHtml(freqs[f].l) + '</option>';
+  }
+
+  var h = '<div class="edit-inline-box" onclick="event.stopPropagation()">';
+  h += '  <label>' + escapeHtml(tStr("aufgabeTitle")) + '</label>';
+  h += '  <input type="text" id="edit_auf_title_' + a.id + '" value="' + escapeHtml(a.title) + '">';
+  h += '  <div class="row-2col">';
+  h += '    <div class="col-half"><label>' + escapeHtml(tStr("aufgabeDate")) + '</label><input type="date" id="edit_auf_date_' + a.id + '" value="' + escapeHtml(a.date || "") + '"></div>';
+  h += '    <div class="col-half"><label>' + escapeHtml(tStr("aufgabeTime")) + '</label><input type="time" id="edit_auf_time_' + a.id + '" value="' + escapeHtml(a.time || "06:15") + '"></div>';
+  h += '  </div>';
+  h += '  <label>' + escapeHtml(tStr("freqType")) + '</label>';
+  h += '  <select id="edit_auf_freq_' + a.id + '">' + freqOpts + '</select>';
+  h += '  <label>' + escapeHtml(tStr("aufgabeBuilding")) + '</label>';
+  h += '  <select id="edit_auf_bldg_' + a.id + '">' + bldgOpts + '</select>';
+  h += '  <div style="margin-bottom:8px;"><label style="display:inline;"><input type="checkbox" id="edit_auf_gr_' + a.id + '"' + (a.isGr ? ' checked="checked"' : '') + ' style="width:auto; margin-right:6px;">GR</label></div>';
+  h += '  <div class="kitchen-actions">';
+  h += '    <div class="k-btn-cell"><button type="button" class="btn btn-primary btn-small" style="width:100%;" onclick="saveEditAufgabe(' + a.id + ')">' + escapeHtml(tStr("saveEditBtn")) + '</button></div>';
+  h += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="cancelEditAufgabe()">' + escapeHtml(tStr("cancelEditBtn")) + '</button></div>';
+  h += '  </div>';
+  h += '</div>';
+  return h;
+}
+
 function completeAufgabeAndMoveNext(id) {
+  if (editingAufgabeId === id) return;
   var target = null;
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id === id) {
@@ -1645,6 +1761,7 @@ function toggleHideCompletedAufgaben() {
 function deleteAufgabe(id, ev) {
   if (ev && ev.stopPropagation) ev.stopPropagation();
   if (!confirm(appState.lang === "de" ? "Aufgabe löschen?" : "Eliminare questa attività?")) return;
+  if (editingAufgabeId === id) editingAufgabeId = null;
   var next = [];
   for (var i = 0; i < appState.aufgaben.length; i++) {
     if (appState.aufgaben[i].id !== id) next.push(appState.aufgaben[i]);
@@ -1679,9 +1796,9 @@ function renderAufgaben() {
     var cls = "task-item " + (isDueNow ? "due-today" : "upcoming");
     var bName = getBuildingNameById(a.buildingId);
 
-    activeHtml += '<div class="' + cls + '" onclick="completeAufgabeAndMoveNext(' + a.id + ')">';
-    activeHtml += '  <div class="task-check"><span class="checkbox-box"></span></div>';
-    activeHtml += '  <div class="task-text">';
+    activeHtml += '<div class="' + cls + '">';
+    activeHtml += '  <div class="task-check" onclick="completeAufgabeAndMoveNext(' + a.id + ')"><span class="checkbox-box"></span></div>';
+    activeHtml += '  <div class="task-text" onclick="completeAufgabeAndMoveNext(' + a.id + ')">';
     activeHtml += '    <div class="task-title-text">' + escapeHtml(a.title);
     if (a.isGr) activeHtml += '<span class="gr-circle-sm">GR</span>';
     if (isDueNow) {
@@ -1697,8 +1814,14 @@ function renderAufgaben() {
     if (a.completedAtDate) {
       activeHtml += '    <div class="task-done-info">✓ ' + escapeHtml(tStr("doneLbl")) + ': ' + escapeHtml(formatDateWithDay(a.completedAtDate)) + '</div>';
     }
+    if (editingAufgabeId === a.id) {
+      activeHtml += renderAufgabeEditBox(a);
+    }
     activeHtml += '  </div>';
-    activeHtml += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + a.id + ', event)">✕</button></div>';
+    activeHtml += '  <div class="task-actions-cell">';
+    activeHtml += '    <button type="button" class="mini-edit" onclick="startEditAufgabe(' + a.id + ', event)">✎</button>';
+    activeHtml += '    <button type="button" class="mini-del" onclick="deleteAufgabe(' + a.id + ', event)">✕</button>';
+    activeHtml += '  </div>';
     activeHtml += '</div>';
   }
 
@@ -1732,9 +1855,9 @@ function renderAufgaben() {
       for (var c = 0; c < completedItems.length; c++) {
         var ci = completedItems[c];
         var cbName = getBuildingNameById(ci.buildingId);
-        secHtml += '<div class="task-item completed-item" onclick="completeAufgabeAndMoveNext(' + ci.id + ')">';
-        secHtml += '  <div class="task-check"><span class="checkbox-box">✓</span></div>';
-        secHtml += '  <div class="task-text">';
+        secHtml += '<div class="task-item completed-item">';
+        secHtml += '  <div class="task-check" onclick="completeAufgabeAndMoveNext(' + ci.id + ')"><span class="checkbox-box">✓</span></div>';
+        secHtml += '  <div class="task-text" onclick="completeAufgabeAndMoveNext(' + ci.id + ')">';
         secHtml += '    <div class="task-title-text">' + escapeHtml(ci.title);
         if (ci.isGr) secHtml += '<span class="gr-circle-sm">GR</span>';
         secHtml += '    <span class="tag-done">' + escapeHtml(tStr("completedTag")) + '</span>';
@@ -1742,8 +1865,14 @@ function renderAufgaben() {
         secHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(ci.date)) + ' · ⏰ ' + escapeHtml(ci.time || "--:--");
         if (cbName) secHtml += ' · 🏢 ' + escapeHtml(cbName);
         secHtml += '    </div>';
+        if (editingAufgabeId === ci.id) {
+          secHtml += renderAufgabeEditBox(ci);
+        }
         secHtml += '  </div>';
-        secHtml += '  <div class="task-del-cell"><button type="button" class="mini-del" onclick="deleteAufgabe(' + ci.id + ', event)">✕</button></div>';
+        secHtml += '  <div class="task-actions-cell">';
+        secHtml += '    <button type="button" class="mini-edit" onclick="startEditAufgabe(' + ci.id + ', event)">✎</button>';
+        secHtml += '    <button type="button" class="mini-del" onclick="deleteAufgabe(' + ci.id + ', event)">✕</button>';
+        secHtml += '  </div>';
         secHtml += '</div>';
       }
       secHtml += '</div>';
@@ -1806,6 +1935,7 @@ function renderGrAufgaben() {
   container.innerHTML = html;
 }
 
+/* --- NOTE RAPIDE CON MODIFICA --- */
 function addOggiNote() {
   var aufgabeInp = document.getElementById("oggiNoteAufgabe");
   var dateInp = document.getElementById("oggiNoteDate");
@@ -1831,8 +1961,44 @@ function addOggiNote() {
   renderOggiNotes();
 }
 
+function startEditNote(id) {
+  editingNoteId = id;
+  renderOggiNotes();
+}
+
+function cancelEditNote() {
+  editingNoteId = null;
+  renderOggiNotes();
+}
+
+function saveEditNote(id) {
+  var txtInp = document.getElementById("edit_note_txt_" + id);
+  var dtInp = document.getElementById("edit_note_dt_" + id);
+  var bldgSel = document.getElementById("edit_note_bldg_" + id);
+
+  var newTxt = trimStr(txtInp ? txtInp.value : "");
+  if (!newTxt) {
+    alert(appState.lang === "de" ? "Bitte Notiz eingeben." : "Scrivi la nota.");
+    return;
+  }
+
+  for (var i = 0; i < appState.oggiNotes.length; i++) {
+    if (appState.oggiNotes[i].id === id) {
+      appState.oggiNotes[i].aufgabe = newTxt;
+      if (dtInp && dtInp.value) appState.oggiNotes[i].date = dtInp.value;
+      if (bldgSel) appState.oggiNotes[i].buildingId = bldgSel.value || "";
+      break;
+    }
+  }
+
+  editingNoteId = null;
+  saveState();
+  renderOggiNotes();
+}
+
 function deleteOggiNote(id) {
   if (!confirm(appState.lang === "de" ? "Notiz löschen?" : "Eliminare questa nota?")) return;
+  if (editingNoteId === id) editingNoteId = null;
   var next = [];
   for (var i = 0; i < appState.oggiNotes.length; i++) {
     if (appState.oggiNotes[i].id !== id) next.push(appState.oggiNotes[i]);
@@ -1859,7 +2025,32 @@ function renderOggiNotes() {
     html += '    <div class="issue-date">📅 ' + escapeHtml(formatDateWithDay(n.date)) + '</div>';
     html += '  </div>';
     html += '  <div class="issue-desc">' + escapeHtml(n.aufgabe) + '</div>';
-    html += '  <div class="issue-btns"><button type="button" class="btn btn-danger btn-small" onclick="deleteOggiNote(' + n.id + ')">' + escapeHtml(tStr("delBtn")) + '</button></div>';
+
+    if (editingNoteId === n.id) {
+      var bOpts = '<option value="">' + escapeHtml(tStr("noneBuildingOpt")) + '</option>';
+      for (var b = 0; b < appState.buildings.length; b++) {
+        var bldg = appState.buildings[b];
+        var sel = (n.buildingId === bldg.id) ? ' selected="selected"' : '';
+        bOpts += '<option value="' + escapeHtml(bldg.id) + '"' + sel + '>' + escapeHtml(bldg.name) + '</option>';
+      }
+      html += '<div class="edit-inline-box">';
+      html += '  <label>' + escapeHtml(tStr("lblNoteAufgabe")) + '</label>';
+      html += '  <input type="text" id="edit_note_txt_' + n.id + '" value="' + escapeHtml(n.aufgabe) + '">';
+      html += '  <div class="row-2col">';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("noteDate")) + '</label><input type="date" id="edit_note_dt_' + n.id + '" value="' + escapeHtml(n.date || "") + '"></div>';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("noteBuilding")) + '</label><select id="edit_note_bldg_' + n.id + '">' + bOpts + '</select></div>';
+      html += '  </div>';
+      html += '  <div class="kitchen-actions">';
+      html += '    <div class="k-btn-cell"><button type="button" class="btn btn-primary btn-small" style="width:100%;" onclick="saveEditNote(' + n.id + ')">' + escapeHtml(tStr("saveEditBtn")) + '</button></div>';
+      html += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="cancelEditNote()">' + escapeHtml(tStr("cancelEditBtn")) + '</button></div>';
+      html += '  </div>';
+      html += '</div>';
+    }
+
+    html += '  <div class="issue-btns">';
+    html += '    <button type="button" class="btn btn-secondary btn-small" onclick="startEditNote(' + n.id + ')">' + escapeHtml(tStr("editBtn")) + '</button>';
+    html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteOggiNote(' + n.id + ')">' + escapeHtml(tStr("delBtn")) + '</button>';
+    html += '  </div>';
     html += '</div>';
   }
   listEl.innerHTML = html;
@@ -2002,6 +2193,7 @@ function populateBuildingSelects() {
   if (prevIssue) issueSel.value = prevIssue;
 }
 
+/* --- MATERIALI E GUASTI CON MODIFICA --- */
 function addIssue() {
   var type = document.getElementById("issueType").value;
   var loc = document.getElementById("issueLocation").value;
@@ -2029,6 +2221,41 @@ function addIssue() {
   renderIssues();
 }
 
+function startEditIssue(id) {
+  editingIssueId = id;
+  renderIssues();
+}
+
+function cancelEditIssue() {
+  editingIssueId = null;
+  renderIssues();
+}
+
+function saveEditIssue(id) {
+  var typeSel = document.getElementById("edit_iss_type_" + id);
+  var locSel = document.getElementById("edit_iss_loc_" + id);
+  var descInp = document.getElementById("edit_iss_desc_" + id);
+
+  var newDesc = trimStr(descInp ? descInp.value : "");
+  if (!newDesc) {
+    alert(appState.lang === "de" ? "Bitte Beschreibung eingeben." : "Scrivi la descrizione.");
+    return;
+  }
+
+  for (var i = 0; i < appState.issues.length; i++) {
+    if (appState.issues[i].id === id) {
+      if (typeSel) appState.issues[i].type = typeSel.value;
+      if (locSel) appState.issues[i].location = locSel.value;
+      appState.issues[i].desc = newDesc;
+      break;
+    }
+  }
+
+  editingIssueId = null;
+  saveState();
+  renderIssues();
+}
+
 function toggleIssueResolved(id) {
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id === id) {
@@ -2042,6 +2269,7 @@ function toggleIssueResolved(id) {
 
 function deleteIssue(id) {
   if (!confirm(appState.lang === "de" ? "Eintrag löschen?" : "Eliminare questa voce?")) return;
+  if (editingIssueId === id) editingIssueId = null;
   var next = [];
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id !== id) next.push(appState.issues[i]);
@@ -2055,6 +2283,7 @@ function renderIssues() {
   var listEl = document.getElementById("issuesList");
   var openCount = 0;
   var html = "";
+  var pack = I18N[appState.lang || "it"];
 
   for (var i = 0; i < appState.issues.length; i++) {
     var item = appState.issues[i];
@@ -2074,8 +2303,42 @@ function renderIssues() {
     html += '  </div>';
     html += '  <div class="issue-loc">📍 ' + escapeHtml(item.location) + '</div>';
     html += '  <div class="issue-desc">' + escapeHtml(item.desc) + '</div>';
+
+    if (editingIssueId === item.id) {
+      var tOpts = "";
+      for (var t = 0; t < pack.issueOpts.length; t++) {
+        var o = pack.issueOpts[t];
+        tOpts += '<option value="' + escapeHtml(o.v) + '"' + (item.type === o.v ? ' selected="selected"' : '') + '>' + escapeHtml(o.t) + '</option>';
+      }
+      var locList = [];
+      for (var b = 0; b < appState.buildings.length; b++) {
+        locList.push(appState.buildings[b].name);
+      }
+      if (locList.length === 0) locList.push(tStr("generalOpt"));
+      if (item.location && locList.indexOf(item.location) === -1) locList.unshift(item.location);
+
+      var lOpts = "";
+      for (var l = 0; l < locList.length; l++) {
+        lOpts += '<option value="' + escapeHtml(locList[l]) + '"' + (item.location === locList[l] ? ' selected="selected"' : '') + '>' + escapeHtml(locList[l]) + '</option>';
+      }
+
+      html += '<div class="edit-inline-box">';
+      html += '  <label>' + escapeHtml(tStr("issueType")) + '</label>';
+      html += '  <select id="edit_iss_type_' + item.id + '">' + tOpts + '</select>';
+      html += '  <label>' + escapeHtml(tStr("issueLocation")) + '</label>';
+      html += '  <select id="edit_iss_loc_' + item.id + '">' + lOpts + '</select>';
+      html += '  <label>' + escapeHtml(tStr("issueDesc")) + '</label>';
+      html += '  <input type="text" id="edit_iss_desc_' + item.id + '" value="' + escapeHtml(item.desc) + '">';
+      html += '  <div class="kitchen-actions">';
+      html += '    <div class="k-btn-cell"><button type="button" class="btn btn-primary btn-small" style="width:100%;" onclick="saveEditIssue(' + item.id + ')">' + escapeHtml(tStr("saveEditBtn")) + '</button></div>';
+      html += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="cancelEditIssue()">' + escapeHtml(tStr("cancelEditBtn")) + '</button></div>';
+      html += '  </div>';
+      html += '</div>';
+    }
+
     html += '  <div class="issue-btns">';
     html += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleIssueResolved(' + item.id + ')">' + (item.resolved ? reopenTxt : ('✓ ' + doneTxt)) + '</button>';
+    html += '    <button type="button" class="btn btn-secondary btn-small" onclick="startEditIssue(' + item.id + ')">' + escapeHtml(tStr("editBtn")) + '</button>';
     html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteIssue(' + item.id + ')">' + escapeHtml(tStr("delBtn")) + '</button>';
     html += '  </div>';
     html += '</div>';
