@@ -187,6 +187,16 @@
     padding-bottom: 6px;
     border-bottom: 1px solid #dee2e6;
   }
+  .weekday-preview {
+    background-color: #ebfbee;
+    border: 1px solid #2b8a3e;
+    color: #1e6b2d;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
   .unified-box {
     background-color: #f8f9fa;
     border: 1.5px solid #2b8a3e;
@@ -747,13 +757,15 @@
         <div class="row-2col">
           <div class="col-half">
             <label for="aufgabeDate" id="lblAufgabeDate">Data</label>
-            <input type="date" id="aufgabeDate">
+            <input type="date" id="aufgabeDate" onchange="updateAufgabeWeekdayPreview()">
           </div>
           <div class="col-half">
             <label for="aufgabeTime" id="lblAufgabeTime">Orario</label>
             <input type="time" id="aufgabeTime" value="06:15">
           </div>
         </div>
+
+        <div class="weekday-preview" id="aufgabeWeekdayPreview">Giorno: ...</div>
 
         <label for="aufgabeFreqType" id="lblFreqType">Ripetizione / Frequenza</label>
         <select id="aufgabeFreqType" onchange="updateFreqOptionsVisibility()">
@@ -1001,6 +1013,7 @@ var I18N = {
     aufgabeTitlePh: "Scrivi attività o Aufgabe...",
     aufgabeDate: "Data",
     aufgabeTime: "Ora",
+    weekdayPrefix: "Giorno: ",
     freqType: "Frequenza / Ripetizione",
     freqOnce: "Una volta / Data singola",
     freqWeekdays: "Ogni giorno feriale (Lun–Ven)",
@@ -1121,6 +1134,7 @@ var I18N = {
     aufgabeTitlePh: "Tätigkeit oder Aufgabe eingeben...",
     aufgabeDate: "Datum",
     aufgabeTime: "Uhrzeit",
+    weekdayPrefix: "Tag: ",
     freqType: "Häufigkeit / Wiederholung",
     freqOnce: "Einmalig / Einzeldatum",
     freqWeekdays: "Jeden Werktag (Mo–Fr)",
@@ -1324,11 +1338,26 @@ function getTodayInfo() {
 function formatDateWithDay(isoStr) {
   if (!isoStr) return "";
   var lang = (appState && appState.lang === "de") ? "de" : "it";
-  var dShort = I18N[lang].daysShort;
+  var dFull = I18N[lang].daysFull;
   var d = parseIsoDate(isoStr);
   var parts = isoStr.split("-");
   var ddmmyyyy = (parts.length === 3) ? (parts[2] + "/" + parts[1] + "/" + parts[0]) : isoStr;
-  return dShort[d.getDay()] + " " + ddmmyyyy;
+  return dFull[d.getDay()] + " " + ddmmyyyy;
+}
+
+function updateAufgabeWeekdayPreview() {
+  var dtEl = document.getElementById("aufgabeDate");
+  var prevEl = document.getElementById("aufgabeWeekdayPreview");
+  if (!dtEl || !prevEl) return;
+  var prefix = tStr("weekdayPrefix");
+  if (!dtEl.value) {
+    prevEl.innerHTML = prefix + "...";
+    return;
+  }
+  var lang = (appState && appState.lang === "de") ? "de" : "it";
+  var dFull = I18N[lang].daysFull;
+  var d = parseIsoDate(dtEl.value);
+  prevEl.innerHTML = prefix + escapeHtml(dFull[d.getDay()] || "");
 }
 
 function formatDaysList(daysArr) {
@@ -1558,6 +1587,7 @@ function applyStaticTranslations() {
   document.getElementById("restoreTextBox").placeholder = pack.restoreTextPh;
   document.getElementById("btnRestoreText").innerHTML = pack.restoreTextBtn;
 
+  updateAufgabeWeekdayPreview();
   updateFreqOptionsVisibility();
   updateAbsenceFormFields();
 }
