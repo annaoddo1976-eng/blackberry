@@ -47,6 +47,17 @@
     font-weight: bold;
     margin-top: 2px;
   }
+  .holiday-today-badge {
+    display: inline-block;
+    background-color: #fff3bf;
+    color: #9c6b12;
+    border: 1px solid #d97706;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
   .shift-badge {
     display: inline-block;
     background-color: #2b8a3e;
@@ -192,6 +203,16 @@
     border: 1px solid #2b8a3e;
     color: #1e6b2d;
     font-size: 14px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+  }
+  .holiday-note-box {
+    background-color: #fff3bf;
+    border: 1px solid #d97706;
+    color: #9c6b12;
+    font-size: 13px;
     font-weight: bold;
     padding: 6px 10px;
     border-radius: 5px;
@@ -718,6 +739,7 @@
   <div class="header-left">
     <div class="app-title">Trumpf</div>
     <div class="date-badge" id="todayLabel">...</div>
+    <div id="todayHolidayBadge" class="holiday-today-badge" style="display:none;"></div>
   </div>
   <div class="header-right">
     <span class="shift-badge" id="shiftBadgeText">Turno 06:15</span><br>
@@ -766,6 +788,7 @@
         </div>
 
         <div class="weekday-preview" id="aufgabeWeekdayPreview">Giorno: ...</div>
+        <div id="aufgabeHolidayPreview" class="holiday-note-box" style="display:none;"></div>
 
         <label for="aufgabeFreqType" id="lblFreqType">Ripetizione / Frequenza</label>
         <select id="aufgabeFreqType" onchange="updateFreqOptionsVisibility()">
@@ -923,8 +946,8 @@
           <div class="col-half">
             <label for="absVacType" id="lblVacType">Tipo ferie</label>
             <select id="absVacType">
-              <option value="UU">UU</option>
-              <option value="BU">BU</option>
+              <option value="BU">BU (pagate)</option>
+              <option value="UU">UU (non pagate)</option>
             </select>
           </div>
           <div class="col-half">
@@ -932,6 +955,7 @@
             <select id="absApproved"></select>
           </div>
         </div>
+        <div class="helper-hint" id="vacRulesHint" style="margin-bottom:8px;"></div>
       </div>
 
       <label for="absExtraNote" id="lblAbsNote">Note</label>
@@ -941,20 +965,28 @@
     </div>
 
     <div class="card">
-      <div class="card-title" id="lblAbsenceListCard">Storico Malattia &amp; Ferie</div>
+      <div class="card-title" id="lblAbsenceListCard">Storico Malattia &amp; Ferie (BW · 78054)</div>
       <div class="stats-grid" id="absenceStatsGrid">
         <div class="stat-cell">
-          <div class="stat-num" id="statUuDays">0</div>
-          <div class="stat-lbl" id="lblStatUu">Giorni UU</div>
+          <div class="stat-num" id="statBuRemDays">30</div>
+          <div class="stat-lbl" id="lblStatBuRem">Resto BU / 30</div>
         </div>
         <div class="stat-cell">
-          <div class="stat-num" id="statBuDays">0</div>
-          <div class="stat-lbl" id="lblStatBu">Giorni BU</div>
+          <div class="stat-num" id="statBuUsedDays">0</div>
+          <div class="stat-lbl" id="lblStatBuUsed">BU usati</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-num" id="statUuDays">0</div>
+          <div class="stat-lbl" id="lblStatUu">UU (non pag.)</div>
         </div>
         <div class="stat-cell">
           <div class="stat-num" id="statSickDays">0</div>
           <div class="stat-lbl" id="lblStatSick">Malattia (gg)</div>
         </div>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Totale ferie annue BU (giorni feriali)</label>
+        <input type="number" id="annualBuAllowanceInput" min="1" max="60" value="30" onchange="updateAnnualBuAllowance(this.value)">
       </div>
       <div id="absencesList"></div>
     </div>
@@ -1014,6 +1046,8 @@ var I18N = {
     aufgabeDate: "Data",
     aufgabeTime: "Ora",
     weekdayPrefix: "Giorno: ",
+    holidayPrefix: "Festivo BW (78054): ",
+    holidayMovedInfo: "Giorni festivi BW, weekend e assenze vengono saltati automaticamente al prossimo giorno feriale.",
     freqType: "Frequenza / Ripetizione",
     freqOnce: "Una volta / Data singola",
     freqWeekdays: "Ogni giorno feriale (Lun–Ven)",
@@ -1060,14 +1094,17 @@ var I18N = {
       { v: "yes", t: "Sì - Approvate" },
       { v: "no", t: "No - In attesa" }
     ],
+    vacRulesHint: "Sabato, domenica e festivi BW non contano. Solo BU (pagate) scalano dai 30 giorni; UU (non pagate) non scalano.",
     absNote: "Note",
     absNotePh: "Note aggiuntive...",
     addAbsence: "+ Salva assenza",
-    absenceListCard: "Storico Malattia & Ferie",
-    statUuLbl: "Giorni UU",
-    statBuLbl: "Giorni BU",
+    absenceListCard: "Storico Malattia & Ferie (BW · 78054)",
+    statBuRemLbl: "Resto BU",
+    statBuUsedLbl: "BU usati",
+    statUuLbl: "UU (non pag.)",
     statSickLbl: "Malattia (gg)",
-    daysCountSuffix: "gg",
+    annualAllowanceLbl: "Ferie annue BU (giorni feriali, default 30)",
+    daysCountSuffix: "gg feriali",
     addBuildingCard: "Aggiungi edificio",
     newBuildingName: "Nome edificio",
     newBuildingPh: "Scrivi il nome dell'edificio...",
@@ -1135,6 +1172,8 @@ var I18N = {
     aufgabeDate: "Datum",
     aufgabeTime: "Uhrzeit",
     weekdayPrefix: "Tag: ",
+    holidayPrefix: "Feiertag BW (78054): ",
+    holidayMovedInfo: "Feiertage in BW, Wochenenden und Abwesenheiten werden automatisch auf den nächsten Werktag verschoben.",
     freqType: "Häufigkeit / Wiederholung",
     freqOnce: "Einmalig / Einzeldatum",
     freqWeekdays: "Jeden Werktag (Mo–Fr)",
@@ -1181,14 +1220,17 @@ var I18N = {
       { v: "yes", t: "Ja - Genehmigt" },
       { v: "no", t: "Nein - Offen" }
     ],
+    vacRulesHint: "Sa, So und BW-Feiertage zählen nicht. Nur BU (bezahlt) zählt von den 30 Tagen; UU (unbezahlt) verbraucht keinen Urlaub.",
     absNote: "Notizen",
     absNotePh: "Zusätzliche Notizen...",
     addAbsence: "+ Speichern",
-    absenceListCard: "Übersicht Krankheit & Urlaub",
-    statUuLbl: "UU Tage",
-    statBuLbl: "BU Tage",
+    absenceListCard: "Übersicht Krankheit & Urlaub (BW · 78054)",
+    statBuRemLbl: "Rest BU",
+    statBuUsedLbl: "BU genommen",
+    statUuLbl: "UU (unbezahlt)",
     statSickLbl: "Krank (Tage)",
-    daysCountSuffix: "T.",
+    annualAllowanceLbl: "Jahresurlaub BU (Werktage, Standard 30)",
+    daysCountSuffix: "Werktage",
     addBuildingCard: "Gebäude hinzufügen",
     newBuildingName: "Gebäudename",
     newBuildingPh: "Gebäudename eingeben...",
@@ -1247,6 +1289,7 @@ var I18N = {
 
 var defaultState = {
   lang: "it",
+  annualBuDays: 30,
   hideCompletedAufgaben: false,
   buildings: [],
   aufgaben: [],
@@ -1308,18 +1351,73 @@ function parseIsoDate(isoStr) {
   return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
 }
 
-function calcInclusiveDays(startIso, endIso) {
-  if (!startIso) return 1;
-  if (!endIso || endIso < startIso) return 1;
-  var d1 = parseIsoDate(startIso);
-  var d2 = parseIsoDate(endIso);
-  var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-  return diff >= 0 ? (diff + 1) : 1;
+/* Calcolo Pasqua (algoritmo gregoriano) per festivi mobili di Baden-Württemberg */
+function getEasterSunday(year) {
+  var a = year % 19;
+  var b = Math.floor(year / 100);
+  var c = year % 100;
+  var d = Math.floor(b / 4);
+  var e = b % 4;
+  var f = Math.floor((b + 8) / 25);
+  var g = Math.floor((b - f + 1) / 3);
+  var h = (19 * a + b - d - g + 15) % 30;
+  var i = Math.floor(c / 4);
+  var k = c % 4;
+  var l = (32 + 2 * e + 2 * i - h - k) % 7;
+  var m = Math.floor((a + 11 * h + 22 * l) / 451);
+  var month = Math.floor((h + l - 7 * m + 114) / 31);
+  var day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day, 12, 0, 0);
+}
+
+function addDaysToDate(dObj, deltaDays) {
+  return new Date(dObj.getFullYear(), dObj.getMonth(), dObj.getDate() + deltaDays, 12, 0, 0);
+}
+
+/* Festivi legali del Baden-Württemberg (CAP 78054) */
+function getBwHolidayName(isoStr) {
+  if (!isoStr || isoStr.indexOf("-") === -1) return "";
+  var parts = isoStr.split("-");
+  if (parts.length !== 3) return "";
+  var y = parseInt(parts[0], 10);
+  var mmdd = parts[1] + "-" + parts[2];
+  var isDe = (appState && appState.lang === "de");
+
+  var fixedMap = {
+    "01-01": isDe ? "Neujahr" : "Capodanno",
+    "01-06": isDe ? "Heilige Drei Könige" : "Epifania",
+    "05-01": isDe ? "Tag der Arbeit" : "Festa dei lavoratori",
+    "10-03": isDe ? "Tag der Deutschen Einheit" : "Festa dell'unità tedesca",
+    "11-01": isDe ? "Allerheiligen" : "Ognissanti",
+    "12-25": isDe ? "1. Weihnachtstag" : "Natale",
+    "12-26": isDe ? "2. Weihnachtstag" : "Santo Stefano"
+  };
+  if (fixedMap[mmdd]) return fixedMap[mmdd];
+
+  var easter = getEasterSunday(y);
+  var movable = [
+    { d: addDaysToDate(easter, -2), it: "Venerdì Santo", de: "Karfreitag" },
+    { d: addDaysToDate(easter, 1), it: "Lunedì di Pasqua", de: "Ostermontag" },
+    { d: addDaysToDate(easter, 39), it: "Ascensione", de: "Christi Himmelfahrt" },
+    { d: addDaysToDate(easter, 50), it: "Lunedì di Pentecoste", de: "Pfingstmontag" },
+    { d: addDaysToDate(easter, 60), it: "Corpus Domini", de: "Fronleichnam" }
+  ];
+
+  for (var i = 0; i < movable.length; i++) {
+    if (toIsoDate(movable[i].d) === isoStr) {
+      return isDe ? movable[i].de : movable[i].it;
+    }
+  }
+  return "";
 }
 
 function isWeekendDay(dObj) {
   var w = dObj.getDay();
   return (w === 0 || w === 6);
+}
+
+function isBwHolidayIso(isoStr) {
+  return getBwHolidayName(isoStr) !== "";
 }
 
 function isDateInAbsences(isoStr) {
@@ -1335,18 +1433,42 @@ function isDateInAbsences(isoStr) {
   return false;
 }
 
+/* Prossimo giorno feriale (Lun-Ven) non festivo in BW e senza assenze */
 function nextWorkingNonAbsentIso(startIso, includeStart) {
   var base = parseIsoDate(startIso || getTodayInfo().iso);
   var step = includeStart ? 0 : 1;
-  for (var guard = 0; guard < 180; guard++) {
+  for (var guard = 0; guard < 365; guard++) {
     var cand = new Date(base.getTime());
     cand.setDate(cand.getDate() + step + guard);
     var candIso = toIsoDate(cand);
-    if (!isWeekendDay(cand) && !isDateInAbsences(candIso)) {
+    if (!isWeekendDay(cand) && !isBwHolidayIso(candIso) && !isDateInAbsences(candIso)) {
       return candIso;
     }
   }
   return toIsoDate(base);
+}
+
+/* Conta solo i giorni feriali (Lun-Ven) non festivi in BW dentro un intervallo */
+function countWorkingNonHolidayDays(startIso, endIso) {
+  if (!startIso) return 1;
+  var sIso = startIso;
+  var eIso = endIso || startIso;
+  if (eIso < sIso) eIso = sIso;
+
+  var dCur = parseIsoDate(sIso);
+  var dEnd = parseIsoDate(eIso);
+  var cnt = 0;
+  var guard = 0;
+
+  while (dCur.getTime() <= dEnd.getTime() && guard < 366) {
+    var curIso = toIsoDate(dCur);
+    if (!isWeekendDay(dCur) && !isBwHolidayIso(curIso)) {
+      cnt++;
+    }
+    dCur.setDate(dCur.getDate() + 1);
+    guard++;
+  }
+  return cnt;
 }
 
 function getEffectiveAufgabeIso(taskObj) {
@@ -1368,7 +1490,8 @@ function getTodayInfo() {
     dayIndex: dayIndex,
     iso: iso,
     shortDate: shortDate,
-    readable: readable
+    readable: readable,
+    holidayName: getBwHolidayName(iso)
   };
 }
 
@@ -1385,16 +1508,29 @@ function formatDateWithDay(isoStr) {
 function updateAufgabeWeekdayPreview() {
   var dtEl = document.getElementById("aufgabeDate");
   var prevEl = document.getElementById("aufgabeWeekdayPreview");
+  var holEl = document.getElementById("aufgabeHolidayPreview");
   if (!dtEl || !prevEl) return;
+
   var prefix = tStr("weekdayPrefix");
   if (!dtEl.value) {
     prevEl.innerHTML = prefix + "...";
+    if (holEl) holEl.style.display = "none";
     return;
   }
   var lang = (appState && appState.lang === "de") ? "de" : "it";
   var dFull = I18N[lang].daysFull;
   var d = parseIsoDate(dtEl.value);
   prevEl.innerHTML = prefix + escapeHtml(dFull[d.getDay()] || "");
+
+  var hName = getBwHolidayName(dtEl.value);
+  if (holEl) {
+    if (hName) {
+      holEl.style.display = "block";
+      holEl.innerHTML = tStr("holidayPrefix") + escapeHtml(hName) + " — " + escapeHtml(tStr("holidayMovedInfo"));
+    } else {
+      holEl.style.display = "none";
+    }
+  }
 }
 
 function formatDaysList(daysArr) {
@@ -1418,7 +1554,7 @@ function formatDaysList(daysArr) {
 function computeNextIsoByFreq(taskObj) {
   var effStart = getEffectiveAufgabeIso(taskObj);
   var baseDate = parseIsoDate(effStart);
-  var freq = taskObj.freqType || "weekly";
+  var freq = taskObj.freqType || "once";
 
   if (freq === "weekdays") {
     return nextWorkingNonAbsentIso(effStart, false);
@@ -1462,6 +1598,7 @@ function normalizeState(parsed) {
   var base = JSON.parse(JSON.stringify(defaultState));
   if (!parsed || typeof parsed !== "object") return base;
   if (parsed.lang === "de" || parsed.lang === "it") base.lang = parsed.lang;
+  if (typeof parsed.annualBuDays === "number" && parsed.annualBuDays > 0) base.annualBuDays = parsed.annualBuDays;
   if (typeof parsed.hideCompletedAufgaben === "boolean") base.hideCompletedAufgaben = parsed.hideCompletedAufgaben;
   if (parsed.buildings && parsed.buildings.length) base.buildings = parsed.buildings;
   if (parsed.aufgaben && parsed.aufgaben.length) base.aufgaben = parsed.aufgaben;
@@ -1587,6 +1724,7 @@ function applyStaticTranslations() {
   document.getElementById("absReason").placeholder = pack.absReasonPh;
   document.getElementById("lblVacType").innerHTML = pack.vacType;
   document.getElementById("lblAbsApproved").innerHTML = pack.absApproved;
+  document.getElementById("vacRulesHint").innerHTML = pack.vacRulesHint;
 
   var appSel = document.getElementById("absApproved");
   var prevAppVal = appSel.value || "yes";
@@ -1599,9 +1737,14 @@ function applyStaticTranslations() {
   document.getElementById("absExtraNote").placeholder = pack.absNotePh;
   document.getElementById("btnAddAbsence").innerHTML = pack.addAbsence;
   document.getElementById("lblAbsenceListCard").innerHTML = pack.absenceListCard;
+  document.getElementById("lblStatBuRem").innerHTML = pack.statBuRemLbl;
+  document.getElementById("lblStatBuUsed").innerHTML = pack.statBuUsedLbl;
   document.getElementById("lblStatUu").innerHTML = pack.statUuLbl;
-  document.getElementById("lblStatBu").innerHTML = pack.statBuLbl;
   document.getElementById("lblStatSick").innerHTML = pack.statSickLbl;
+  document.getElementById("lblAnnualAllowance").innerHTML = pack.annualAllowanceLbl;
+
+  var allowInp = document.getElementById("annualBuAllowanceInput");
+  if (allowInp) allowInp.value = appState.annualBuDays || 30;
 
   document.getElementById("lblAddBuildingCard").innerHTML = pack.addBuildingCard;
   document.getElementById("lblNewBuildingName").innerHTML = pack.newBuildingName;
@@ -1856,7 +1999,6 @@ function completeAufgabeAndMoveNext(id) {
   }
   if (!target) return;
 
-  var info = getTodayInfo();
   var doneOnIso = getEffectiveAufgabeIso(target);
   var prevDateLabel = formatDateWithDay(doneOnIso);
   var freq = target.freqType || "once";
@@ -1926,6 +2068,16 @@ function deleteAufgabe(id, ev) {
 function renderAufgaben() {
   var info = getTodayInfo();
   document.getElementById("todayLabel").innerHTML = info.readable;
+
+  var holBadge = document.getElementById("todayHolidayBadge");
+  if (holBadge) {
+    if (info.holidayName) {
+      holBadge.style.display = "inline-block";
+      holBadge.innerHTML = tStr("holidayPrefix") + escapeHtml(info.holidayName);
+    } else {
+      holBadge.style.display = "none";
+    }
+  }
 
   sortAufgaben();
   var listEl = document.getElementById("aufgabenList");
@@ -2594,6 +2746,14 @@ function updateAbsenceFormFields() {
   }
 }
 
+function updateAnnualBuAllowance(val) {
+  var num = parseInt(val, 10);
+  if (isNaN(num) || num < 0) num = 30;
+  appState.annualBuDays = num;
+  saveState();
+  renderAbsences();
+}
+
 function addAbsenceRecord() {
   var kind = document.getElementById("absKind").value;
   var startInp = document.getElementById("absStartDate");
@@ -2609,7 +2769,7 @@ function addAbsenceRecord() {
   if (endDate < startDate) endDate = startDate;
 
   var reason = trimStr(reasonInp.value);
-  var vacType = vacTypeSel.value || "UU";
+  var vacType = vacTypeSel.value || "BU";
   var approved = (appSel.value === "yes");
   var note = trimStr(noteInp.value);
 
@@ -2664,24 +2824,28 @@ function deleteAbsenceRecord(id) {
 
 function renderAbsences() {
   var listEl = document.getElementById("absencesList");
+  var buUsedTotal = 0;
   var uuTotal = 0;
-  var buTotal = 0;
   var sickTotal = 0;
 
-  for (var k = 0; k < appState.absences.length; k++) {
+  for (var k = 0; k < appState.absences.length; i++) {
     var item = appState.absences[k];
-    var dCount = calcInclusiveDays(item.startDate, item.endDate);
+    var dCount = countWorkingNonHolidayDays(item.startDate, item.endDate);
     if (item.kind === "sick") {
       sickTotal += dCount;
-    } else if (item.vacType === "BU") {
-      buTotal += dCount;
-    } else {
+    } else if (item.vacType === "UU") {
       uuTotal += dCount;
+    } else {
+      buUsedTotal += dCount;
     }
   }
 
+  var allowance = (typeof appState.annualBuDays === "number") ? appState.annualBuDays : 30;
+  var buRemaining = allowance - buUsedTotal;
+
+  document.getElementById("statBuRemDays").innerHTML = buRemaining;
+  document.getElementById("statBuUsedDays").innerHTML = buUsedTotal;
   document.getElementById("statUuDays").innerHTML = uuTotal;
-  document.getElementById("statBuDays").innerHTML = buTotal;
   document.getElementById("statSickDays").innerHTML = sickTotal;
 
   if (appState.absences.length === 0) {
@@ -2693,7 +2857,7 @@ function renderAbsences() {
   for (var i = 0; i < appState.absences.length; i++) {
     var ab = appState.absences[i];
     var isSick = (ab.kind === "sick");
-    var daysCnt = calcInclusiveDays(ab.startDate, ab.endDate);
+    var daysCnt = countWorkingNonHolidayDays(ab.startDate, ab.endDate);
     var periodTxt = formatDateWithDay(ab.startDate) + (ab.endDate && ab.endDate !== ab.startDate ? (" → " + formatDateWithDay(ab.endDate)) : "") + " (" + daysCnt + " " + tStr("daysCountSuffix") + ")";
 
     html += '<div class="absence-item ' + (isSick ? 'sick' : 'vac') + '">';
@@ -2702,7 +2866,7 @@ function renderAbsences() {
     if (isSick) {
       html += '<span class="tag-type-sick">' + escapeHtml(tStr("sickTag")) + '</span>';
     } else {
-      html += '<span class="tag-type-vac">' + escapeHtml(tStr("vacTag")) + ' · ' + escapeHtml(ab.vacType || "UU") + '</span> ';
+      html += '<span class="tag-type-vac">' + escapeHtml(tStr("vacTag")) + ' · ' + escapeHtml(ab.vacType || "BU") + '</span> ';
       if (ab.approved) {
         html += '<span class="tag-approved">✓ ' + escapeHtml(tStr("approvedTag")) + '</span>';
       } else {
