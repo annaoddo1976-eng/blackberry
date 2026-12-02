@@ -969,7 +969,7 @@
       <div class="stats-grid" id="absenceStatsGrid">
         <div class="stat-cell">
           <div class="stat-num" id="statBuRemDays">30</div>
-          <div class="stat-lbl" id="lblStatBuRem">Resto BU / 30</div>
+          <div class="stat-lbl" id="lblStatBuRem">Resto BU</div>
         </div>
         <div class="stat-cell">
           <div class="stat-num" id="statBuUsedDays">0</div>
@@ -985,7 +985,7 @@
         </div>
       </div>
       <div style="margin-bottom:10px;">
-        <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Totale ferie annue BU (giorni feriali)</label>
+        <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Ferie annue BU (giorni feriali, default 30)</label>
         <input type="number" id="annualBuAllowanceInput" min="1" max="60" value="30" onchange="updateAnnualBuAllowance(this.value)">
       </div>
       <div id="absencesList"></div>
@@ -1351,7 +1351,15 @@ function parseIsoDate(isoStr) {
   return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
 }
 
-/* Calcolo Pasqua (algoritmo gregoriano) per festivi mobili di Baden-Württemberg */
+function calcInclusiveDays(startIso, endIso) {
+  if (!startIso) return 1;
+  if (!endIso || endIso < startIso) return 1;
+  var d1 = parseIsoDate(startIso);
+  var d2 = parseIsoDate(endIso);
+  var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+  return diff >= 0 ? (diff + 1) : 1;
+}
+
 function getEasterSunday(year) {
   var a = year % 19;
   var b = Math.floor(year / 100);
@@ -1374,7 +1382,6 @@ function addDaysToDate(dObj, deltaDays) {
   return new Date(dObj.getFullYear(), dObj.getMonth(), dObj.getDate() + deltaDays, 12, 0, 0);
 }
 
-/* Festivi legali del Baden-Württemberg (CAP 78054) */
 function getBwHolidayName(isoStr) {
   if (!isoStr || isoStr.indexOf("-") === -1) return "";
   var parts = isoStr.split("-");
@@ -1433,7 +1440,6 @@ function isDateInAbsences(isoStr) {
   return false;
 }
 
-/* Prossimo giorno feriale (Lun-Ven) non festivo in BW e senza assenze */
 function nextWorkingNonAbsentIso(startIso, includeStart) {
   var base = parseIsoDate(startIso || getTodayInfo().iso);
   var step = includeStart ? 0 : 1;
@@ -1448,7 +1454,6 @@ function nextWorkingNonAbsentIso(startIso, includeStart) {
   return toIsoDate(base);
 }
 
-/* Conta solo i giorni feriali (Lun-Ven) non festivi in BW dentro un intervallo */
 function countWorkingNonHolidayDays(startIso, endIso) {
   if (!startIso) return 1;
   var sIso = startIso;
@@ -2828,7 +2833,7 @@ function renderAbsences() {
   var uuTotal = 0;
   var sickTotal = 0;
 
-  for (var k = 0; k < appState.absences.length; i++) {
+  for (var k = 0; k < appState.absences.length; k++) {
     var item = appState.absences[k];
     var dCount = countWorkingNonHolidayDays(item.startDate, item.endDate);
     if (item.kind === "sick") {
