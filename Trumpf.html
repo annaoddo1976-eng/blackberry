@@ -1317,6 +1317,43 @@ function calcInclusiveDays(startIso, endIso) {
   return diff >= 0 ? (diff + 1) : 1;
 }
 
+function isWeekendDay(dObj) {
+  var w = dObj.getDay();
+  return (w === 0 || w === 6);
+}
+
+function isDateInAbsences(isoStr) {
+  if (!isoStr || !appState || !appState.absences) return false;
+  for (var i = 0; i < appState.absences.length; i++) {
+    var ab = appState.absences[i];
+    var s = ab.startDate || "";
+    var e = ab.endDate || s;
+    if (s && isoStr >= s && isoStr <= e) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function nextWorkingNonAbsentIso(startIso, includeStart) {
+  var base = parseIsoDate(startIso || getTodayInfo().iso);
+  var step = includeStart ? 0 : 1;
+  for (var guard = 0; guard < 180; guard++) {
+    var cand = new Date(base.getTime());
+    cand.setDate(cand.getDate() + step + guard);
+    var candIso = toIsoDate(cand);
+    if (!isWeekendDay(cand) && !isDateInAbsences(candIso)) {
+      return candIso;
+    }
+  }
+  return toIsoDate(base);
+}
+
+function getEffectiveAufgabeIso(taskObj) {
+  if (!taskObj || !taskObj.date) return getTodayInfo().iso;
+  return nextWorkingNonAbsentIso(taskObj.date, true);
+}
+
 function getTodayInfo() {
   var now = new Date();
   var lang = (appState && appState.lang === "de") ? "de" : "it";
@@ -1379,48 +1416,41 @@ function formatDaysList(daysArr) {
 }
 
 function computeNextIsoByFreq(taskObj) {
-  var baseDate = parseIsoDate(taskObj.date || getTodayInfo().iso);
+  var effStart = getEffectiveAufgabeIso(taskObj);
+  var baseDate = parseIsoDate(effStart);
   var freq = taskObj.freqType || "weekly";
 
   if (freq === "weekdays") {
-    var wd = [1, 2, 3, 4, 5];
-    for (var offset = 1; offset <= 7; offset++) {
-      var cand = new Date(baseDate.getTime());
-      cand.setDate(cand.getDate() + offset);
-      var cd = cand.getDay();
-      for (var w = 0; w < wd.length; w++) {
-        if (cd === wd[w]) return toIsoDate(cand);
-      }
-    }
+    return nextWorkingNonAbsentIso(effStart, false);
   }
 
   if (freq === "weekly") {
     var daysArr = taskObj.days || [];
     if (daysArr.length > 0) {
-      for (var off = 1; off <= 7; off++) {
+      for (var off = 1; off <= 14; off++) {
         var c2 = new Date(baseDate.getTime());
         c2.setDate(c2.getDate() + off);
         var d2 = c2.getDay();
         for (var j = 0; j < daysArr.length; j++) {
-          if (parseInt(daysArr[j], 10) === d2) return toIsoDate(c2);
+          if (parseInt(daysArr[j], 10) === d2) {
+            return nextWorkingNonAbsentIso(toIsoDate(c2), true);
+          }
         }
       }
     }
-    baseDate.setDate(baseDate.getDate() + 7);
-    return toIsoDate(baseDate);
+    return nextWorkingNonAbsentIso(effStart, false);
   }
 
   if (freq === "monthly") {
     var nextM = new Date(baseDate.getFullYear(), baseDate.getMonth() + 1, baseDate.getDate(), 12, 0, 0);
-    return toIsoDate(nextM);
+    return nextWorkingNonAbsentIso(toIsoDate(nextM), true);
   }
 
-  baseDate.setDate(baseDate.getDate() + 1);
-  return toIsoDate(baseDate);
+  return nextWorkingNonAbsentIso(effStart, false);
 }
 
 function formatTaskFreqSummary(a) {
-  var freq = a.freqType || "weekly";
+  var freq = a.freqType || "once";
   if (freq === "once") return tStr("onceLbl");
   if (freq === "weekdays") return tStr("weekdaysLbl");
   if (freq === "monthly") return tStr("monthlyLbl");
@@ -1615,7 +1645,9 @@ function switchTab(tabName, btnEl) {
   document.getElementById("tab-" + tabName).className = "tab-panel active";
   if (btnEl) btnEl.className = "nav-btn active";
   populateBuildingSelects();
-  if (tabName === "gr") {
+  if (tabName === "oggi") {
+    renderAufgaben();
+  } else if (tabName === "gr") {
     renderGrAufgaben();
     renderGrBuildings();
   }
@@ -1656,8 +1688,8 @@ function getSelectedDaysFromGrid() {
 
 function sortAufgaben() {
   appState.aufgaben.sort(function(a, b) {
-    var da = a.date || "";
-    var db = b.date || "";
+    var da = getEffectiveAufgabeIso(a);
+    var db = getEffectiveAufgabeIso(b);
     if (da < db) return -1;
     if (da > db) return 1;
     var ta = a.time || "";
@@ -1825,17 +1857,33 @@ function completeAufgabeAndMoveNext(id) {
   if (!target) return;
 
   var info = getTodayInfo();
-  var doneOnIso = target.date || info.iso;
+  var doneOnIso = getEffectiveAufgabeIso(target);
   var prevDateLabel = formatDateWithDay(doneOnIso);
-  var freq = target.freqType || "weekly";
+  var freq = target.freqType || "once";
 
   target.completedAtDate = doneOnIso;
 
   if (freq === "once") {
-    target.isCompletedOnce = !target.isCompletedOnce;
-    saveState();
-    renderAufgaben();
-    renderGrAufgaben();
+    if (!target.isCompletedOnce) {
+      var nextOnceIso = nextWorkingNonAbsentIso(doneOnIso, false);
+      target.date = nextOnceIso;
+      target.isCompletedOnce = true;
+      saveState();
+      renderAufgaben();
+      renderGrAufgaben();
+
+      var toastOnce = document.getElementById("advanceToast");
+      toastOnce.style.display = "block";
+      toastOnce.innerHTML = "✓ \"" + escapeHtml(target.title) + "\" (" + escapeHtml(prevDateLabel) + ") → " + escapeHtml(tStr("nextLbl")) + ": " + escapeHtml(formatDateWithDay(nextOnceIso));
+      setTimeout(function() {
+        toastOnce.style.display = "none";
+      }, 4500);
+    } else {
+      target.isCompletedOnce = false;
+      saveState();
+      renderAufgaben();
+      renderGrAufgaben();
+    }
     return;
   }
 
@@ -1893,7 +1941,8 @@ function renderAufgaben() {
       continue;
     }
 
-    var isDueNow = (a.date <= info.iso);
+    var effIso = getEffectiveAufgabeIso(a);
+    var isDueNow = (effIso <= info.iso);
     if (isDueNow) dueTodayCount++;
 
     var cls = "task-item " + (isDueNow ? "due-today" : "upcoming");
@@ -1910,7 +1959,7 @@ function renderAufgaben() {
       activeHtml += '<span class="tag-nextday">' + escapeHtml(tStr("nextDayTag")) + '</span>';
     }
     activeHtml += '    </div>';
-    activeHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(a.date)) + ' · ⏰ ' + escapeHtml(a.time || "--:--");
+    activeHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(effIso)) + ' · ⏰ ' + escapeHtml(a.time || "--:--");
     if (bName) activeHtml += ' · 🏢 ' + escapeHtml(bName);
     activeHtml += '    </div>';
     activeHtml += '    <div class="task-days-badge">' + escapeHtml(tStr("freqPrefix")) + ': ' + escapeHtml(formatTaskFreqSummary(a)) + '</div>';
@@ -1957,6 +2006,7 @@ function renderAufgaben() {
       secHtml += '<div style="margin-top:8px;">';
       for (var c = 0; c < completedItems.length; c++) {
         var ci = completedItems[c];
+        var cEffIso = getEffectiveAufgabeIso(ci);
         var cbName = getBuildingNameById(ci.buildingId);
         var cBadge = renderWorkBadgeHtml(resolveTaskMode(ci));
         secHtml += '<div class="task-item completed-item">';
@@ -1965,7 +2015,7 @@ function renderAufgaben() {
         secHtml += '    <div class="task-title-text">' + escapeHtml(ci.title) + cBadge;
         secHtml += '    <span class="tag-done">' + escapeHtml(tStr("completedTag")) + '</span>';
         secHtml += '    </div>';
-        secHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(ci.date)) + ' · ⏰ ' + escapeHtml(ci.time || "--:--");
+        secHtml += '    <div class="task-meta">📅 ' + escapeHtml(formatDateWithDay(cEffIso)) + ' · ⏰ ' + escapeHtml(ci.time || "--:--");
         if (cbName) secHtml += ' · 🏢 ' + escapeHtml(cbName);
         secHtml += '    </div>';
         if (editingAufgabeId === ci.id) {
@@ -2019,14 +2069,15 @@ function renderGrAufgaben() {
   var html = '<div class="card"><div class="card-title"><span class="badge-ring ring-gr" style="margin-left:0; margin-right:6px;">GR</span>Aufgaben</div>';
   for (var j = 0; j < grTasks.length; j++) {
     var t = grTasks[j];
+    var effIso = getEffectiveAufgabeIso(t);
     var bName = getBuildingNameById(t.buildingId);
-    var isDueNow = (t.date <= info.iso);
+    var isDueNow = (effIso <= info.iso);
     html += '<div class="kitchen-row">';
     html += '  <div class="kitchen-header">';
     html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#1864ab;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
     html += '    <div class="kitchen-deep-date">' + escapeHtml(tStr("deepPrefix")) + ': ' + escapeHtml(t.lastDeep || "-") + '</div>';
     html += '  </div>';
-    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 ' + escapeHtml(tStr("nextLbl")) + ': <b>' + escapeHtml(formatDateWithDay(t.date)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
+    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 ' + escapeHtml(tStr("nextLbl")) + ': <b>' + escapeHtml(formatDateWithDay(effIso)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
     html += '  <div style="font-size:12px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">' + escapeHtml(tStr("freqPrefix")) + ': ' + escapeHtml(formatTaskFreqSummary(t)) + '</div>';
     html += '  <div class="kitchen-actions">';
     html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">' + escapeHtml(tStr("completeGrBtn")) + '</button></div>';
@@ -2555,6 +2606,8 @@ function addAbsenceRecord() {
   var info = getTodayInfo();
   var startDate = startInp.value || info.iso;
   var endDate = endInp.value || startDate;
+  if (endDate < startDate) endDate = startDate;
+
   var reason = trimStr(reasonInp.value);
   var vacType = vacTypeSel.value || "UU";
   var approved = (appSel.value === "yes");
@@ -2581,6 +2634,8 @@ function addAbsenceRecord() {
   noteInp.value = "";
   saveState();
   renderAbsences();
+  renderAufgaben();
+  renderGrAufgaben();
 }
 
 function toggleAbsenceApproved(id) {
@@ -2603,6 +2658,8 @@ function deleteAbsenceRecord(id) {
   appState.absences = next;
   saveState();
   renderAbsences();
+  renderAufgaben();
+  renderGrAufgaben();
 }
 
 function renderAbsences() {
