@@ -218,6 +218,39 @@
     border-radius: 5px;
     margin-bottom: 10px;
   }
+  .year-nav-box {
+    background-color: #f8f9fa;
+    border: 1.5px solid #495057;
+    border-radius: 6px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .year-overview-line {
+    font-size: 13px;
+    font-weight: bold;
+    color: #000000;
+    padding: 5px 0;
+    border-bottom: 1px solid #dee2e6;
+  }
+  .year-overview-line:last-child {
+    border-bottom: none;
+  }
+  .holiday-list-box {
+    background-color: #fff9db;
+    border: 1px solid #d97706;
+    border-radius: 6px;
+    padding: 8px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #000000;
+  }
+  .holiday-row-item {
+    padding: 3px 0;
+    border-bottom: 1px dashed #e6cc80;
+  }
+  .holiday-row-item:last-child {
+    border-bottom: none;
+  }
   .unified-box {
     background-color: #f8f9fa;
     border: 1.5px solid #2b8a3e;
@@ -245,14 +278,14 @@
   .stat-cell {
     display: table-cell;
     text-align: center;
-    padding: 8px 4px;
+    padding: 8px 3px;
     border-right: 1px solid #dee2e6;
   }
   .stat-cell:last-child {
     border-right: none;
   }
   .stat-num {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: bold;
     color: #000000;
   }
@@ -1047,6 +1080,22 @@
 
     <div class="card">
       <div class="card-title" id="lblAbsenceListCard">Storico Malattia &amp; Ferie (BW · 78054)</div>
+
+      <div class="year-nav-box">
+        <div class="kitchen-actions" style="margin-bottom:6px;">
+          <div class="k-btn-cell">
+            <button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="navigateAbsenceYear(-1)">◀ Anno prec.</button>
+          </div>
+          <div class="k-btn-cell" style="text-align:center; vertical-align:middle; font-weight:bold; font-size:16px;" id="selectedYearLabel">
+            2026
+          </div>
+          <div class="k-btn-cell">
+            <button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="navigateAbsenceYear(1)">Anno succ. ▶</button>
+          </div>
+        </div>
+        <div id="yearsOverviewBox"></div>
+      </div>
+
       <div class="stats-grid" id="absenceStatsGrid">
         <div class="stat-cell">
           <div class="stat-num" id="statBuRemDays">30</div>
@@ -1065,10 +1114,13 @@
           <div class="stat-lbl" id="lblStatSick">Malattia (gg)</div>
         </div>
       </div>
+
       <div style="margin-bottom:10px;">
         <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Ferie annue BU (giorni feriali, default 30)</label>
         <input type="number" id="annualBuAllowanceInput" min="1" max="60" value="30" onchange="updateAnnualBuAllowance(this.value)">
       </div>
+
+      <div id="yearHolidaysBox" class="holiday-list-box"></div>
       <div id="absencesList"></div>
     </div>
   </div>
@@ -1193,17 +1245,23 @@ var I18N = {
       { v: "yes", t: "Sì - Approvate" },
       { v: "no", t: "No - In attesa" }
     ],
-    vacRulesHint: "Sabato, domenica e festivi BW non contano. Solo BU (pagate) scalano dai 30 giorni; UU (non pagate) non scalano.",
+    vacRulesHint: "Sabato, domenica e festivi BW non contano. Solo BU (pagate) scalano dai 30 giorni dell'anno; UU (non pagate) non scalano.",
     absNote: "Note",
     absNotePh: "Note aggiuntive...",
     addAbsence: "+ Salva assenza",
-    absenceListCard: "Storico Malattia & Ferie (BW · 78054)",
+    absenceListCard: "Storico Malattia & Ferie per Anno (BW · 78054)",
     statBuRemLbl: "Resto BU",
     statBuUsedLbl: "BU usati",
     statUuLbl: "UU (non pag.)",
     statSickLbl: "Malattia (gg)",
-    annualAllowanceLbl: "Ferie annue BU (giorni feriali, default 30)",
+    annualAllowanceLbl: "Ferie annue BU per anno (giorni feriali, default 30)",
     daysCountSuffix: "gg feriali",
+    holidaysTitlePrefix: "Giorni festivi BW (78054) nel ",
+    weekdayHolidayTag: "Feriale (Lun–Ven)",
+    weekendHolidayTag: "Weekend",
+    holidaysSummaryPrefix: "Totale festivi: ",
+    weekdayHolidaysSummaryMid: " · Nei giorni feriali (Lun–Ven): ",
+    yearOverviewPrefix: "Anno ",
     addBuildingCard: "Aggiungi edificio",
     newBuildingName: "Nome edificio",
     newBuildingPh: "Scrivi il nome dell'edificio...",
@@ -1223,7 +1281,7 @@ var I18N = {
     noAufgaben: "Nessuna attività pianificata.",
     noNotes: "Nessuna nota salvata.",
     noIssues: "Nessuna segnalazione registrata.",
-    noAbsences: "Nessuna registrazione di malattia o ferie.",
+    noAbsences: "Nessuna registrazione di malattia o ferie per questo anno.",
     dueTodayLbl: "Da fare oggi / in scadenza",
     completedLbl: "Completate",
     showCompleted: "Mostra completate",
@@ -1337,17 +1395,23 @@ var I18N = {
       { v: "yes", t: "Ja - Genehmigt" },
       { v: "no", t: "Nein - Offen" }
     ],
-    vacRulesHint: "Sa, So und BW-Feiertage zählen nicht. Nur BU (bezahlt) zählt von den 30 Tagen; UU (unbezahlt) verbraucht keinen Urlaub.",
+    vacRulesHint: "Sa, So und BW-Feiertage zählen nicht. Nur BU (bezahlt) zählt von den 30 Tagen pro Jahr; UU (unbezahlt) verbraucht keinen Urlaub.",
     absNote: "Notizen",
     absNotePh: "Zusätzliche Notizen...",
     addAbsence: "+ Speichern",
-    absenceListCard: "Übersicht Krankheit & Urlaub (BW · 78054)",
+    absenceListCard: "Krankheit & Urlaub nach Jahr (BW · 78054)",
     statBuRemLbl: "Rest BU",
     statBuUsedLbl: "BU genommen",
     statUuLbl: "UU (unbezahlt)",
     statSickLbl: "Krank (Tage)",
-    annualAllowanceLbl: "Jahresurlaub BU (Werktage, Standard 30)",
+    annualAllowanceLbl: "Jahresurlaub BU pro Jahr (Werktage, Standard 30)",
     daysCountSuffix: "Werktage",
+    holidaysTitlePrefix: "BW-Feiertage (78054) im Jahr ",
+    weekdayHolidayTag: "Werktag (Mo–Fr)",
+    weekendHolidayTag: "Wochenende",
+    holidaysSummaryPrefix: "Feiertage gesamt: ",
+    weekdayHolidaysSummaryMid: " · Werktags (Mo–Fr): ",
+    yearOverviewPrefix: "Jahr ",
     addBuildingCard: "Gebäude hinzufügen",
     newBuildingName: "Gebäudename",
     newBuildingPh: "Gebäudename eingeben...",
@@ -1367,7 +1431,7 @@ var I18N = {
     noAufgaben: "Keine geplanten Einträge.",
     noNotes: "Noch keine Notizen gespeichert.",
     noIssues: "Keine Meldungen vorhanden.",
-    noAbsences: "Keine Einträge für Krankheit oder Urlaub.",
+    noAbsences: "Keine Einträge für Krankheit oder Urlaub in diesem Jahr.",
     dueTodayLbl: "Heute / fällig",
     completedLbl: "Erledigt",
     showCompleted: "Erledigte anzeigen",
@@ -1418,6 +1482,7 @@ var defaultState = {
 
 var appState = null;
 var lastGeneratedSmsText = "";
+var selectedAbsenceYear = null;
 
 var editingAufgabeId = null;
 var editingNoteId = null;
@@ -1468,15 +1533,6 @@ function parseIsoDate(isoStr) {
   var parts = isoStr.split("-");
   if (parts.length !== 3) return new Date();
   return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10), 12, 0, 0);
-}
-
-function calcInclusiveDays(startIso, endIso) {
-  if (!startIso) return 1;
-  if (!endIso || endIso < startIso) return 1;
-  var d1 = parseIsoDate(startIso);
-  var d2 = parseIsoDate(endIso);
-  var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
-  return diff >= 0 ? (diff + 1) : 1;
 }
 
 function calcDaysBetweenIso(startIso, endIso) {
@@ -1545,6 +1601,44 @@ function getBwHolidayName(isoStr) {
   return "";
 }
 
+function getBwHolidaysForYear(year) {
+  var y = parseInt(year, 10) || new Date().getFullYear();
+  var isDe = (appState && appState.lang === "de");
+  var easter = getEasterSunday(y);
+
+  var items = [
+    { iso: y + "-01-01", name: isDe ? "Neujahr" : "Capodanno" },
+    { iso: y + "-01-06", name: isDe ? "Heilige Drei Könige" : "Epifania" },
+    { iso: toIsoDate(addDaysToDate(easter, -2)), name: isDe ? "Karfreitag" : "Venerdì Santo" },
+    { iso: toIsoDate(addDaysToDate(easter, 1)), name: isDe ? "Ostermontag" : "Lunedì di Pasqua" },
+    { iso: y + "-05-01", name: isDe ? "Tag der Arbeit" : "Festa dei lavoratori" },
+    { iso: toIsoDate(addDaysToDate(easter, 39)), name: isDe ? "Christi Himmelfahrt" : "Ascensione" },
+    { iso: toIsoDate(addDaysToDate(easter, 50)), name: isDe ? "Pfingstmontag" : "Lunedì di Pentecoste" },
+    { iso: toIsoDate(addDaysToDate(easter, 60)), name: isDe ? "Fronleichnam" : "Corpus Domini" },
+    { iso: y + "-10-03", name: isDe ? "Tag der Deutschen Einheit" : "Festa dell'unità tedesca" },
+    { iso: y + "-11-01", name: isDe ? "Allerheiligen" : "Ognissanti" },
+    { iso: y + "-12-25", name: isDe ? "1. Weihnachtstag" : "Natale" },
+    { iso: y + "-12-26", name: isDe ? "2. Weihnachtstag" : "Santo Stefano" }
+  ];
+
+  items.sort(function(a, b) {
+    if (a.iso < b.iso) return -1;
+    if (a.iso > b.iso) return 1;
+    return 0;
+  });
+
+  var out = [];
+  for (var i = 0; i < items.length; i++) {
+    var dObj = parseIsoDate(items[i].iso);
+    out.push({
+      iso: items[i].iso,
+      name: items[i].name,
+      isWeekday: !isWeekendDay(dObj)
+    });
+  }
+  return out;
+}
+
 function isWeekendDay(dObj) {
   var w = dObj.getDay();
   return (w === 0 || w === 6);
@@ -1581,8 +1675,9 @@ function nextWorkingNonAbsentIso(startIso, includeStart) {
   return toIsoDate(base);
 }
 
-function countWorkingNonHolidayDays(startIso, endIso) {
-  if (!startIso) return 1;
+/* Conta solo i giorni feriali (Lun-Ven) non festivi in BW dentro un intervallo, filtrati per targetYear */
+function countWorkingNonHolidayDaysInYear(startIso, endIso, targetYear) {
+  if (!startIso) return 0;
   var sIso = startIso;
   var eIso = endIso || startIso;
   if (eIso < sIso) eIso = sIso;
@@ -1592,15 +1687,50 @@ function countWorkingNonHolidayDays(startIso, endIso) {
   var cnt = 0;
   var guard = 0;
 
-  while (dCur.getTime() <= dEnd.getTime() && guard < 366) {
+  while (dCur.getTime() <= dEnd.getTime() && guard < 735) {
     var curIso = toIsoDate(dCur);
-    if (!isWeekendDay(dCur) && !isBwHolidayIso(curIso)) {
+    if (dCur.getFullYear() === targetYear && !isWeekendDay(dCur) && !isBwHolidayIso(curIso)) {
       cnt++;
     }
     dCur.setDate(dCur.getDate() + 1);
     guard++;
   }
   return cnt;
+}
+
+function absenceTouchesYear(ab, targetYear) {
+  if (!ab || !ab.startDate) return false;
+  var sYear = parseIsoDate(ab.startDate).getFullYear();
+  var eYear = ab.endDate ? parseIsoDate(ab.endDate).getFullYear() : sYear;
+  return (targetYear >= sYear && targetYear <= eYear);
+}
+
+function getYearAbsenceStats(targetYear) {
+  var buUsed = 0;
+  var uuUsed = 0;
+  var sickUsed = 0;
+
+  for (var k = 0; k < appState.absences.length; k++) {
+    var item = appState.absences[k];
+    var dCount = countWorkingNonHolidayDaysInYear(item.startDate, item.endDate, targetYear);
+    if (item.kind === "sick") {
+      sickUsed += dCount;
+    } else if (item.vacType === "UU") {
+      uuUsed += dCount;
+    } else {
+      buUsed += dCount;
+    }
+  }
+
+  var allowance = (typeof appState.annualBuDays === "number") ? appState.annualBuDays : 30;
+  return {
+    year: targetYear,
+    allowance: allowance,
+    buUsed: buUsed,
+    buRemaining: allowance - buUsed,
+    uuUsed: uuUsed,
+    sickUsed: sickUsed
+  };
 }
 
 function getEffectiveAufgabeIso(taskObj) {
@@ -1619,6 +1749,7 @@ function getTodayInfo() {
   var shortDate = (dd < 10 ? "0" + dd : dd) + "/" + (mm < 10 ? "0" + mm : mm);
   var readable = pack.daysFull[dayIndex] + " " + dd + " " + pack.months[now.getMonth()] + " " + now.getFullYear();
   return {
+    year: now.getFullYear(),
     dayIndex: dayIndex,
     iso: iso,
     shortDate: shortDate,
@@ -1939,6 +2070,8 @@ function switchTab(tabName, btnEl) {
     renderGrBuildings();
   } else if (tabName === "segnalazioni") {
     updateIssueOrderFieldsVisibility();
+  } else if (tabName === "assenze") {
+    renderAbsences();
   }
 }
 
@@ -2695,25 +2828,6 @@ function removeDraftIssuePhoto(idx) {
   renderDraftIssuePhotosPreview();
 }
 
-function handleNewIssuePhotos(fileInp) {
-  if (!fileInp || !fileInp.files || fileInp.files.length === 0 || !window.FileReader) return;
-  var files = fileInp.files;
-  for (var i = 0; i < files.length; i++) {
-    (function(f) {
-      var reader = new FileReader();
-      reader.onload = function(ev) {
-        draftIssuePhotos.push({
-          name: f.name || ("Foto " + (draftIssuePhotos.length + 1)),
-          dataUrl: ev.target.result
-        });
-        renderDraftIssuePhotosPreview();
-      };
-      reader.readAsDataURL(f);
-    })(files[i]);
-  }
-  fileInp.value = "";
-}
-
 function renderEditIssuePhotosList(issueId) {
   var box = document.getElementById("edit_iss_photos_list_" + issueId);
   if (!box) return;
@@ -2750,6 +2864,25 @@ function handleEditIssueAddPhotos(issueId, fileInp) {
           dataUrl: ev.target.result
         });
         renderEditIssuePhotosList(issueId);
+      };
+      reader.readAsDataURL(f);
+    })(files[i]);
+  }
+  fileInp.value = "";
+}
+
+function handleNewIssuePhotos(fileInp) {
+  if (!fileInp || !fileInp.files || fileInp.files.length === 0 || !window.FileReader) return;
+  var files = fileInp.files;
+  for (var i = 0; i < files.length; i++) {
+    (function(f) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        draftIssuePhotos.push({
+          name: f.name || ("Foto " + (draftIssuePhotos.length + 1)),
+          dataUrl: ev.target.result
+        });
+        renderDraftIssuePhotosPreview();
       };
       reader.readAsDataURL(f);
     })(files[i]);
@@ -3120,6 +3253,12 @@ function updateAnnualBuAllowance(val) {
   renderAbsences();
 }
 
+function navigateAbsenceYear(delta) {
+  var baseYear = (selectedAbsenceYear !== null) ? selectedAbsenceYear : getTodayInfo().year;
+  selectedAbsenceYear = baseYear + delta;
+  renderAbsences();
+}
+
 function addAbsenceRecord() {
   var kind = document.getElementById("absKind").value;
   var startInp = document.getElementById("absStartDate");
@@ -3156,6 +3295,7 @@ function addAbsenceRecord() {
     note: note
   });
 
+  selectedAbsenceYear = parseIsoDate(startDate).getFullYear();
   reasonInp.value = "";
   noteInp.value = "";
   saveState();
@@ -3189,42 +3329,74 @@ function deleteAbsenceRecord(id) {
 }
 
 function renderAbsences() {
-  var listEl = document.getElementById("absencesList");
-  var buUsedTotal = 0;
-  var uuTotal = 0;
-  var sickTotal = 0;
+  var info = getTodayInfo();
+  if (selectedAbsenceYear === null) {
+    selectedAbsenceYear = info.year;
+  }
 
+  var curYear = selectedAbsenceYear;
+  var prevYear = curYear - 1;
+  var nextYear = curYear + 1;
+
+  document.getElementById("selectedYearLabel").innerHTML = curYear;
+
+  var sPrev = getYearAbsenceStats(prevYear);
+  var sCur = getYearAbsenceStats(curYear);
+  var sNext = getYearAbsenceStats(nextYear);
+
+  var ovHtml = "";
+  var listYears = [sPrev, sCur, sNext];
+  for (var yIdx = 0; yIdx < listYears.length; yIdx++) {
+    var stY = listYears[yIdx];
+    var hY = getBwHolidaysForYear(stY.year);
+    var hWk = 0;
+    for (var hI = 0; hI < hY.length; hI++) {
+      if (hY[hI].isWeekday) hWk++;
+    }
+    ovHtml += '<div class="year-overview-line">';
+    ovHtml += '<b>' + stY.year + '</b>: BU ' + stY.buUsed + '/' + stY.allowance + ' (Resto ' + stY.buRemaining + ') · UU ' + stY.uuUsed + ' · Mal. ' + stY.sickUsed + ' · Festivi ' + hY.length + ' (' + hWk + ' Lun–Ven)';
+    ovHtml += '</div>';
+  }
+  document.getElementById("yearsOverviewBox").innerHTML = ovHtml;
+
+  document.getElementById("statBuRemDays").innerHTML = sCur.buRemaining;
+  document.getElementById("statBuUsedDays").innerHTML = sCur.buUsed;
+  document.getElementById("statUuDays").innerHTML = sCur.uuUsed;
+  document.getElementById("statSickDays").innerHTML = sCur.sickUsed;
+
+  var holList = getBwHolidaysForYear(curYear);
+  var wkCount = 0;
+  var holHtml = '<div style="font-weight:bold; color:#9c6b12; margin-bottom:4px;">' + escapeHtml(tStr("holidaysTitlePrefix") + curYear) + '</div>';
+  for (var h = 0; h < holList.length; h++) {
+    var itemH = holList[h];
+    if (itemH.isWeekday) wkCount++;
+    var dTag = itemH.isWeekday
+      ? '<span style="color:#1e6b2d; font-weight:bold;">[' + escapeHtml(tStr("weekdayHolidayTag")) + ']</span>'
+      : '<span style="color:#495057;">[' + escapeHtml(tStr("weekendHolidayTag")) + ']</span>';
+    holHtml += '<div class="holiday-row-item">📅 ' + escapeHtml(formatDateWithDay(itemH.iso)) + ' — <b>' + escapeHtml(itemH.name) + '</b> ' + dTag + '</div>';
+  }
+  holHtml += '<div style="margin-top:6px; font-weight:bold; color:#000000;">' + escapeHtml(tStr("holidaysSummaryPrefix")) + holList.length + escapeHtml(tStr("weekdayHolidaysSummaryMid")) + wkCount + '</div>';
+  document.getElementById("yearHolidaysBox").innerHTML = holHtml;
+
+  var listEl = document.getElementById("absencesList");
+  var yearAbsences = [];
   for (var k = 0; k < appState.absences.length; k++) {
-    var item = appState.absences[k];
-    var dCount = countWorkingNonHolidayDays(item.startDate, item.endDate);
-    if (item.kind === "sick") {
-      sickTotal += dCount;
-    } else if (item.vacType === "UU") {
-      uuTotal += dCount;
-    } else {
-      buUsedTotal += dCount;
+    if (absenceTouchesYear(appState.absences[k], curYear)) {
+      yearAbsences.push(appState.absences[k]);
     }
   }
 
-  var allowance = (typeof appState.annualBuDays === "number") ? appState.annualBuDays : 30;
-  var buRemaining = allowance - buUsedTotal;
-
-  document.getElementById("statBuRemDays").innerHTML = buRemaining;
-  document.getElementById("statBuUsedDays").innerHTML = buUsedTotal;
-  document.getElementById("statUuDays").innerHTML = uuTotal;
-  document.getElementById("statSickDays").innerHTML = sickTotal;
-
-  if (appState.absences.length === 0) {
+  if (yearAbsences.length === 0) {
     listEl.innerHTML = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noAbsences")) + '</div>';
     return;
   }
 
   var html = "";
-  for (var i = 0; i < appState.absences.length; i++) {
-    var ab = appState.absences[i];
+  for (var i = 0; i < yearAbsences.length; i++) {
+    var ab = yearAbsences[i];
     var isSick = (ab.kind === "sick");
-    var daysCnt = countWorkingNonHolidayDays(ab.startDate, ab.endDate);
-    var periodTxt = formatDateWithDay(ab.startDate) + (ab.endDate && ab.endDate !== ab.startDate ? (" → " + formatDateWithDay(ab.endDate)) : "") + " (" + daysCnt + " " + tStr("daysCountSuffix") + ")";
+    var daysInSelectedYear = countWorkingNonHolidayDaysInYear(ab.startDate, ab.endDate, curYear);
+    var periodTxt = formatDateWithDay(ab.startDate) + (ab.endDate && ab.endDate !== ab.startDate ? (" → " + formatDateWithDay(ab.endDate)) : "") + " (" + daysInSelectedYear + " " + tStr("daysCountSuffix") + " nel " + curYear + ")";
 
     html += '<div class="absence-item ' + (isSick ? 'sick' : 'vac') + '">';
     html += '  <div class="issue-top">';
@@ -3453,6 +3625,8 @@ function escapeHtml(str) {
 
 loadState();
 var todayInit = getTodayInfo();
+selectedAbsenceYear = todayInit.year;
+
 document.getElementById("aufgabeDate").value = todayInit.iso;
 document.getElementById("oggiNoteDate").value = todayInit.iso;
 document.getElementById("issueDate").value = todayInit.iso;
