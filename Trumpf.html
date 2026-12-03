@@ -391,6 +391,17 @@
     margin-left: 6px;
     vertical-align: middle;
   }
+  .tag-bestellung {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: bold;
+    background-color: #e7f5ff;
+    color: #1864ab;
+    border: 1px solid #1864ab;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
   .tag-approved {
     display: inline-block;
     font-size: 11px;
@@ -647,8 +658,9 @@
     border-left-color: #b91c1c;
   }
   .issue-item.resolved {
-    opacity: 0.65;
+    opacity: 0.78;
     border-left-color: #2b8a3e;
+    background-color: #f8f9fa;
   }
   .issue-top {
     display: table;
@@ -688,6 +700,43 @@
     font-size: 13px;
     font-weight: bold;
     color: #1864ab;
+    margin-bottom: 4px;
+  }
+  .issue-meta-line {
+    font-size: 12px;
+    font-weight: bold;
+    color: #212529;
+    margin-bottom: 4px;
+  }
+  .issue-done-line {
+    font-size: 12px;
+    font-weight: bold;
+    color: #1e6b2d;
+    margin-bottom: 6px;
+  }
+  .issue-photos-box {
+    margin-top: 6px;
+    margin-bottom: 8px;
+  }
+  .issue-photo-thumb {
+    display: inline-block;
+    max-width: 110px;
+    max-height: 110px;
+    border: 1px solid #6c757d;
+    border-radius: 4px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    vertical-align: middle;
+  }
+  .photo-chip {
+    display: inline-block;
+    background-color: #f8f9fa;
+    border: 1px solid #adb5bd;
+    border-radius: 4px;
+    padding: 3px 7px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-right: 6px;
     margin-bottom: 6px;
   }
   .issue-btns {
@@ -695,6 +744,7 @@
   }
   .issue-btns button {
     margin-left: 6px;
+    margin-top: 4px;
   }
   .building-edit-box {
     background-color: #f8f9fa;
@@ -891,13 +941,44 @@
       <div class="card-title" id="lblNewIssueCard">Nuova segnalazione</div>
 
       <label for="issueType" id="lblIssueType">Tipo</label>
-      <select id="issueType"></select>
+      <select id="issueType" onchange="updateIssueOrderFieldsVisibility()"></select>
 
-      <label for="issueLocation" id="lblIssueLocation">Edificio / Zona</label>
-      <select id="issueLocation"></select>
+      <div class="row-2col">
+        <div class="col-half">
+          <label for="issueDate" id="lblIssueDate">Data segnalazione</label>
+          <input type="date" id="issueDate">
+        </div>
+        <div class="col-half">
+          <label for="issueLocation" id="lblIssueLocation">Edificio / Zona</label>
+          <select id="issueLocation"></select>
+        </div>
+      </div>
+
+      <label for="issueReportedTo" id="lblIssueReportedTo">A chi l'ho detto</label>
+      <input type="text" id="issueReportedTo" placeholder="...">
 
       <label for="issueDesc" id="lblIssueDesc">Descrizione</label>
       <input type="text" id="issueDesc" placeholder="...">
+
+      <div id="issueOrderBox" style="display:none;">
+        <div class="row-2col">
+          <div class="col-half">
+            <label for="issueOrderState" id="lblIssueOrderState">Stato ordinazione</label>
+            <select id="issueOrderState">
+              <option value="none" id="optOrderNone">Non ancora ordinato</option>
+              <option value="bestellung" id="optOrderBestellung">Bestellung (ordinato)</option>
+            </select>
+          </div>
+          <div class="col-half">
+            <label for="issueOrderDate" id="lblIssueOrderDate">Data Bestellung</label>
+            <input type="date" id="issueOrderDate">
+          </div>
+        </div>
+      </div>
+
+      <label for="issuePhotosInput" id="lblIssuePhotos">Foto prova / dettaglio (opzionale)</label>
+      <input type="file" id="issuePhotosInput" accept="image/*" multiple="multiple" style="width:100%; color:#000000; margin-bottom:8px;" onchange="handleNewIssuePhotos(this)">
+      <div id="newIssuePhotosPreview"></div>
 
       <button type="button" class="btn btn-primary" id="btnAddIssue" onclick="addIssue()">+ Aggiungi</button>
     </div>
@@ -1066,17 +1147,35 @@ var I18N = {
     noteDate: "Data",
     noteBuilding: "Edificio",
     addNota: "+ Aggiungi nota",
-    newIssueCard: "Nuova segnalazione",
+    newIssueCard: "Nuova segnalazione / Guasto / Materiale",
     issueType: "Tipo",
     issueOpts: [
-      { v: "Materiale", t: "Materiale mancante" },
-      { v: "Guasto", t: "Guasto / Riparazione" }
+      { v: "Guasto", t: "Guasto / Riparazione" },
+      { v: "Materiale", t: "Materiale mancante" }
     ],
+    issueDateLbl: "Data segnalazione",
     issueLocation: "Edificio / Zona",
+    issueReportedTo: "A chi l'ho detto",
+    issueReportedToPh: "Es. Capo / Tecnico / Magazzino...",
     issueDesc: "Descrizione",
     issueDescPh: "Es. Manca sapone / Rubinetto perde",
+    issueOrderState: "Stato ordinazione",
+    optOrderNone: "Non ancora ordinato",
+    optOrderBestellung: "Bestellung (ordinato)",
+    issueOrderDate: "Data Bestellung",
+    issuePhotosLbl: "Foto prova / dettaglio (opzionale)",
+    editPhotosLbl: "Foto allegate / Aggiungi nuove foto",
     addIssue: "+ Aggiungi alla lista",
-    issuesListCard: "Elenco aperto & storico",
+    issuesListCard: "Elenco segnalazioni, Bestellung & conferme",
+    reportedByPrefix: "Segnalato il",
+    reportedToPrefix: "A chi detto",
+    bestellungTag: "BESTELLUNG",
+    orderedOnPrefix: "Ordinato il",
+    confirmedOnPrefix: "Fatto / Ricevuto il",
+    daysElapsedSuffix: "gg trascorsi",
+    confirmDoneBtn: "✓ Fatta",
+    confirmReceivedBtn: "✓ Ricevuto / Fatto",
+    reopenIssueBtn: "Riapri",
     smsReport: "Prepara testo riepilogo",
     copySmsBtn: "Copia testo riepilogo",
     copiedMsg: "✓ Testo copiato negli appunti!",
@@ -1192,17 +1291,35 @@ var I18N = {
     noteDate: "Datum",
     noteBuilding: "Gebäude",
     addNota: "+ Notiz hinzufügen",
-    newIssueCard: "Neue Meldung",
+    newIssueCard: "Neue Meldung / Defekt / Material",
     issueType: "Art",
     issueOpts: [
-      { v: "Materiale", t: "Material fehlt" },
-      { v: "Guasto", t: "Defekt / Reparatur" }
+      { v: "Guasto", t: "Defekt / Reparatur" },
+      { v: "Materiale", t: "Material fehlt" }
     ],
+    issueDateLbl: "Meldedatum",
     issueLocation: "Gebäude / Bereich",
+    issueReportedTo: "Wem gemeldet",
+    issueReportedToPh: "Z. B. Leitung / Technik / Lager...",
     issueDesc: "Beschreibung",
     issueDescPh: "Z. B. Seife fehlt / Wasserhahn tropft",
+    issueOrderState: "Bestellstatus",
+    optOrderNone: "Noch nicht bestellt",
+    optOrderBestellung: "Bestellung (bestellt)",
+    issueOrderDate: "Bestelldatum",
+    issuePhotosLbl: "Foto als Nachweis (optional)",
+    editPhotosLbl: "Fotos verwalten / Neue Fotos hinzufügen",
     addIssue: "+ Zur Liste hinzufügen",
-    issuesListCard: "Offene Meldungen & Verlauf",
+    issuesListCard: "Meldungen, Bestellung & Bestätigungen",
+    reportedByPrefix: "Gemeldet am",
+    reportedToPrefix: "Wem gemeldet",
+    bestellungTag: "BESTELLUNG",
+    orderedOnPrefix: "Bestellt am",
+    confirmedOnPrefix: "Erledigt / Erhalten am",
+    daysElapsedSuffix: "Tage dazwischen",
+    confirmDoneBtn: "✓ Erledigt",
+    confirmReceivedBtn: "✓ Erhalten / Erledigt",
+    reopenIssueBtn: "Wieder öffnen",
     smsReport: "Zusammenfassung erstellen",
     copySmsBtn: "Text kopieren",
     copiedMsg: "✓ Text in die Zwischenablage kopiert!",
@@ -1275,8 +1392,8 @@ var I18N = {
     cancelEditBtn: "Abbrechen",
     delBtn: "Löschen",
     saveNameBtn: "Name speichern",
-    deepBtn: "Grundreinigung",
-    deepPrefix: "Grundreinigung",
+    deepBtn: "Segna approfondita",
+    deepPrefix: "Approfondita",
     completeGrBtn: "✓ Erledigt & nächster",
     noneBuildingOpt: "-- Kein Gebäude --",
     generalOpt: "Allgemein",
@@ -1305,6 +1422,8 @@ var lastGeneratedSmsText = "";
 var editingAufgabeId = null;
 var editingNoteId = null;
 var editingIssueId = null;
+var draftIssuePhotos = [];
+var editIssuePhotosDraft = [];
 
 function tStr(key) {
   var lang = (appState && appState.lang === "de") ? "de" : "it";
@@ -1358,6 +1477,14 @@ function calcInclusiveDays(startIso, endIso) {
   var d2 = parseIsoDate(endIso);
   var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
   return diff >= 0 ? (diff + 1) : 1;
+}
+
+function calcDaysBetweenIso(startIso, endIso) {
+  if (!startIso || !endIso) return null;
+  var d1 = parseIsoDate(startIso);
+  var d2 = parseIsoDate(endIso);
+  var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+  return diff >= 0 ? diff : 0;
 }
 
 function getEasterSunday(year) {
@@ -1502,6 +1629,7 @@ function getTodayInfo() {
 
 function formatDateWithDay(isoStr) {
   if (!isoStr) return "";
+  if (isoStr.indexOf("-") === -1) return isoStr;
   var lang = (appState && appState.lang === "de") ? "de" : "it";
   var dFull = I18N[lang].daysFull;
   var d = parseIsoDate(isoStr);
@@ -1703,17 +1831,27 @@ function applyStaticTranslations() {
   document.getElementById("lblNewIssueCard").innerHTML = pack.newIssueCard;
   document.getElementById("lblIssueType").innerHTML = pack.issueType;
   var issTypeSel = document.getElementById("issueType");
-  var prevIssIdx = issTypeSel.selectedIndex >= 0 ? issTypeSel.selectedIndex : 0;
+  var prevIssVal = issTypeSel.value || "Guasto";
   var issHtml = "";
   for (var k = 0; k < pack.issueOpts.length; k++) {
     issHtml += '<option value="' + escapeHtml(pack.issueOpts[k].v) + '">' + escapeHtml(pack.issueOpts[k].t) + '</option>';
   }
   issTypeSel.innerHTML = issHtml;
-  issTypeSel.selectedIndex = prevIssIdx < issTypeSel.options.length ? prevIssIdx : 0;
+  issTypeSel.value = prevIssVal;
 
+  document.getElementById("lblIssueDate").innerHTML = pack.issueDateLbl;
   document.getElementById("lblIssueLocation").innerHTML = pack.issueLocation;
+  document.getElementById("lblIssueReportedTo").innerHTML = pack.issueReportedTo;
+  document.getElementById("issueReportedTo").placeholder = pack.issueReportedToPh;
   document.getElementById("lblIssueDesc").innerHTML = pack.issueDesc;
   document.getElementById("issueDesc").placeholder = pack.issueDescPh;
+
+  document.getElementById("lblIssueOrderState").innerHTML = pack.issueOrderState;
+  document.getElementById("optOrderNone").innerHTML = pack.optOrderNone;
+  document.getElementById("optOrderBestellung").innerHTML = pack.optOrderBestellung;
+  document.getElementById("lblIssueOrderDate").innerHTML = pack.issueOrderDate;
+  document.getElementById("lblIssuePhotos").innerHTML = pack.issuePhotosLbl;
+
   document.getElementById("btnAddIssue").innerHTML = pack.addIssue;
   document.getElementById("lblIssuesListCard").innerHTML = pack.issuesListCard;
   document.getElementById("btnSmsReport").innerHTML = pack.smsReport;
@@ -1767,6 +1905,7 @@ function applyStaticTranslations() {
 
   updateAufgabeWeekdayPreview();
   updateFreqOptionsVisibility();
+  updateIssueOrderFieldsVisibility();
   updateAbsenceFormFields();
 }
 
@@ -1798,6 +1937,8 @@ function switchTab(tabName, btnEl) {
   } else if (tabName === "gr") {
     renderGrAufgaben();
     renderGrBuildings();
+  } else if (tabName === "segnalazioni") {
+    updateIssueOrderFieldsVisibility();
   }
 }
 
@@ -2524,12 +2665,108 @@ function populateBuildingSelects() {
   if (prevIssue) issueSel.value = prevIssue;
 }
 
-function addIssue() {
-  var type = document.getElementById("issueType").value;
-  var loc = document.getElementById("issueLocation").value;
-  var descInput = document.getElementById("issueDesc");
-  var desc = trimStr(descInput.value);
+function updateIssueOrderFieldsVisibility() {
+  var tSel = document.getElementById("issueType");
+  var ordBox = document.getElementById("issueOrderBox");
+  if (!tSel || !ordBox) return;
+  ordBox.style.display = (tSel.value === "Materiale") ? "block" : "none";
+}
 
+function renderDraftIssuePhotosPreview() {
+  var box = document.getElementById("newIssuePhotosPreview");
+  if (!box) return;
+  if (!draftIssuePhotos || draftIssuePhotos.length === 0) {
+    box.innerHTML = "";
+    return;
+  }
+  var h = "";
+  for (var i = 0; i < draftIssuePhotos.length; i++) {
+    h += '<span class="photo-chip">📷 ' + escapeHtml(draftIssuePhotos[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeDraftIssuePhoto(' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 4px; margin-left:4px; cursor:pointer;">✕</button></span>';
+  }
+  box.innerHTML = h;
+}
+
+function removeDraftIssuePhoto(idx) {
+  var next = [];
+  for (var i = 0; i < draftIssuePhotos.length; i++) {
+    if (i !== idx) next.push(draftIssuePhotos[i]);
+  }
+  draftIssuePhotos = next;
+  renderDraftIssuePhotosPreview();
+}
+
+function handleNewIssuePhotos(fileInp) {
+  if (!fileInp || !fileInp.files || fileInp.files.length === 0 || !window.FileReader) return;
+  var files = fileInp.files;
+  for (var i = 0; i < files.length; i++) {
+    (function(f) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        draftIssuePhotos.push({
+          name: f.name || ("Foto " + (draftIssuePhotos.length + 1)),
+          dataUrl: ev.target.result
+        });
+        renderDraftIssuePhotosPreview();
+      };
+      reader.readAsDataURL(f);
+    })(files[i]);
+  }
+  fileInp.value = "";
+}
+
+function renderEditIssuePhotosList(issueId) {
+  var box = document.getElementById("edit_iss_photos_list_" + issueId);
+  if (!box) return;
+  if (!editIssuePhotosDraft || editIssuePhotosDraft.length === 0) {
+    box.innerHTML = '<div style="font-size:12px; color:#495057; margin-bottom:6px;">-</div>';
+    return;
+  }
+  var h = '<div style="margin-bottom:8px;">';
+  for (var i = 0; i < editIssuePhotosDraft.length; i++) {
+    h += '<span class="photo-chip"><img src="' + editIssuePhotosDraft[i].dataUrl + '" style="width:32px; height:32px; object-fit:cover; vertical-align:middle; margin-right:4px; border-radius:2px;">' + escapeHtml(editIssuePhotosDraft[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeEditIssuePhoto(' + issueId + ', ' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 5px; margin-left:4px; cursor:pointer;">✕</button></span>';
+  }
+  h += '</div>';
+  box.innerHTML = h;
+}
+
+function removeEditIssuePhoto(issueId, idx) {
+  var next = [];
+  for (var i = 0; i < editIssuePhotosDraft.length; i++) {
+    if (i !== idx) next.push(editIssuePhotosDraft[i]);
+  }
+  editIssuePhotosDraft = next;
+  renderEditIssuePhotosList(issueId);
+}
+
+function handleEditIssueAddPhotos(issueId, fileInp) {
+  if (!fileInp || !fileInp.files || fileInp.files.length === 0 || !window.FileReader) return;
+  var files = fileInp.files;
+  for (var i = 0; i < files.length; i++) {
+    (function(f) {
+      var reader = new FileReader();
+      reader.onload = function(ev) {
+        editIssuePhotosDraft.push({
+          name: f.name || ("Foto " + (editIssuePhotosDraft.length + 1)),
+          dataUrl: ev.target.result
+        });
+        renderEditIssuePhotosList(issueId);
+      };
+      reader.readAsDataURL(f);
+    })(files[i]);
+  }
+  fileInp.value = "";
+}
+
+function addIssue() {
+  var type = document.getElementById("issueType").value || "Guasto";
+  var dateInp = document.getElementById("issueDate");
+  var loc = document.getElementById("issueLocation").value;
+  var repInp = document.getElementById("issueReportedTo");
+  var descInput = document.getElementById("issueDesc");
+  var ordStateSel = document.getElementById("issueOrderState");
+  var ordDateInp = document.getElementById("issueOrderDate");
+
+  var desc = trimStr(descInput.value);
   if (!desc) {
     alert(appState.lang === "de" ? "Bitte Beschreibung eingeben." : "Scrivi la descrizione.");
     descInput.focus();
@@ -2537,34 +2774,71 @@ function addIssue() {
   }
 
   var info = getTodayInfo();
+  var reportedIso = (dateInp && dateInp.value) ? dateInp.value : info.iso;
+  var reportedTo = trimStr(repInp ? repInp.value : "");
+  var isBestellung = (type === "Materiale" && ordStateSel && ordStateSel.value === "bestellung");
+  var orderedIso = isBestellung ? ((ordDateInp && ordDateInp.value) ? ordDateInp.value : reportedIso) : "";
+
+  var photosCopy = [];
+  for (var p = 0; p < draftIssuePhotos.length; p++) {
+    photosCopy.push(draftIssuePhotos[p]);
+  }
+
   appState.issues.unshift({
     id: new Date().getTime() + Math.floor(Math.random() * 100),
     type: type,
     location: loc,
     desc: desc,
-    date: info.shortDate,
-    resolved: false
+    reportedDate: reportedIso,
+    date: formatDateWithDay(reportedIso),
+    reportedTo: reportedTo,
+    isBestellung: isBestellung,
+    orderedDate: orderedIso,
+    photos: photosCopy,
+    resolved: false,
+    resolvedDate: ""
   });
 
   descInput.value = "";
+  if (repInp) repInp.value = "";
+  if (ordStateSel) ordStateSel.value = "none";
+  draftIssuePhotos = [];
+  renderDraftIssuePhotosPreview();
   saveState();
   renderIssues();
 }
 
 function startEditIssue(id) {
   editingIssueId = id;
+  editIssuePhotosDraft = [];
+  for (var i = 0; i < appState.issues.length; i++) {
+    if (appState.issues[i].id === id) {
+      var srcPhotos = appState.issues[i].photos || [];
+      for (var p = 0; p < srcPhotos.length; p++) {
+        editIssuePhotosDraft.push(srcPhotos[p]);
+      }
+      break;
+    }
+  }
   renderIssues();
+  renderEditIssuePhotosList(id);
 }
 
 function cancelEditIssue() {
   editingIssueId = null;
+  editIssuePhotosDraft = [];
   renderIssues();
 }
 
 function saveEditIssue(id) {
   var typeSel = document.getElementById("edit_iss_type_" + id);
+  var dtInp = document.getElementById("edit_iss_date_" + id);
   var locSel = document.getElementById("edit_iss_loc_" + id);
+  var repInp = document.getElementById("edit_iss_rep_" + id);
   var descInp = document.getElementById("edit_iss_desc_" + id);
+  var ordSel = document.getElementById("edit_iss_ord_" + id);
+  var ordDtInp = document.getElementById("edit_iss_ord_date_" + id);
+  var resDtInp = document.getElementById("edit_iss_res_date_" + id);
 
   var newDesc = trimStr(descInp ? descInp.value : "");
   if (!newDesc) {
@@ -2572,24 +2846,57 @@ function saveEditIssue(id) {
     return;
   }
 
+  var finalPhotos = [];
+  for (var p = 0; p < editIssuePhotosDraft.length; p++) {
+    finalPhotos.push(editIssuePhotosDraft[p]);
+  }
+
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id === id) {
-      if (typeSel) appState.issues[i].type = typeSel.value;
-      if (locSel) appState.issues[i].location = locSel.value;
-      appState.issues[i].desc = newDesc;
+      var it = appState.issues[i];
+      if (typeSel) it.type = typeSel.value;
+      if (dtInp && dtInp.value) {
+        it.reportedDate = dtInp.value;
+        it.date = formatDateWithDay(dtInp.value);
+      }
+      if (locSel) it.location = locSel.value;
+      if (repInp) it.reportedTo = trimStr(repInp.value);
+      it.desc = newDesc;
+      it.photos = finalPhotos;
+      if (ordSel) {
+        it.isBestellung = (ordSel.value === "bestellung");
+        if (it.isBestellung) {
+          it.orderedDate = (ordDtInp && ordDtInp.value) ? ordDtInp.value : (it.reportedDate || getTodayInfo().iso);
+        } else {
+          it.orderedDate = "";
+        }
+      }
+      if (resDtInp && resDtInp.value) {
+        it.resolvedDate = resDtInp.value;
+        it.resolved = true;
+      }
       break;
     }
   }
 
   editingIssueId = null;
+  editIssuePhotosDraft = [];
   saveState();
   renderIssues();
 }
 
 function toggleIssueResolved(id) {
+  var info = getTodayInfo();
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id === id) {
-      appState.issues[i].resolved = !appState.issues[i].resolved;
+      var it = appState.issues[i];
+      if (!it.resolved) {
+        it.resolved = true;
+        it.resolvedDate = info.iso;
+      } else {
+        it.resolved = false;
+        it.resolvedDate = "";
+      }
       break;
     }
   }
@@ -2599,7 +2906,10 @@ function toggleIssueResolved(id) {
 
 function deleteIssue(id) {
   if (!confirm(appState.lang === "de" ? "Eintrag löschen?" : "Eliminare questa voce?")) return;
-  if (editingIssueId === id) editingIssueId = null;
+  if (editingIssueId === id) {
+    editingIssueId = null;
+    editIssuePhotosDraft = [];
+  }
   var next = [];
   for (var i = 0; i < appState.issues.length; i++) {
     if (appState.issues[i].id !== id) next.push(appState.issues[i]);
@@ -2614,6 +2924,7 @@ function renderIssues() {
   var openCount = 0;
   var html = "";
   var pack = I18N[appState.lang || "it"];
+  var info = getTodayInfo();
 
   for (var i = 0; i < appState.issues.length; i++) {
     var item = appState.issues[i];
@@ -2623,16 +2934,44 @@ function renderIssues() {
     if (item.type === "Guasto") cls += " guasto";
     if (item.resolved) cls += " resolved";
 
-    var doneTxt = appState.lang === "de" ? "Erledigt" : "Fatto";
-    var reopenTxt = appState.lang === "de" ? "Wieder öffnen" : "Riapri";
+    var repIso = item.reportedDate || "";
+    var repLabel = repIso ? formatDateWithDay(repIso) : (item.date || "");
 
     html += '<div class="' + cls + '">';
     html += '  <div class="issue-top">';
-    html += '    <div class="issue-type">' + escapeHtml(item.type) + '</div>';
-    html += '    <div class="issue-date">' + escapeHtml(item.date) + '</div>';
+    html += '    <div class="issue-type">' + escapeHtml(item.type);
+    if (item.isBestellung) {
+      html += ' <span class="tag-bestellung">' + escapeHtml(tStr("bestellungTag")) + '</span>';
+    }
+    html += '</div>';
+    html += '    <div class="issue-date">' + escapeHtml(repLabel) + '</div>';
     html += '  </div>';
+
     html += '  <div class="issue-loc">📍 ' + escapeHtml(item.location) + '</div>';
     html += '  <div class="issue-desc">' + escapeHtml(item.desc) + '</div>';
+
+    if (item.reportedTo) {
+      html += '  <div class="issue-meta-line">🗣 ' + escapeHtml(tStr("reportedToPrefix")) + ': ' + escapeHtml(item.reportedTo) + '</div>';
+    }
+    if (item.isBestellung && item.orderedDate) {
+      html += '  <div class="issue-meta-line">📦 ' + escapeHtml(tStr("orderedOnPrefix")) + ': ' + escapeHtml(formatDateWithDay(item.orderedDate)) + '</div>';
+    }
+
+    if (item.resolved) {
+      var resIso = item.resolvedDate || info.iso;
+      var startForDiff = (item.isBestellung && item.orderedDate) ? item.orderedDate : repIso;
+      var diffDays = startForDiff ? calcDaysBetweenIso(startForDiff, resIso) : null;
+      var diffText = (diffDays !== null) ? (" (" + diffDays + " " + tStr("daysElapsedSuffix") + ")") : "";
+      html += '  <div class="issue-done-line">✓ ' + escapeHtml(tStr("confirmedOnPrefix")) + ': ' + escapeHtml(formatDateWithDay(resIso)) + escapeHtml(diffText) + '</div>';
+    }
+
+    if (item.photos && item.photos.length > 0) {
+      html += '<div class="issue-photos-box">';
+      for (var p = 0; p < item.photos.length; p++) {
+        html += '<img class="issue-photo-thumb" src="' + item.photos[p].dataUrl + '" alt="' + escapeHtml(item.photos[p].name || "Foto") + '">';
+      }
+      html += '</div>';
+    }
 
     if (editingIssueId === item.id) {
       var tOpts = "";
@@ -2655,10 +2994,23 @@ function renderIssues() {
       html += '<div class="edit-inline-box">';
       html += '  <label>' + escapeHtml(tStr("issueType")) + '</label>';
       html += '  <select id="edit_iss_type_' + item.id + '">' + tOpts + '</select>';
-      html += '  <label>' + escapeHtml(tStr("issueLocation")) + '</label>';
-      html += '  <select id="edit_iss_loc_' + item.id + '">' + lOpts + '</select>';
+      html += '  <div class="row-2col">';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("issueDateLbl")) + '</label><input type="date" id="edit_iss_date_' + item.id + '" value="' + escapeHtml(repIso) + '"></div>';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("issueLocation")) + '</label><select id="edit_iss_loc_' + item.id + '">' + lOpts + '</select></div>';
+      html += '  </div>';
+      html += '  <label>' + escapeHtml(tStr("issueReportedTo")) + '</label>';
+      html += '  <input type="text" id="edit_iss_rep_' + item.id + '" value="' + escapeHtml(item.reportedTo || "") + '">';
       html += '  <label>' + escapeHtml(tStr("issueDesc")) + '</label>';
       html += '  <input type="text" id="edit_iss_desc_' + item.id + '" value="' + escapeHtml(item.desc) + '">';
+      html += '  <div class="row-2col">';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("issueOrderState")) + '</label><select id="edit_iss_ord_' + item.id + '"><option value="none"' + (!item.isBestellung ? ' selected="selected"' : '') + '>' + escapeHtml(tStr("optOrderNone")) + '</option><option value="bestellung"' + (item.isBestellung ? ' selected="selected"' : '') + '>' + escapeHtml(tStr("optOrderBestellung")) + '</option></select></div>';
+      html += '    <div class="col-half"><label>' + escapeHtml(tStr("issueOrderDate")) + '</label><input type="date" id="edit_iss_ord_date_' + item.id + '" value="' + escapeHtml(item.orderedDate || "") + '"></div>';
+      html += '  </div>';
+      html += '  <label>' + escapeHtml(tStr("confirmedOnPrefix")) + '</label>';
+      html += '  <input type="date" id="edit_iss_res_date_' + item.id + '" value="' + escapeHtml(item.resolvedDate || info.iso) + '">';
+      html += '  <label>' + escapeHtml(tStr("editPhotosLbl")) + '</label>';
+      html += '  <div id="edit_iss_photos_list_' + item.id + '"></div>';
+      html += '  <input type="file" id="edit_iss_photos_input_' + item.id + '" accept="image/*" multiple="multiple" style="width:100%; color:#000000; margin-bottom:10px;" onchange="handleEditIssueAddPhotos(' + item.id + ', this)">';
       html += '  <div class="kitchen-actions">';
       html += '    <div class="k-btn-cell"><button type="button" class="btn btn-primary btn-small" style="width:100%;" onclick="saveEditIssue(' + item.id + ')">' + escapeHtml(tStr("saveEditBtn")) + '</button></div>';
       html += '    <div class="k-btn-cell"><button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="cancelEditIssue()">' + escapeHtml(tStr("cancelEditBtn")) + '</button></div>';
@@ -2666,8 +3018,10 @@ function renderIssues() {
       html += '</div>';
     }
 
+    var confirmLabel = (item.type === "Materiale") ? tStr("confirmReceivedBtn") : tStr("confirmDoneBtn");
+
     html += '  <div class="issue-btns">';
-    html += '    <button type="button" class="btn btn-secondary btn-small" onclick="toggleIssueResolved(' + item.id + ')">' + (item.resolved ? reopenTxt : ('✓ ' + doneTxt)) + '</button>';
+    html += '    <button type="button" class="btn btn-primary btn-small" onclick="toggleIssueResolved(' + item.id + ')">' + (item.resolved ? escapeHtml(tStr("reopenIssueBtn")) : escapeHtml(confirmLabel)) + '</button>';
     html += '    <button type="button" class="btn btn-secondary btn-small" onclick="startEditIssue(' + item.id + ')">' + escapeHtml(tStr("editBtn")) + '</button>';
     html += '    <button type="button" class="btn btn-danger btn-small" onclick="deleteIssue(' + item.id + ')">' + escapeHtml(tStr("delBtn")) + '</button>';
     html += '  </div>';
@@ -2678,6 +3032,10 @@ function renderIssues() {
     html = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noIssues")) + '</div>';
   }
   listEl.innerHTML = html;
+
+  if (editingIssueId !== null) {
+    renderEditIssuePhotosList(editingIssueId);
+  }
 
   var badge = document.getElementById("openIssuesBadge");
   if (openCount > 0) {
@@ -2698,7 +3056,10 @@ function generateSmsReport() {
     var it = appState.issues[i];
     if (!it.resolved) {
       count++;
-      lines.push("- [" + it.type + "] " + it.location + ": " + it.desc);
+      var extra = "";
+      if (it.reportedTo) extra += " [-> " + it.reportedTo + "]";
+      if (it.isBestellung) extra += " [Bestellung" + (it.orderedDate ? " " + it.orderedDate : "") + "]";
+      lines.push("- [" + it.type + "] " + it.location + ": " + it.desc + extra);
     }
   }
   if (count === 0) lines.push("-");
@@ -3094,6 +3455,8 @@ loadState();
 var todayInit = getTodayInfo();
 document.getElementById("aufgabeDate").value = todayInit.iso;
 document.getElementById("oggiNoteDate").value = todayInit.iso;
+document.getElementById("issueDate").value = todayInit.iso;
+document.getElementById("issueOrderDate").value = todayInit.iso;
 document.getElementById("absStartDate").value = todayInit.iso;
 document.getElementById("absEndDate").value = todayInit.iso;
 
