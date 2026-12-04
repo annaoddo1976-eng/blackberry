@@ -9,6 +9,8 @@
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: rgba(0,0,0,0);
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   body {
     margin: 0;
@@ -16,12 +18,12 @@
     background-color: #ffffff;
     color: #000000;
     font-family: "Slate Pro", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 18px;
-    line-height: 1.4;
+    font-size: 21px;
+    line-height: 1.45;
   }
   .header {
     background-color: #f8f9fa;
-    padding: 10px 12px;
+    padding: 12px;
     border-bottom: 2px solid #2b8a3e;
     display: table;
     width: 100%;
@@ -36,13 +38,13 @@
     vertical-align: middle;
   }
   .app-title {
-    font-size: 20px;
+    font-size: 23px;
     font-weight: bold;
     color: #000000;
     margin: 0;
   }
   .date-badge {
-    font-size: 13px;
+    font-size: 15px;
     color: #1e6b2d;
     font-weight: bold;
     margin-top: 2px;
@@ -52,9 +54,9 @@
     background-color: #fff3bf;
     color: #9c6b12;
     border: 1px solid #d97706;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 2px 7px;
+    padding: 3px 8px;
     border-radius: 4px;
     margin-top: 4px;
   }
@@ -62,9 +64,9 @@
     display: inline-block;
     background-color: #2b8a3e;
     color: #ffffff;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
-    padding: 3px 7px;
+    padding: 3px 8px;
     border-radius: 4px;
     margin-bottom: 4px;
   }
@@ -77,8 +79,8 @@
   }
   .lang-btn {
     display: inline-block;
-    padding: 3px 8px;
-    font-size: 12px;
+    padding: 4px 9px;
+    font-size: 13px;
     font-weight: bold;
     background-color: #ffffff;
     color: #000000;
@@ -100,7 +102,7 @@
   .nav-btn {
     display: table-cell;
     text-align: center;
-    padding: 11px 2px;
+    padding: 12px 2px;
     font-size: 12px;
     font-weight: bold;
     color: #212529;
@@ -129,12 +131,12 @@
   }
   .badge-ring {
     display: inline-block;
-    height: 22px;
-    line-height: 18px;
-    padding: 0 7px;
+    height: 24px;
+    line-height: 20px;
+    padding: 0 8px;
     border-radius: 12px;
     text-align: center;
-    font-size: 10px;
+    font-size: 12px;
     font-weight: bold;
     background-color: #ffffff;
     margin-left: 5px;
@@ -173,8 +175,9 @@
     vertical-align: middle;
   }
   .container {
-    padding: 12px;
+    padding: 14px;
     max-width: 100%;
+    width: 100%;
     background-color: #ffffff;
   }
   .tab-panel {
@@ -185,13 +188,14 @@
   }
   .card {
     background-color: #ffffff;
-    border: 1px solid #adb5bd;
+    border: 1.5px solid #adb5bd;
     border-radius: 8px;
-    padding: 12px;
+    padding: 14px;
     margin-bottom: 14px;
+    max-width: 100%;
   }
   .card-title {
-    font-size: 17px;
+    font-size: 20px;
     font-weight: bold;
     color: #1e6b2d;
     margin: 0 0 10px 0;
@@ -202,9 +206,9 @@
     background-color: #ebfbee;
     border: 1px solid #2b8a3e;
     color: #1e6b2d;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 5px;
     margin-bottom: 10px;
   }
@@ -212,9 +216,9 @@
     background-color: #fff3bf;
     border: 1px solid #d97706;
     color: #9c6b12;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
-    padding: 6px 10px;
+    padding: 7px 10px;
     border-radius: 5px;
     margin-bottom: 10px;
   }
@@ -222,15 +226,16 @@
     background-color: #f8f9fa;
     border: 1.5px solid #495057;
     border-radius: 6px;
-    padding: 8px;
-    margin-bottom: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
   }
   .year-overview-line {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     color: #000000;
-    padding: 5px 0;
+    padding: 6px 0;
     border-bottom: 1px solid #dee2e6;
+    line-height: 1.4;
   }
   .year-overview-line:last-child {
     border-bottom: none;
@@ -239,13 +244,14 @@
     background-color: #fff9db;
     border: 1px solid #d97706;
     border-radius: 6px;
-    padding: 8px 10px;
-    margin-bottom: 10px;
-    font-size: 13px;
+    padding: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
     color: #000000;
+    line-height: 1.4;
   }
   .holiday-row-item {
-    padding: 3px 0;
+    padding: 4px 0;
     border-bottom: 1px dashed #e6cc80;
   }
   .holiday-row-item:last-child {
@@ -255,8 +261,8 @@
     background-color: #f8f9fa;
     border: 1.5px solid #2b8a3e;
     border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
   }
   .edit-inline-box {
     background-color: #f8f9fa;
@@ -270,7 +276,7 @@
     display: table;
     width: 100%;
     table-layout: fixed;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     background-color: #f8f9fa;
     border: 1px solid #ced4da;
     border-radius: 6px;
@@ -278,19 +284,19 @@
   .stat-cell {
     display: table-cell;
     text-align: center;
-    padding: 8px 3px;
+    padding: 8px 4px;
     border-right: 1px solid #dee2e6;
   }
   .stat-cell:last-child {
     border-right: none;
   }
   .stat-num {
-    font-size: 17px;
+    font-size: 19px;
     font-weight: bold;
     color: #000000;
   }
   .stat-lbl {
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     color: #343a40;
   }
@@ -304,7 +310,7 @@
   .completed-section-title {
     display: table-cell;
     vertical-align: middle;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     color: #212529;
   }
@@ -316,10 +322,10 @@
   .task-item {
     display: table;
     width: 100%;
-    padding: 11px 8px;
+    padding: 12px 10px;
     border-bottom: 1px solid #dee2e6;
-    border-radius: 5px;
-    margin-bottom: 4px;
+    border-radius: 6px;
+    margin-bottom: 6px;
     background-color: #ffffff;
   }
   .task-item:last-child {
@@ -341,7 +347,8 @@
   .task-check {
     display: table-cell;
     width: 34px;
-    vertical-align: middle;
+    vertical-align: top;
+    padding-top: 2px;
     cursor: pointer;
   }
   .checkbox-box {
@@ -362,124 +369,132 @@
   }
   .task-text {
     display: table-cell;
-    vertical-align: middle;
-    font-size: 16px;
+    vertical-align: top;
+    font-size: 19px;
     color: #000000;
     cursor: pointer;
+  }
+  .task-title-text {
+    font-size: 19px;
+    font-weight: bold;
+    line-height: 1.35;
   }
   .task-item.completed-item .task-title-text {
     text-decoration: line-through;
     color: #343a40;
   }
   .task-meta {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #1864ab;
-    margin-top: 3px;
+    margin-top: 4px;
+    line-height: 1.35;
   }
   .task-days-badge {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #9c6b12;
-    margin-top: 2px;
+    margin-top: 3px;
+    line-height: 1.35;
   }
   .task-done-info {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #1e6b2d;
-    margin-top: 2px;
+    margin-top: 3px;
+    line-height: 1.35;
   }
   .tag-today {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     background-color: #2b8a3e;
     color: #ffffff;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     margin-left: 6px;
     vertical-align: middle;
   }
   .tag-nextday {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     background-color: #e7f5ff;
     color: #1864ab;
     border: 1px solid #74c0fc;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     margin-left: 6px;
     vertical-align: middle;
   }
   .tag-done {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     background-color: #e9ecef;
     color: #1e6b2d;
     border: 1px solid #2b8a3e;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     margin-left: 6px;
     vertical-align: middle;
   }
   .tag-bestellung {
     display: inline-block;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: bold;
     background-color: #e7f5ff;
     color: #1864ab;
     border: 1px solid #1864ab;
-    padding: 1px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
     margin-left: 6px;
   }
   .tag-approved {
     display: inline-block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     background-color: #ebfbee;
     color: #1e6b2d;
     border: 1px solid #2b8a3e;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
   }
   .tag-pending {
     display: inline-block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     background-color: #fff3bf;
     color: #9c6b12;
     border: 1px solid #d97706;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
   }
   .tag-type-sick {
     display: inline-block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     background-color: #ffe3e3;
     color: #b91c1c;
     border: 1px solid #b91c1c;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
   }
   .tag-type-vac {
     display: inline-block;
-    font-size: 11px;
+    font-size: 13px;
     font-weight: bold;
     background-color: #e7f5ff;
     color: #1864ab;
     border: 1px solid #1864ab;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 4px;
   }
   .task-actions-cell {
     display: table-cell;
-    width: 68px;
+    width: 72px;
     text-align: right;
-    vertical-align: middle;
+    vertical-align: top;
     white-space: nowrap;
   }
   .mini-edit {
@@ -487,9 +502,9 @@
     color: #1864ab;
     border: 1px solid #1864ab;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
-    padding: 4px 6px;
+    padding: 5px 7px;
     cursor: pointer;
     margin-right: 4px;
   }
@@ -498,9 +513,9 @@
     color: #ffffff;
     border: none;
     border-radius: 4px;
-    font-size: 12px;
+    font-size: 14px;
     font-weight: bold;
-    padding: 4px 7px;
+    padding: 5px 8px;
     cursor: pointer;
   }
   .days-grid {
@@ -513,7 +528,7 @@
     display: table-cell;
     text-align: center;
     padding: 9px 2px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
     background-color: #ffffff;
     color: #000000;
@@ -547,36 +562,33 @@
     margin-bottom: 10px;
   }
   .mode-option-row {
-    padding: 5px 0;
+    padding: 6px 0;
     cursor: pointer;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: bold;
     color: #000000;
   }
   .kitchen-row {
-    padding: 10px 0;
+    padding: 12px 0;
     border-bottom: 1px solid #dee2e6;
   }
   .kitchen-row:last-child {
     border-bottom: none;
   }
   .kitchen-header {
-    display: table;
-    width: 100%;
     margin-bottom: 6px;
   }
   .kitchen-name {
-    display: table-cell;
     font-weight: bold;
-    font-size: 17px;
+    font-size: 19px;
     color: #000000;
+    line-height: 1.35;
   }
   .kitchen-deep-date {
-    display: table-cell;
-    text-align: right;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
     color: #9c6b12;
+    margin-top: 3px;
   }
   .kitchen-actions {
     display: table;
@@ -593,8 +605,8 @@
   .btn {
     display: inline-block;
     width: 100%;
-    padding: 10px 10px;
-    font-size: 15px;
+    padding: 11px 10px;
+    font-size: 17px;
     font-weight: bold;
     text-align: center;
     border: none;
@@ -642,15 +654,16 @@
     margin-bottom: 0;
   }
   .btn-small {
-    padding: 6px 10px;
-    font-size: 13px;
+    padding: 7px 11px;
+    font-size: 15px;
     width: auto;
     margin-bottom: 0;
   }
   input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
     width: 100%;
+    max-width: 100%;
     padding: 10px;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: bold;
     background-color: #ffffff;
     color: #000000;
@@ -665,18 +678,19 @@
   }
   label {
     display: block;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     color: #212529;
     margin-bottom: 4px;
   }
   .note-item, .issue-item, .absence-item {
     background-color: #ffffff;
-    border: 1px solid #ced4da;
-    border-left: 4px solid #2b8a3e;
-    padding: 10px;
-    margin-bottom: 8px;
-    border-radius: 4px;
+    border: 1.5px solid #ced4da;
+    border-left: 5px solid #2b8a3e;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    max-width: 100%;
   }
   .absence-item.sick {
     border-left-color: #b91c1c;
@@ -691,61 +705,63 @@
     border-left-color: #b91c1c;
   }
   .issue-item.resolved {
-    opacity: 0.78;
+    opacity: 0.82;
     border-left-color: #2b8a3e;
     background-color: #f8f9fa;
   }
   .issue-top {
-    display: table;
-    width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .issue-type {
-    display: table-cell;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     text-transform: uppercase;
     color: #9c6b12;
+    line-height: 1.35;
   }
   .note-tag {
-    display: table-cell;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     color: #1e6b2d;
+    line-height: 1.35;
   }
   .issue-item.guasto .issue-type {
     color: #b91c1c;
   }
   .issue-date {
-    display: table-cell;
-    text-align: right;
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #343a40;
+    margin-top: 2px;
+    line-height: 1.35;
   }
   .issue-desc {
-    font-size: 16px;
+    font-size: 19px;
     color: #000000;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     white-space: pre-wrap;
+    line-height: 1.45;
   }
   .issue-loc {
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     color: #1864ab;
     margin-bottom: 4px;
+    line-height: 1.35;
   }
   .issue-meta-line {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #212529;
     margin-bottom: 4px;
+    line-height: 1.35;
   }
   .issue-done-line {
-    font-size: 12px;
+    font-size: 15px;
     font-weight: bold;
     color: #1e6b2d;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    line-height: 1.35;
   }
   .issue-photos-box {
     margin-top: 6px;
@@ -753,8 +769,8 @@
   }
   .issue-photo-thumb {
     display: inline-block;
-    max-width: 110px;
-    max-height: 110px;
+    max-width: 120px;
+    max-height: 120px;
     border: 1px solid #6c757d;
     border-radius: 4px;
     margin-right: 6px;
@@ -766,8 +782,8 @@
     background-color: #f8f9fa;
     border: 1px solid #adb5bd;
     border-radius: 4px;
-    padding: 3px 7px;
-    font-size: 12px;
+    padding: 4px 8px;
+    font-size: 14px;
     font-weight: bold;
     margin-right: 6px;
     margin-bottom: 6px;
@@ -790,7 +806,7 @@
     background-color: #f8f9fa;
     border: 1px dashed #495057;
     padding: 10px;
-    font-size: 13px;
+    font-size: 15px;
     color: #000000;
     white-space: pre-wrap;
     word-break: break-all;
@@ -799,20 +815,22 @@
     display: none;
   }
   .helper-hint {
-    font-size: 13px;
+    font-size: 15px;
     font-weight: bold;
     color: #1e6b2d;
     margin-top: 6px;
+    line-height: 1.4;
   }
   .toast-msg {
     background-color: #2b8a3e;
     color: #ffffff;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: bold;
     padding: 8px 10px;
     border-radius: 6px;
     margin-bottom: 10px;
     display: none;
+    line-height: 1.4;
   }
 </style>
 </head>
@@ -1086,7 +1104,7 @@
           <div class="k-btn-cell">
             <button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="navigateAbsenceYear(-1)">◀ Anno prec.</button>
           </div>
-          <div class="k-btn-cell" style="text-align:center; vertical-align:middle; font-weight:bold; font-size:16px;" id="selectedYearLabel">
+          <div class="k-btn-cell" style="text-align:center; vertical-align:middle; font-weight:bold; font-size:18px;" id="selectedYearLabel">
             2026
           </div>
           <div class="k-btn-cell">
@@ -1116,7 +1134,7 @@
       </div>
 
       <div style="margin-bottom:10px;">
-        <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Ferie annue BU (giorni feriali, default 30)</label>
+        <label for="annualBuAllowanceInput" id="lblAnnualAllowance">Ferie annue BU per anno (giorni feriali, default 30)</label>
         <input type="number" id="annualBuAllowanceInput" min="1" max="60" value="30" onchange="updateAnnualBuAllowance(this.value)">
       </div>
 
@@ -1675,7 +1693,6 @@ function nextWorkingNonAbsentIso(startIso, includeStart) {
   return toIsoDate(base);
 }
 
-/* Conta solo i giorni feriali (Lun-Ven) non festivi in BW dentro un intervallo, filtrati per targetYear */
 function countWorkingNonHolidayDaysInYear(startIso, endIso, targetYear) {
   if (!startIso) return 0;
   var sIso = startIso;
@@ -2409,7 +2426,7 @@ function renderAufgaben() {
   }
 
   if (!activeHtml) {
-    activeHtml = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noAufgaben")) + '</div>';
+    activeHtml = '<div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noAufgaben")) + '</div>';
   }
   listEl.innerHTML = activeHtml;
 
@@ -2505,11 +2522,11 @@ function renderGrAufgaben() {
     var isDueNow = (effIso <= info.iso);
     html += '<div class="kitchen-row">';
     html += '  <div class="kitchen-header">';
-    html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:13px; color:#1864ab;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
+    html += '    <div class="kitchen-name">' + escapeHtml(t.title) + (bName ? ' <span style="font-size:15px; color:#1864ab;">(' + escapeHtml(bName) + ')</span>' : '') + '</div>';
     html += '    <div class="kitchen-deep-date">' + escapeHtml(tStr("deepPrefix")) + ': ' + escapeHtml(t.lastDeep || "-") + '</div>';
     html += '  </div>';
-    html += '  <div style="font-size:12px; color:#212529; margin-bottom:4px;">📅 ' + escapeHtml(tStr("nextLbl")) + ': <b>' + escapeHtml(formatDateWithDay(effIso)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
-    html += '  <div style="font-size:12px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">' + escapeHtml(tStr("freqPrefix")) + ': ' + escapeHtml(formatTaskFreqSummary(t)) + '</div>';
+    html += '  <div style="font-size:15px; color:#212529; margin-bottom:4px;">📅 ' + escapeHtml(tStr("nextLbl")) + ': <b>' + escapeHtml(formatDateWithDay(effIso)) + '</b> · ⏰ ' + escapeHtml(t.time || "--:--") + '</div>';
+    html += '  <div style="font-size:15px; color:#9c6b12; font-weight:bold; margin-bottom:6px;">' + escapeHtml(tStr("freqPrefix")) + ': ' + escapeHtml(formatTaskFreqSummary(t)) + '</div>';
     html += '  <div class="kitchen-actions">';
     html += '    <div class="k-btn-cell"><button type="button" class="btn ' + (isDueNow ? 'btn-primary' : 'btn-daily') + '" onclick="completeAufgabeAndMoveNext(' + t.id + ')">' + escapeHtml(tStr("completeGrBtn")) + '</button></div>';
     html += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrAufgabeDeep(' + t.id + ')">' + escapeHtml(tStr("deepBtn")) + '</button></div>';
@@ -2600,7 +2617,7 @@ function deleteOggiNote(id) {
 function renderOggiNotes() {
   var listEl = document.getElementById("oggiNotesList");
   if (appState.oggiNotes.length === 0) {
-    listEl.innerHTML = '<div style="color:#343a40; font-size:14px;">' + escapeHtml(tStr("noNotes")) + '</div>';
+    listEl.innerHTML = '<div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noNotes")) + '</div>';
     return;
   }
 
@@ -2722,7 +2739,7 @@ function markGrDeep(itemId) {
 function renderGrBuildings() {
   var container = document.getElementById("grBuildingsContainer");
   if (appState.buildings.length === 0) {
-    container.innerHTML = '<div class="card"><div class="card-title"><span class="badge-ring ring-gr" style="margin-left:0; margin-right:6px;">GR</span>' + escapeHtml(tStr("navEdifici")) + '</div><div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noBuildings")) + '</div></div>';
+    container.innerHTML = '<div class="card"><div class="card-title"><span class="badge-ring ring-gr" style="margin-left:0; margin-right:6px;">GR</span>' + escapeHtml(tStr("navEdifici")) + '</div><div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noBuildings")) + '</div></div>';
     return;
   }
 
@@ -2743,7 +2760,7 @@ function renderGrBuildings() {
         itemsHtml += '  <div class="kitchen-actions">';
         itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-daily' + (it.dailyDone ? ' checked' : '') + '" onclick="toggleGrDaily(' + it.id + ')">' + escapeHtml(dailyBtnTxt) + '</button></div>';
         itemsHtml += '    <div class="k-btn-cell"><button type="button" class="btn btn-deep" onclick="markGrDeep(' + it.id + ')">' + escapeHtml(tStr("deepBtn")) + '</button></div>';
-        itemsHtml += '    <div class="k-btn-cell" style="width:42px;"><button type="button" class="btn btn-danger" onclick="deleteGrItem(' + it.id + ')">✕</button></div>';
+        itemsHtml += '    <div class="k-btn-cell" style="width:44px;"><button type="button" class="btn btn-danger" onclick="deleteGrItem(' + it.id + ')">✕</button></div>';
         itemsHtml += '  </div>';
         itemsHtml += '</div>';
       }
@@ -2814,7 +2831,7 @@ function renderDraftIssuePhotosPreview() {
   }
   var h = "";
   for (var i = 0; i < draftIssuePhotos.length; i++) {
-    h += '<span class="photo-chip">📷 ' + escapeHtml(draftIssuePhotos[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeDraftIssuePhoto(' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 4px; margin-left:4px; cursor:pointer;">✕</button></span>';
+    h += '<span class="photo-chip">📷 ' + escapeHtml(draftIssuePhotos[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeDraftIssuePhoto(' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 5px; margin-left:4px; cursor:pointer;">✕</button></span>';
   }
   box.innerHTML = h;
 }
@@ -2832,12 +2849,12 @@ function renderEditIssuePhotosList(issueId) {
   var box = document.getElementById("edit_iss_photos_list_" + issueId);
   if (!box) return;
   if (!editIssuePhotosDraft || editIssuePhotosDraft.length === 0) {
-    box.innerHTML = '<div style="font-size:12px; color:#495057; margin-bottom:6px;">-</div>';
+    box.innerHTML = '<div style="font-size:14px; color:#495057; margin-bottom:6px;">-</div>';
     return;
   }
   var h = '<div style="margin-bottom:8px;">';
   for (var i = 0; i < editIssuePhotosDraft.length; i++) {
-    h += '<span class="photo-chip"><img src="' + editIssuePhotosDraft[i].dataUrl + '" style="width:32px; height:32px; object-fit:cover; vertical-align:middle; margin-right:4px; border-radius:2px;">' + escapeHtml(editIssuePhotosDraft[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeEditIssuePhoto(' + issueId + ', ' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 5px; margin-left:4px; cursor:pointer;">✕</button></span>';
+    h += '<span class="photo-chip"><img src="' + editIssuePhotosDraft[i].dataUrl + '" style="width:34px; height:34px; object-fit:cover; vertical-align:middle; margin-right:4px; border-radius:2px;">' + escapeHtml(editIssuePhotosDraft[i].name || ("Foto " + (i + 1))) + ' <button type="button" onclick="removeEditIssuePhoto(' + issueId + ', ' + i + ')" style="border:none; background:#b91c1c; color:#fff; border-radius:3px; padding:0 5px; margin-left:4px; cursor:pointer;">✕</button></span>';
   }
   h += '</div>';
   box.innerHTML = h;
@@ -3162,7 +3179,7 @@ function renderIssues() {
   }
 
   if (appState.issues.length === 0) {
-    html = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noIssues")) + '</div>';
+    html = '<div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noIssues")) + '</div>';
   }
   listEl.innerHTML = html;
 
@@ -3387,7 +3404,7 @@ function renderAbsences() {
   }
 
   if (yearAbsences.length === 0) {
-    listEl.innerHTML = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noAbsences")) + '</div>';
+    listEl.innerHTML = '<div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noAbsences")) + '</div>';
     return;
   }
 
@@ -3419,7 +3436,7 @@ function renderAbsences() {
       html += '  <div class="issue-desc"><b>' + escapeHtml(tStr("reasonPrefix")) + ':</b> ' + escapeHtml(ab.reason) + '</div>';
     }
     if (ab.note) {
-      html += '  <div class="issue-desc" style="font-size:14px; color:#212529;">' + escapeHtml(ab.note) + '</div>';
+      html += '  <div class="issue-desc" style="font-size:17px; color:#212529;">' + escapeHtml(ab.note) + '</div>';
     }
 
     html += '  <div class="issue-btns">';
@@ -3510,7 +3527,7 @@ function removeBuilding(buildingId) {
 function renderBuildingsManager() {
   var box = document.getElementById("buildingsManagerList");
   if (appState.buildings.length === 0) {
-    box.innerHTML = '<div style="color:#343a40; font-size:15px;">' + escapeHtml(tStr("noBuildings")) + '</div>';
+    box.innerHTML = '<div style="color:#343a40; font-size:17px;">' + escapeHtml(tStr("noBuildings")) + '</div>';
     return;
   }
 
